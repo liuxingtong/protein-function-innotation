@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1080" width="1400" height="1080" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c959f"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="1080" fill="#ffffff"/>
+
+  <text x="100" y="62" font-size="33" font-weight="700" fill="#1f2328">Megatron + NeMo 模块化架构</text>
+  <text x="100" y="98" font-size="17" fill="#57606a">五个单元，一条链：进程组 → 权重切分 → 模型声明 → 训练步 → 框架包装</text>
+
+  <!-- ============ M1 ============ -->
+  <g>
+    <rect x="100" y="140" width="1200" height="112" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+    <rect x="100" y="140" width="9" height="112" rx="4.5" fill="#0969da"/>
+    <text x="136" y="174" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#0969da">M1 · 并行视图</text>
+    <text x="136" y="210" font-size="25" font-weight="600" fill="#1f2328" font-family="'SF Mono', Menlo, Consolas, monospace">RankGenerator</text>
+    <text x="136" y="236" font-size="14.5" fill="#57606a">把 N 张卡编成 tp×dp×pp×cp 的多维网格；任何一个「并行组」都只是网格上的一个切片</text>
+  </g>
+
+  <line x1="700" y1="262" x2="700" y2="308" stroke="#8c959f" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="718" y="292" font-size="13.5" fill="#57606a">交出 <tspan font-family="'SF Mono', Menlo, monospace" fill="#0969da">tp_group</tspan> / <tspan font-family="'SF Mono', Menlo, monospace" fill="#0969da">tp_size</tspan>，告诉每个层"你们几个是兄弟"</text>
+
+  <!-- ============ M2 ============ -->
+  <g>
+    <rect x="100" y="310" width="1200" height="112" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+    <rect x="100" y="310" width="9" height="112" rx="4.5" fill="#8250df"/>
+    <text x="136" y="344" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#8250df">M2 · 权重切分</text>
+    <text x="136" y="380" font-size="25" font-weight="600" fill="#1f2328" font-family="'SF Mono', Menlo, Consolas, monospace">ColumnParallelLinear / RowParallelLinear</text>
+    <text x="136" y="406" font-size="14.5" fill="#57606a">决定一个权重矩阵沿哪一维切，以及前向、反向各在哪儿补一次通信</text>
+  </g>
+
+  <line x1="700" y1="432" x2="700" y2="478" stroke="#8c959f" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="718" y="462" font-size="13.5" fill="#57606a">被 Builder 当积木，拼成 TransformerLayer → TransformerBlock → 整个模型</text>
+
+  <!-- ============ M3 ============ -->
+  <g>
+    <rect x="100" y="480" width="1200" height="112" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+    <rect x="100" y="480" width="9" height="112" rx="4.5" fill="#bf8700"/>
+    <text x="136" y="514" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#bf8700">M3 · 模型声明</text>
+    <text x="136" y="550" font-size="25" font-weight="600" fill="#1f2328" font-family="'SF Mono', Menlo, Consolas, monospace">ModelConfig + ModelBuilder</text>
+    <text x="136" y="576" font-size="14.5" fill="#57606a">一份 dataclass + 一行 builder 字符串 = 一个模型；「配置」和「怎么造」彻底分开</text>
+  </g>
+
+  <line x1="700" y1="602" x2="700" y2="648" stroke="#8c959f" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="718" y="632" font-size="13.5" fill="#57606a">build 出 <tspan font-family="'SF Mono', Menlo, monospace" fill="#bf8700">model</tspan>，训练循环每步直接 <tspan font-family="'SF Mono', Menlo, monospace" fill="#bf8700">model(**forward_args)</tspan></text>
+
+  <!-- ============ M4 ============ -->
+  <g>
+    <rect x="100" y="650" width="1200" height="112" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+    <rect x="100" y="650" width="9" height="112" rx="4.5" fill="#1a7f37"/>
+    <text x="136" y="684" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#1a7f37">M4 · 训练步</text>
+    <text x="136" y="720" font-size="25" font-weight="600" fill="#1f2328" font-family="'SF Mono', Menlo, Consolas, monospace">forward_step → (output, loss_func)</text>
+    <text x="136" y="746" font-size="14.5" fill="#57606a">只负责「取一个 micro-batch → 前向 → 交回损失函数」，1F1B 之类的调度不归它管</text>
+  </g>
+
+  <line x1="700" y1="772" x2="700" y2="818" stroke="#8c959f" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="718" y="802" font-size="13.5" fill="#57606a">被 <tspan font-family="'SF Mono', Menlo, monospace" fill="#1a7f37">MegatronParallel</tspan> 的调度器反复调用，loss 由调度器在拿到 output 后再算</text>
+
+  <!-- ============ M5 ============ -->
+  <g>
+    <rect x="100" y="820" width="1200" height="112" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+    <rect x="100" y="820" width="9" height="112" rx="4.5" fill="#cf222e"/>
+    <text x="136" y="854" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#cf222e">M5 · 框架包装</text>
+    <text x="136" y="890" font-size="25" font-weight="600" fill="#1f2328" font-family="'SF Mono', Menlo, Consolas, monospace">MegatronStrategy.setup()</text>
+    <text x="136" y="916" font-size="14.5" fill="#57606a">把 Lightning 的 Trainer 接到 Megatron 上：装 DDP、换优化器、同步参数、恢复 ckpt</text>
+  </g>
+
+  <!-- 耦合点 -->
+  <line x1="100" y1="972" x2="1300" y2="972" stroke="#d8dee4" stroke-width="1.5"/>
+  <text x="100" y="1002" font-size="13.5" fill="#57606a">
+    <tspan font-weight="700" fill="#1f2328">三个真实耦合点：</tspan>
+    <tspan fill="#8250df">①</tspan> 层给参数打 <tspan font-family="'SF Mono', Menlo, monospace">allreduce</tspan> 标记 → Strategy 广播参数时读它
+    <tspan fill="#1a7f37">②</tspan> Builder 产出 model → forward_step 直接调用
+    <tspan fill="#cf222e">③</tspan> forward_step 只返回 loss_func，真正算 loss 的是调度器
+  </text>
+  <text x="100" y="1038" font-size="15" font-weight="600" fill="#1f2328">一句话：Megatron 把并行变成网格，Bridge 把模型变成配置，NeMo 把训练变成 strategy。</text>
+</svg>

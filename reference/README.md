@@ -1,5 +1,8 @@
 # reference/ — Megatron + NeMo 源码阅读地图
 
+> 配图与逐行注释版：`docs/megatron-nemo-map.svg`（一张总图）、
+> `docs/megatron-nemo-annotated.html` / `.pdf`（五个模块的逐行注释）。
+
 这里是**只读的参考源码**，不安装、不 import、不参与 `pfi` 的构建。
 `reference/*` 已在 `.gitignore` 里排除，仓库里只留这份 README。
 

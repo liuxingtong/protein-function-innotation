@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Megatron + NeMo 模块化架构 · 逐行注释版</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#1f2328; --muted:#57606a; --line:#d8dee4;
+    --m1:#0969da; --m2:#8250df; --m3:#bf8700; --m4:#1a7f37; --m5:#cf222e;
+    --mono:'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:56px 48px 96px; background:var(--bg); color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  .wrap{max-width:1560px; margin:0 auto;}
+  h1{font-size:34px; margin:0 0 6px; letter-spacing:-.4px;}
+  .sub{color:var(--muted); font-size:16px; margin:0 0 40px;}
+  img.map{width:100%; border:1px solid var(--line); border-radius:12px; display:block; margin:8px 0 48px;}
+  h2{font-size:22px; margin:0;}
+  code{font-family:var(--mono); font-size:.92em;}
+  p code, li code, td code{background:#f3f4f6; padding:1px 5px; border-radius:4px;}
+
+  .mod{margin:0 0 64px;}
+  .head{display:flex; align-items:center; gap:14px; padding-bottom:12px; border-bottom:2px solid var(--line); margin-bottom:18px;}
+  .badge{font-family:var(--mono); font-size:13px; font-weight:700; color:#fff; padding:3px 10px; border-radius:6px;}
+  .m1 .badge{background:var(--m1)} .m2 .badge{background:var(--m2)} .m3 .badge{background:var(--m3)}
+  .m4 .badge{background:var(--m4)} .m5 .badge{background:var(--m5)}
+
+  .feat{background:#f6f8fa; border-left:4px solid var(--line); padding:14px 18px; border-radius:0 8px 8px 0; margin:0 0 12px; font-size:15.5px;}
+  .m1 .feat{border-left-color:var(--m1)} .m2 .feat{border-left-color:var(--m2)} .m3 .feat{border-left-color:var(--m3)}
+  .m4 .feat{border-left-color:var(--m4)} .m5 .feat{border-left-color:var(--m5)}
+  .feat b{font-weight:700}
+  .where{color:var(--muted); font-size:13px; margin:0 0 16px;}
+
+  .code{
+    display:grid; grid-template-columns: 5.6rem minmax(0,1.15fr) minmax(0,1fr);
+    border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    font-size:12.8px; line-height:1.65;
+  }
+  .code > span{padding-top:3px; padding-bottom:3px;}
+  .ln{color:#a0a8b0; text-align:right; padding-right:14px; font-family:var(--mono); font-size:11.5px; border-right:1px solid #eef0f2; user-select:none;}
+  .src{font-family:var(--mono); padding-left:16px; white-space:pre-wrap; word-break:break-word; color:#1f2328;}
+  .cmt{font-family:-apple-system,'PingFang SC',sans-serif; padding-left:16px; padding-right:16px; color:var(--muted); border-left:1px solid #eef0f2; font-size:12.4px;}
+  .cmt b{color:var(--ink); font-weight:600;}
+  .m1 .cmt b{color:var(--m1)} .m2 .cmt b{color:var(--m2)} .m3 .cmt b{color:var(--m3)}
+  .m4 .cmt b{color:var(--m4)} .m5 .cmt b{color:var(--m5)}
+
+  .take{margin:16px 0 0; padding:14px 18px; background:#fff8e6; border:1px solid #f0d9a0; border-radius:8px; font-size:14.5px;}
+  .take b{font-weight:700}
+
+  table{border-collapse:collapse; width:100%; font-size:14px; margin:10px 0 0;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:#f6f8fa; font-weight:600;}
+  td code{font-size:12.5px;}
+
+  .note{background:#eef6ff; border:1px solid #c8ddf7; border-radius:8px; padding:14px 18px; font-size:14.5px; margin:16px 0;}
+  footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:13px;}
+  @media print{ body{padding:16px} .mod{break-inside:auto} .code{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Megatron + NeMo 模块化架构 · 逐行注释版</h1>
+<p class="sub">五个单元，一条链。每一行代码右边就是它的注释，行号对应 <code>reference/</code> 里的真实文件。</p>
+
+<img class="map" src="megatron-nemo-map.svg" alt="模块总图">
+
+<div class="note">
+  <b>读法</b>：从 M1 往下读，就是一次完整的「模型怎么被切、怎么被造、怎么被训练」。
+  每节最后的黄框是<b>对你写蛋白模型有什么用</b>，可以直接跳着看。
+  代码里省略掉的 MoE / GTP / 量化分支，都属于旁路，不影响主线。
+</div>
+
+<!-- ================= M1 ================= -->
+<section class="mod m1">
+  <div class="head"><span class="badge">M1</span><h2>并行视图 · <code>RankGenerator</code></h2></div>
+
+  <p class="feat"><b>主功能</b>：把 N 张卡编成一张 <code>tp × dp × pp × cp</code> 的多维网格。
+  所谓「张量并行组」「数据并行组」，全都只是这张网格上的一个<b>切片</b>——固定其它维、放开某一维，取出来的那几个 rank 就是一个通信组。</p>
+  <p class="where">reference/Megatron-LM/megatron/core/parallel_state.py · <code>class RankGenerator</code> 541–607</p>
+
+  <div class="code">
+    <span class="ln">541</span><span class="src">self.tp = tp</span><span class="cmt">张量并行度：<b>一个权重矩阵被切成几份</b></span>
+    <span class="ln">542</span><span class="src">self.ep = ep</span><span class="cmt">专家并行度：MoE 专家分给几个 rank，<b>和 TP 共用同一批卡</b></span>
+    <span class="ln">543</span><span class="src">self.dp = dp</span><span class="cmt">数据并行度：几份完整模型副本，靠梯度同步</span>
+    <span class="ln">544</span><span class="src">self.pp = pp</span><span class="cmt">流水并行度：模型<b>按层</b>切成几段</span>
+    <span class="ln">545</span><span class="src">self.cp = cp</span><span class="cmt">上下文并行度：一条长序列<b>沿序列维</b>切成几段</span>
+    <span class="ln">546</span><span class="src">self.gtp_remat = gtp_remat</span><span class="cmt">GTP：权重再切一份、前向时 all-gather 回来（新特性，先忽略）</span>
+    <span class="ln">547</span><span class="src">self.rank_offset = rank_offset</span><span class="cmt">全局 rank 偏移，多实例/子通信域时用</span>
+    <span class="ln">548</span><span class="src">self.world_size = tp * dp * pp * cp * ep * gtp_remat</span><span class="cmt">卡总数 = 各轴相乘。<b>每一个 (tp,ep,dp,pp,cp) 组合恰好对应一张卡</b></span>
+    <span class="ln">550</span><span class="src">self.name_to_size = {</span><span class="cmt">把 6 个轴统一成「名字 → 大小」的表，</span>
+    <span class="ln">551</span><span class="src">    "tp": self.tp,</span><span class="cmt">之后全靠名字查表，</span>
+    <span class="ln">552</span><span class="src">    "pp": self.pp,</span><span class="cmt">不再写死变量名。</span>
+    <span class="ln">553</span><span class="src">    "dp": self.dp,</span><span class="cmt">好处：后面 order 是一串字符串，</span>
+    <span class="ln">554</span><span class="src">    "ep": self.ep,</span><span class="cmt">用字符串当 key 查尺寸，</span>
+    <span class="ln">555</span><span class="src">    "cp": self.cp,</span><span class="cmt">加新并行轴不用改 if/else。</span>
+    <span class="ln">556</span><span class="src">    "gtp_remat": self.gtp_remat,</span><span class="cmt"></span>
+    <span class="ln">557</span><span class="src">}</span><span class="cmt"></span>
+    <span class="ln">558</span><span class="src">self.order = order</span><span class="cmt">用户给的维度顺序，默认 <b>"tp-cp-ep-dp-pp"</b></span>
+    <span class="ln">559</span><span class="src">order = order.lower()</span><span class="cmt">统一小写，免得 "TP-DP" 匹配不上</span>
+    <span class="ln">561</span><span class="src">for name in self.name_to_size.keys():</span><span class="cmt">逐个轴检查有没有被漏掉</span>
+    <span class="ln">562</span><span class="src">    if name not in order and self.name_to_size[name] != 1:</span><span class="cmt">轴大小 &gt; 1，但 order 里没写它 →</span>
+    <span class="ln">563</span><span class="src">        raise RuntimeError(...)</span><span class="cmt">直接报错。<b>不做猜测，比默默算错好一万倍</b></span>
+    <span class="ln">567</span><span class="src">    elif name not in order:</span><span class="cmt">轴大小 = 1 且没写</span>
+    <span class="ln">568</span><span class="src">        order = order + "-" + name</span><span class="cmt">补到末尾占个位，不参与实际变化</span>
+    <span class="ln">570</span><span class="src">self.order = order</span><span class="cmt">存补全后的顺序，后面所有 get_ranks 都用它</span>
+    <span class="ln">571</span><span class="src">self.ordered_size = []</span><span class="cmt"></span>
+    <span class="ln">573</span><span class="src">for token in order.split("-"):</span><span class="cmt">按 "-" 切成 ["tp","cp","ep","dp","pp"]</span>
+    <span class="ln">574</span><span class="src">    self.ordered_size.append(self.name_to_size[token])</span><span class="cmt">变成尺寸向量，如 [2,1,1,4,1] —— <b>这就是网格每一边的长度</b></span>
+    <span class="ln">584</span><span class="src">ordered_token = order.split("-")</span><span class="cmt">维度顺序列表，<b>下标 = 维度位</b></span>
+    <span class="ln">585</span><span class="src">token_list = token.split("-")</span><span class="cmt">我想要哪个组，比如 "tp-dp"</span>
+    <span class="ln">586</span><span class="src">mask = [False] * len(ordered_token)</span><span class="cmt">先全 False，长度 = 维数</span>
+    <span class="ln">587</span><span class="src">for t in token_list:</span><span class="cmt"></span>
+    <span class="ln">588</span><span class="src">    mask[ordered_token.index(t)] = True</span><span class="cmt">在这个组里的轴标 True，其余保持 False</span>
+    <span class="ln">589</span><span class="src">return mask</span><span class="cmt">得到形如 <b>[T, F, F, T, F]</b> 的开关表</span>
+    <span class="ln">601</span><span class="src">mask = self.get_mask(self.order, token)</span><span class="cmt">先算出「哪些维自由、哪些维钉死」</span>
+    <span class="ln">602</span><span class="src">ranks = generate_masked_orthogonal_rank_groups(self.world_size, self.ordered_size, mask)</span><span class="cmt">真正干活的：True 的维全遍历、False 的维锁死，枚举出所有 rank 集合，<b>每个集合就是一个通信组</b></span>
+  </div>
+
+  <p class="take"><b>为什么这几行就够用</b>：整个 Megatron 只有这一处定义了「谁是兄弟」。
+  8 卡、<code>tp=2 pp=2 dp=2</code>、order <code>tp-dp-pp</code> 时：
+  <code>get_ranks("tp")</code> → <code>[0,4] [1,5] [2,6] [3,7]</code>；
+  <code>get_ranks("pp")</code> → <code>[0,1] [2,3] [4,5] [6,7]</code>。
+  <b>同一个 rank 同时属于三个组</b>，这就是并行的全部玄机。</p>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="mod m2">
+  <div class="head"><span class="badge">M2</span><h2>权重切分 · <code>ColumnParallelLinear</code> / <code>RowParallelLinear</code></h2></div>
+
+  <p class="feat"><b>主功能</b>：决定一个权重矩阵<b>沿哪一维切</b>，以及前向/反向各在哪儿补<b>一次</b>通信。
+  这一层是你自己写模型时唯一必须改对的地方——切错了不会报错，只会训练不动。</p>
+  <p class="where">reference/Megatron-LM/megatron/core/tensor_parallel/layers.py · <code>ColumnParallelLinear</code> 1107–1467</p>
+
+  <div class="code">
+    <span class="ln">1202</span><span class="src">self.tp_group = get_tensor_model_parallel_group_if_none(self.tp_group, is_expert=self.is_expert)</span><span class="cmt">拿到「我这一组 TP 兄弟」的通信组；不显式传就用 M1 建立的那个</span>
+    <span class="ln">1205</span><span class="src">world_size = get_pg_size(self.tp_group)</span><span class="cmt">这组有几张卡 = tp_size</span>
+    <span class="ln">1206</span><span class="src">rank = get_pg_rank(self.tp_group)</span><span class="cmt">我在组里排第几，决定拿哪一片权重</span>
+    <span class="ln">1213</span><span class="src">self.output_size_per_partition = divide(output_size, world_size)</span><span class="cmt"><b>最关键的一句</b>：输出维 ÷ tp_size，每卡只存 1/tp 的权重</span>
+    <span class="ln">1265</span><span class="src">setattr(self.weight, "allreduce", not use_expert_pgs)</span><span class="cmt">给参数打个<b>标记</b>：反向时它的梯度要不要 all-reduce。M5 会读这个标记</span>
+    <span class="ln">1311</span><span class="src">self.sequence_parallel = config.sequence_parallel</span><span class="cmt">序列并行：激活再沿序列维切一次，省激活显存</span>
+    <span class="ln">1312</span><span class="src">if self.sequence_parallel and world_size &lt;= 1:</span><span class="cmt">tp=1 时序列并行毫无意义</span>
+    <span class="ln">1317</span><span class="src">    self.sequence_parallel = False</span><span class="cmt">自动关掉并告警</span>
+    <span class="ln">1319</span><span class="src">self.allreduce_dgrad = (world_size &gt; 1 and not self.sequence_parallel and not self.disable_grad_reduce)</span><span class="cmt">只有「TP&gt;1 且没开 SP」时，<b>输入梯度</b>才需要在反向 all-reduce</span>
+    <span class="ln">1404</span><span class="src">bias = self.bias if not self.skip_bias_add else None</span><span class="cmt">skip_bias_add：把 bias 交回调用方，方便和别的逐元素算子融合</span>
+    <span class="ln">1406</span><span class="src">if (self.allreduce_dgrad or self.sequence_parallel or ...):</span><span class="cmt">输入已经是切好的 / 需要同步的</span>
+    <span class="ln">1412</span><span class="src">    input_parallel = input_</span><span class="cmt">直接用</span>
+    <span class="ln">1413</span><span class="src">else:</span><span class="cmt"></span>
+    <span class="ln">1414</span><span class="src">    input_parallel = copy_to_tensor_model_parallel_region(input_, group=self.tp_group)</span><span class="cmt">前向是恒等操作，<b>反向时才 all-reduce 梯度</b>——通信藏在 autograd 里</span>
+    <span class="ln">1435–1453</span><span class="src">output_parallel = self._forward_impl(input=input_parallel, weight=weight, bias=bias, ...)</span><span class="cmt">真正的 GEMM，只算自己那一片</span>
+    <span class="ln">1455</span><span class="src">gather_output = self.gather_output</span><span class="cmt">要不要把各卡结果拼回完整输出</span>
+    <span class="ln">1457</span><span class="src">if runtime_gather_output is not None:</span><span class="cmt">允许逐次调用时覆盖</span>
+    <span class="ln">1458</span><span class="src">    gather_output = runtime_gather_output</span><span class="cmt"></span>
+    <span class="ln">1460</span><span class="src">if gather_output:</span><span class="cmt"></span>
+    <span class="ln">1461</span><span class="src">    output = self.gather_tensor_parallel_output(output_parallel, ...)</span><span class="cmt">all-gather：把 [.., out/tp] 拼成 [.., out]</span>
+    <span class="ln">1464</span><span class="src">else:</span><span class="cmt"></span>
+    <span class="ln">1465</span><span class="src">    output = output_parallel</span><span class="cmt">不拼，下游继续按分片算（通常是下一个 Row 层）</span>
+    <span class="ln">1466</span><span class="src">output_bias = self.bias if self.skip_bias_add else None</span><span class="cmt"></span>
+    <span class="ln">1467</span><span class="src">return output, output_bias</span><span class="cmt">返回值永远是二元组，别写成单个 Tensor</span>
+  </div>
+
+  <table>
+    <tr><th></th><th>切的是哪一维</th><th>权重形状</th><th>前向通信</th><th>反向通信</th></tr>
+    <tr><td><b>ColumnParallel</b></td><td>输出维 <code>out</code></td><td><code>[out/tp, in]</code></td><td>无（除非 <code>gather_output</code>）</td><td>输入梯度 all-reduce</td></tr>
+    <tr><td><b>RowParallel</b></td><td>输入维 <code>in</code></td><td><code>[out, in/tp]</code></td><td>输出 all-reduce 求和</td><td>无</td></tr>
+  </table>
+
+  <p class="take"><b>口诀</b>：一层里要连续放两个 Linear 时，<b>必须 Column 在前、Row 在后</b>。
+  Column 吐出分片，Row 收分片并求和，中间不用通信；反过来放就得多做两次 all-reduce。
+  这个「成对」是 Megatron 里所有 MLP / QKV+投影的标准形状。</p>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="mod m3">
+  <div class="head"><span class="badge">M3</span><h2>模型声明 · <code>ModelConfig</code> + <code>ModelBuilder</code></h2></div>
+
+  <p class="feat"><b>主功能</b>：用「一份 dataclass + 一行 builder 字符串」描述一个模型。
+  <b>配置里不放任何建模型的逻辑</b>，逻辑全在 builder 里；两者靠那根字符串互相找到。
+  想加一个新模型，就是新写一个 config + 一个 builder，<b>框架代码一行不动</b>。</p>
+  <p class="where">reference/Megatron-LM/megatron/training/models/base.py 31–247 ／ reference/Megatron-Bridge/src/megatron/bridge/models/gpt/gpt_builder.py 48–77</p>
+
+  <div class="code">
+    <span class="ln">31</span><span class="src">class ModelConfig:</span><span class="cmt"><b>纯数据容器</b>，不含建模型逻辑</span>
+    <span class="ln">57</span><span class="src">    builder: ClassVar[str]</span><span class="cmt">一行字符串：指向「谁负责把我变成模型」</span>
+    <span class="ln">63</span><span class="src">    restore_modelopt_state: bool = False</span><span class="cmt">量化/稀疏状态，先不管</span>
+    <span class="ln">66</span><span class="src">    extra_checkpoint_metadata: dict[str, Any] | None = None</span><span class="cmt">存进 ckpt 的额外元数据，转 HF 时有用</span>
+    <span class="ln">72</span><span class="src">    pre_wrap_hooks: list[...] = field(default_factory=list)</span><span class="cmt">DDP/FSDP 包装<b>之前</b>跑的函数（比如冻结层）</span>
+    <span class="ln">77</span><span class="src">    post_wrap_hooks: list[...] = field(default_factory=list)</span><span class="cmt">包装<b>之后</b>跑的函数</span>
+    <span class="ln">82</span><span class="src">    def get_builder_cls(self) -&gt; type:</span><span class="cmt">把字符串变成真的类</span>
+    <span class="ln">86</span><span class="src">        module_path, class_name = self.builder.rsplit(".", 1)</span><span class="cmt">拆成「包路径」和「类名」</span>
+    <span class="ln">87</span><span class="src">        module = importlib.import_module(module_path)</span><span class="cmt">动态 import</span>
+    <span class="ln">88</span><span class="src">        builder_cls = getattr(module, class_name)</span><span class="cmt">取出类</span>
+    <span class="ln">89</span><span class="src">        return builder_cls</span><span class="cmt">整条链条就靠这 4 行打通</span>
+    <span class="ln">167</span><span class="src">class ModelBuilder(abc.ABC, Generic[ModelT, BuildConfigT]):</span><span class="cmt"><b>抽象基类，只定契约不实现</b></span>
+    <span class="ln">188</span><span class="src">    def __init__(self, model_config: ModelConfig):</span><span class="cmt"></span>
+    <span class="ln">189</span><span class="src">        self._model_config = model_config</span><span class="cmt">建造者只持有配置，自身无状态</span>
+    <span class="ln">192–198</span><span class="src">    def build_model(self, pg_collection, pre_process=None, post_process=None, vp_stage=None) -&gt; ModelT:</span><span class="cmt">造「一个 stage」；pre/post_process 决定这级 PP 要不要 embedding / 输出头</span>
+    <span class="ln">213–226</span><span class="src">    def build_distributed_models(self, pg_collection, ddp_config=None, ..., wrap_with_ddp=True, ...) -&gt; list[ModelT]:</span><span class="cmt">造「整个分布式模型」：虚拟流水、DDP/FSDP 包装、hook 执行</span>
+  </div>
+
+  <p class="where" style="margin-top:18px">具体实现长这样（Bridge 的 GPT）：</p>
+  <div class="code">
+    <span class="ln">48</span><span class="src">@dataclass(kw_only=True)</span><span class="cmt"></span>
+    <span class="ln">49</span><span class="src">class GPTModelConfig(MCoreGPTModelConfig):</span><span class="cmt">具体配置：继承 Megatron-Core 的 GPT 配置</span>
+    <span class="ln">52</span><span class="src">    builder: ClassVar[str] = "megatron.bridge.models.gpt.gpt_builder.GPTModelBuilder"</span><span class="cmt"><b>唯一必须写的一行</b>：把我绑定到我的建造者</span>
+    <span class="ln">56</span><span class="src">class GPTModelBuilder(MCoreGPTModelBuilder):</span><span class="cmt">具体建造者</span>
+    <span class="ln">59</span><span class="src">    def build_model(self, pg_collection, pre_process=None, post_process=None, vp_stage=None) -&gt; GPTModel:</span><span class="cmt"></span>
+    <span class="ln">67</span><span class="src">        logit_dtype_kwarg(GPTModel, self._model_config.logit_dtype)</span><span class="cmt">把 dtype 参数塞给模型类</span>
+    <span class="ln">69</span><span class="src">        if model_config.attention_backend != AttnBackend.local:</span><span class="cmt">普通 attention 直接走父类</span>
+    <span class="ln">70</span><span class="src">            return super().build_model(pg_collection, pre_process, post_process, vp_stage)</span><span class="cmt"></span>
+    <span class="ln">72</span><span class="src">        configured_spec = model_config.transformer_layer_spec</span><span class="cmt">记下原 layer spec</span>
+    <span class="ln">73</span><span class="src">        model_config.transformer_layer_spec = self._local_attention_block_spec(vp_stage)</span><span class="cmt">换成 local attention 的实现</span>
+    <span class="ln">75</span><span class="src">        return super().build_model(...)</span><span class="cmt">用改过的 spec 建模型</span>
+    <span class="ln">77</span><span class="src">        model_config.transformer_layer_spec = configured_spec</span><span class="cmt">finally 里还原，<b>绝不让配置被污染</b></span>
+  </div>
+
+  <p class="take"><b>这套设计对你有直接用处</b>：蛋自注释模型 = 编码器 + 投影 + LLM 解码器 + 定位头。
+  你只需要写一个 <code>ProteinModelConfig</code>（dataclass）和一个 <code>ProteinModelBuilder</code>，
+  在 config 里写一行 <code>builder = "pfi.models.builder.ProteinModelBuilder"</code>，
+  就能直接接入 Bridge 的 recipe / 分布式包装 / 权重转换，<b>不用改 Megatron 一行代码</b>。</p>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="mod m4">
+  <div class="head"><span class="badge">M4</span><h2>训练步 · <code>forward_step</code> 返回 <code>(output, loss_func)</code></h2></div>
+
+  <p class="feat"><b>主功能</b>：只干三件事——取一个 micro-batch、跑前向、把「算 loss 的函数」交回去。
+  <b>1F1B 之类的流水调度完全不归它管</b>，调度器拿到 output 之后再调 loss_func。
+  这个分离，就是你能把任意多任务 loss 塞进去的原因。</p>
+  <p class="where">reference/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py · <code>_forward_step_common</code> 582–699 ／ <code>forward_step</code> 702–724</p>
+
+  <div class="code">
+    <span class="ln">601</span><span class="src">timers = state.timers</span><span class="cmt">全局计时器，profiling 用</span>
+    <span class="ln">602</span><span class="src">straggler_timer = state.straggler_timer</span><span class="cmt">慢节点检测</span>
+    <span class="ln">604</span><span class="src">config = get_model_config(model)</span><span class="cmt">从模型上取它的 config</span>
+    <span class="ln">605</span><span class="src">pg_collection = get_pg_collection(model)</span><span class="cmt">从模型上取它的进程组集合，tp/dp/pp/cp 全在里头</span>
+    <span class="ln">607</span><span class="src">vp_stage = get_model_chunk_vp_stage(model)</span><span class="cmt">虚拟流水第几段</span>
+    <span class="ln">611–624</span><span class="src">(tokens, labels, loss_mask, attention_mask, position_ids, packed_seq_metadata) = (get_batch)(...)</span><span class="cmt">取一个 micro-batch。注意第 6 个返回值：<b>打包元数据</b></span>
+    <span class="ln">627</span><span class="src">packed = _resolve_packed_batch(packed_seq_metadata, config=config, tokens=tokens, labels=labels)</span><span class="cmt">整理成统一的打包描述</span>
+    <span class="ln">653</span><span class="src">forward_args = {</span><span class="cmt">只组装成 dict，<b>不写死参数列表</b> —— 这就是可扩展点</span>
+    <span class="ln">654</span><span class="src">    "input_ids": tokens,</span><span class="cmt"></span>
+    <span class="ln">655</span><span class="src">    "position_ids": position_ids,</span><span class="cmt"></span>
+    <span class="ln">656</span><span class="src">    "attention_mask": attention_mask,</span><span class="cmt"></span>
+    <span class="ln">657</span><span class="src">    "labels": labels,</span><span class="cmt"></span>
+    <span class="ln">658</span><span class="src">    "loss_mask": loss_mask,</span><span class="cmt"></span>
+    <span class="ln">659</span><span class="src">}</span><span class="cmt"></span>
+    <span class="ln">674</span><span class="src">if packed.packed_seq_params is not None:</span><span class="cmt">变长打包参数存在时</span>
+    <span class="ln">675</span><span class="src">    forward_args["packed_seq_params"] = packed.packed_seq_params</span><span class="cmt"><b>加进 dict</b>，模型内部就能按真实子序列边界算 attention</span>
+    <span class="ln">677</span><span class="src">    forward_args["padding_mask"] = padding_mask</span><span class="cmt">同上，需要才加</span>
+    <span class="ln">697</span><span class="src">output_tensor = model(**forward_args)</span><span class="cmt">一行调用，参数全靠 dict 传 —— 换模型不用改这里</span>
+    <span class="ln">699</span><span class="src">return output_tensor, loss_mask</span><span class="cmt">返回 (输出, loss_mask)，交给外层</span>
+    <span class="ln">702–704</span><span class="src">def forward_step(state, data_iterator, model, return_schedule_plan=False) -&gt; tuple[torch.Tensor, partial]:</span><span class="cmt"><b>这就是整个训练循环的契约</b></span>
+    <span class="ln">716</span><span class="src">    output, loss_mask = _forward_step_common(state, data_iterator, model, return_schedule_plan)</span><span class="cmt">拿到模型输出</span>
+    <span class="ln">718</span><span class="src">    loss_function = _create_loss_function(loss_mask, check_for_nan_in_loss=..., check_for_spiky_loss=...)</span><span class="cmt">注意：这里只是<b>造一个 partial 函数</b>，还没算 loss</span>
+    <span class="ln">724</span><span class="src">    return output, loss_function</span><span class="cmt">把 (输出, 算 loss 的函数) 一起交回给调度器</span>
+  </div>
+
+  <p class="take"><b>对接你的模型</b>：现在的 <code>compute_loss(CE + InfoNCE + cycle)</code> 直接改写成
+  <code>def loss_func(output, loss_mask) -&gt; (loss, metrics)</code> 就行，一行都不用挪。
+  另外 <code>packed_seq_params</code> 正是你要的东西——<b>把蛋白 token 和文本 token 拼成一条序列</b>走一次前向，
+  而不是像现在 <code>MegatronDecoder</code> 那样把 memory 广播到每个 token。</p>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="mod m5">
+  <div class="head"><span class="badge">M5</span><h2>框架包装 · <code>MegatronStrategy.setup()</code></h2></div>
+
+  <p class="feat"><b>主功能</b>：把 Lightning 的 <code>Trainer</code> 接到 Megatron 上。
+  一次性完成：装 DDP、替换优化器封装、同步参数、恢复 checkpoint。
+  <b>它不碰模型结构，只负责“让 Megatron 的并行机制接管 Lightning 的训练循环”</b>。</p>
+  <p class="where">reference/NeMo-2.6/nemo/lightning/pytorch/strategies/megatron_strategy.py · <code>setup</code> 515–620</p>
+
+  <div class="code">
+    <span class="ln">515</span><span class="src">def setup(self, trainer: pl.Trainer) -&gt; None:</span><span class="cmt">Lightning 训练开始<b>前</b>调一次</span>
+    <span class="ln">517</span><span class="src">    assert self.accelerator is not None</span><span class="cmt"></span>
+    <span class="ln">518</span><span class="src">    self.accelerator.setup(trainer)</span><span class="cmt">先让 accelerator 就位（设备、混合精度上下文）</span>
+    <span class="ln">519</span><span class="src">    self.trainer = trainer</span><span class="cmt"></span>
+    <span class="ln">522</span><span class="src">    self.model.optim.lr_scheduler.max_steps = trainer.max_steps</span><span class="cmt">把 Trainer 的步数同步给 lr scheduler</span>
+    <span class="ln">524</span><span class="src">    except AttributeError:</span><span class="cmt">没有 scheduler 就打个警告，<b>不中断</b></span>
+    <span class="ln">534</span><span class="src">    trainer_fn = trainer.state.fn</span><span class="cmt">现在是 fit 还是 validate / predict？</span>
+    <span class="ln">536</span><span class="src">    if trainer_fn == TrainerFn.FITTING and self._layer_sync:</span><span class="cmt">可选：层同步（TE 用）</span>
+    <span class="ln">538</span><span class="src">        self.model = self._layer_sync.apply(self.model)</span><span class="cmt"></span>
+    <span class="ln">540</span><span class="src">    setup_data_sampler(self.trainer)</span><span class="cmt">给 dataloader 装分布式采样器，保证各 DP rank 看到不同数据</span>
+    <span class="ln">543</span><span class="src">    self.setup_megatron_parallel(trainer)</span><span class="cmt"><b>核心</b>：把 model 包进 MegatronParallel</span>
+    <span class="ln">544</span><span class="src">    self.setup_precision_plugin()</span><span class="cmt">装 fp16/bf16 插件</span>
+    <span class="ln">565</span><span class="src">    if trainer_fn == TrainerFn.FITTING:</span><span class="cmt">只有训练才需要 DDP</span>
+    <span class="ln">570</span><span class="src">        self.configure_ddp()</span><span class="cmt">把模型包成 McoreDDP</span>
+    <span class="ln">572</span><span class="src">        trainer.fit_loop.epoch_loop.automatic_optimization = _MegatronAutomaticOptimization(trainer)</span><span class="cmt">用 Megatron 的优化器封装<b>替掉</b> Lightning 默认的，梯度裁剪/累积交给它</span>
+    <span class="ln">578</span><span class="src">    else:</span><span class="cmt">推理/验证没有 DDP 包装</span>
+    <span class="ln">582</span><span class="src">        def broadcast_params(module):</span><span class="cmt">那就手工从 dp rank0 广播参数</span>
+    <span class="ln">590</span><span class="src">            for param in module.parameters():</span><span class="cmt"></span>
+    <span class="ln">591</span><span class="src">                is_expert_parallel = not getattr(param, "allreduce", True)</span><span class="cmt"><b>读的就是 M2 里打的那个标记</b> —— 两个模块在这里握手</span>
+    <span class="ln">595</span><span class="src">                    data_parallel_group = parallel_state.get_expert_data_parallel_group()</span><span class="cmt">专家参数走专家 DP 组</span>
+    <span class="ln">596</span><span class="src">                    data_parallel_group = parallel_state.get_data_parallel_group(with_context_parallel=True, partial_data_parallel=True)</span><span class="cmt">普通参数走 DP×CP 组</span>
+    <span class="ln">599</span><span class="src">                torch.distributed.broadcast(param.data, src=..., group=data_parallel_group)</span><span class="cmt">逐参数广播</span>
+    <span class="ln">605</span><span class="src">        for model_module in self.model:</span><span class="cmt">PP 下 model 是个列表，逐段处理</span>
+    <span class="ln">606</span><span class="src">            broadcast_params(model_module)</span><span class="cmt"></span>
+  </div>
+
+  <p class="take"><b>注意</b>：这一版 <code>MegatronStrategy</code> 在 NeMo v2.6.0 里（<code>reference/NeMo-2.6/</code>）。
+  NeMo main 分支已经把它移走了，现在这条链的入口是 <code>Megatron-Bridge</code> 的 <code>training/train.py</code> + <code>recipes/</code>。</p>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="mod">
+  <div class="head"><span class="badge" style="background:#1f2328">§6</span><h2>对应到我们的 <code>pfi</code></h2></div>
+
+  <table>
+    <tr><th style="width:22%">pfi 现在</th><th style="width:46%">迁到 Megatron 后</th><th style="width:32%">依据</th></tr>
+    <tr>
+      <td><code>ESM2Encoder</code></td>
+      <td>写成自定义 <code>MegatronModule</code>，内部 Linear 换成 <code>ColumnParallelLinear</code> / <code>RowParallelLinear</code>，<code>pg_collection</code> 从外面传进来</td>
+      <td>M2 的切分规则</td>
+    </tr>
+    <tr>
+      <td><code>RegionPooler</code></td>
+      <td>普通 <code>nn.Module</code>，<b>留在 TP 之外</b>：只沿序列维池化，hidden 维不切</td>
+      <td>M2 边界：不动 hidden 就不用切</td>
+    </tr>
+    <tr>
+      <td><code>MLPTranslator</code></td>
+      <td>第一层 Column、第二层 Row，末尾自动 all-reduce 回来</td>
+      <td>M2 的「成对」口诀</td>
+    </tr>
+    <tr>
+      <td><code>MegatronDecoder</code></td>
+      <td><b>不要广播 memory</b>。把「蛋白 token + 文本 token」拼成一条序列，用 <code>packed_seq_params</code> 传边界</td>
+      <td>M4 的 <code>forward_args</code> 组装</td>
+    </tr>
+    <tr>
+      <td><code>LocalizeHead</code></td>
+      <td>普通 head，不参与 TP 切分（或只切输出维），照 Bridge 的 <code>models/common/heads.py</code> 写</td>
+      <td>M2 + M3</td>
+    </tr>
+    <tr>
+      <td><code>compute_loss</code>（CE + InfoNCE + cycle）</td>
+      <td>合并成一个 <code>loss_func(output, loss_mask) -&gt; (loss, metrics)</code></td>
+      <td>M4 的契约</td>
+    </tr>
+    <tr>
+      <td><code>ProteinFunctionModel</code> 的装配</td>
+      <td>一个 <code>ProteinModelConfig</code> + 一个 <code>ProteinModelBuilder</code> + 一行 <code>builder = "..."</code></td>
+      <td>M3</td>
+    </tr>
+    <tr>
+      <td>训练入口 / 分布式启动</td>
+      <td>Bridge 的 <code>recipes/</code> + <code>training/train.py</code>，或 <code>MegatronStrategy</code></td>
+      <td>M5</td>
+    </tr>
+  </table>
+
+  <div class="note" style="margin-top:18px">
+    <b>建议的顺序</b>：先只做 M3 + M4 —— 把现有 <code>ProteinFunctionModel</code> 包成一个 <code>ModelConfig/ModelBuilder</code>，
+    接上 Bridge 的 <code>forward_step</code> 契约，<b>先单卡跑通</b>。
+    等 loss 和 forward 都对了，再逐层把 Linear 换成并行版本（M2），最后才上 M5。
+    反过来做的话，出错了你分不清是模型错还是并行错。
+  </div>
+</section>
+
+<footer>
+  源码来自 <code>reference/</code>，版本见 <code>reference/README.md</code>。
+  行号为真实文件行号；标注 <code>1205–1213</code> 这种区间的，表示把那几行合成一行展示。
+</footer>
+
+</div>
+</body>
+</html>
