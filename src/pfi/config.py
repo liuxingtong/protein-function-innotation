@@ -47,6 +47,7 @@ class ModelConfig:
     translator_kind: str = "mlp"      # mlp | qformer
     translator_layers: int = 2
     translator_dropout: float = 0.0
+    qformer_queries: int = 8
 
     # --- 解码器（LLM） ---
     decoder_kind: str = "tiny"        # tiny | hf | megatron

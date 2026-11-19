@@ -373,19 +373,24 @@ def build_decoder(cfg: ModelConfig) -> nn.Module:
     raise ValueError(f"未知 decoder_kind: {cfg.decoder_kind}")
 
 
+def build_translator(cfg: ModelConfig, in_dim: int, out_dim: int) -> nn.Module:
+    """MLP 吃 z_region 出 1 个 token；QFormer 吃残基序列出 k 个 token。"""
+    if cfg.translator_kind == "qformer":
+        return QFormerTranslator(in_dim, out_dim, num_queries=cfg.qformer_queries)
+    return MLPTranslator(in_dim, out_dim, cfg.translator_layers, cfg.translator_dropout)
+
+
 class ProteinFunctionModel(nn.Module):
     def __init__(self, cfg: ModelConfig):
         super().__init__()
         self.cfg = cfg
+        self.decoder_max_memory = cfg.qformer_queries if cfg.translator_kind == "qformer" else 1
         self.encoder = build_encoder(cfg)
         self.pooler = RegionPooler(self.encoder.out_dim, cfg.pooler_kind)
         self.text_tower = TextTower(cfg.text_vocab, cfg.text_dim, cfg.text_layers,
-                                    cfg.text_heads, cfg.decoder_max_len)
+                                    cfg.text_heads, cfg.decoder_max_len + 8)
         self.decoder = build_decoder(cfg)
-        self.translator = MLPTranslator(
-            self.encoder.out_dim, self.decoder.out_dim,
-            cfg.translator_layers, cfg.translator_dropout,
-        )
+        self.translator = build_translator(cfg, self.encoder.out_dim, self.decoder.out_dim)
         self.localize = LocalizeHead(self.encoder.out_dim)
 
     def forward(self, batch: dict) -> dict[str, torch.Tensor]:
@@ -397,9 +402,21 @@ class ProteinFunctionModel(nn.Module):
         z_text = self.text_tower(batch["text_ids"], batch["text_mask"])  # [B,D]
 
         # 注释：z_region → LLM → 文本
-        memory = self.translator(z_region)
+        if self.cfg.translator_kind == "qformer":
+            memory = self.translator(h, batch["residue_mask"])   # [B,k,d]
+        else:
+            memory = self.translator(z_region)                   # [B,d] 或 [B,1,d]
+        if memory.dim() == 2:
+            memory = memory.unsqueeze(1)
+        if memory.shape[1] > self.decoder_max_memory:
+            raise ValueError(
+                f"translator 输出 {memory.shape[1]} 个 token，超过上限 "
+                f"{self.decoder_max_memory}"
+            )
         logits, gen_hidden = self.decoder(batch["text_ids"], memory, batch["text_mask"])
-        z_text_hat = gen_hidden.mean(1)
+        # 掩码均值：padding 不参与，否则短文本会被稀释
+        tw = batch["text_mask"].unsqueeze(-1).to(gen_hidden.dtype)
+        z_text_hat = (gen_hidden * tw).sum(1) / tw.sum(1).clamp(min=1.0)
 
         # 定位：用真文本和生成文本各打一次分
         loc_true = self.localize(h, z_text)

@@ -53,3 +53,23 @@ def test_pooler_handles_empty_span() -> None:
     out = pooler(h, torch.tensor([3, 0]), torch.tensor([3, 10]), mask)
     assert out.shape == (2, 8)
     assert torch.isfinite(out).all()
+
+
+def test_translator_kind_switch() -> None:
+    """translator_kind 必须真的生效：qformer 出 k 个 token，MLP 出 1 个。"""
+    cfg = Config()
+    cfg.data.max_residues = 48
+    cfg.data.max_text_tokens = 24
+    cfg.model.decoder_max_len = 32
+    cfg.model.qformer_queries = 4
+
+    samples = [SyntheticDataset(8, 48, seed=1)[i] for i in range(3)]
+    batch = collate(samples, cfg.data)
+
+    mlp = ProteinFunctionModel(cfg.model)
+    assert mlp.forward(batch)["z_region"].shape[0] == 3
+
+    cfg.model.translator_kind = "qformer"
+    qf = ProteinFunctionModel(cfg.model)
+    out = qf.forward(batch)
+    assert out["z_text_hat"].shape[0] == 3

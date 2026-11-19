@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>pfi 架构与问题清单</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 1580px; height: 1120px;
+    background: #f7f8fa;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #1c1f23;
+  }
+  .title { position: absolute; left: 24px; top: 16px; font-size: 26px; font-weight: 700; }
+  .sub { position: absolute; left: 24px; top: 52px; font-size: 14px; color: #5b6470; }
+  .badge-ok { position: absolute; right: 24px; top: 22px; font-size: 13px;
+    background: #e6f6ec; color: #1a7f45; border: 1px solid #b7e2c6;
+    padding: 6px 12px; border-radius: 14px; }
+
+  .band { position: absolute; left: 24px; width: 996px; border-radius: 10px; }
+  .band-title { position: absolute; left: 18px; top: 10px; font-size: 15px; font-weight: 700; }
+  .band-file { font-family: ui-monospace, Menlo, monospace; font-size: 13px;
+    font-weight: 400; color: #6b7280; margin-left: 8px; }
+
+  .b1 { top: 96px;  height: 150px; background: #eef4ff; border: 1px solid #cfdefc; }
+  .b2 { top: 262px; height: 340px; background: #f3f0ff; border: 1px solid #ddd5fb; }
+  .b3 { top: 618px; height: 168px; background: #fff4e8; border: 1px solid #fbdcb8; }
+  .b4 { top: 802px; height: 168px; background: #eaf7f1; border: 1px solid #c3e6d3; }
+
+  .chip {
+    position: absolute; border-radius: 8px; background: #fff;
+    border: 1px solid #d7dbe2; padding: 8px 10px;
+    font-size: 13px; line-height: 1.35;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  .chip b { font-size: 13.5px; }
+  .chip .loc { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #8a93a0; }
+  .chip .shape { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px;
+    color: #2b6cb0; margin-top: 3px; }
+  .step { position: absolute; left: -9px; top: -9px; width: 22px; height: 22px;
+    border-radius: 50%; background: #3b5bdb; color: #fff; font-size: 12px;
+    font-weight: 700; text-align: center; line-height: 22px; }
+  .step.g { background: #2f9e44; }
+  .step.o { background: #e8590c; }
+  .step.r { background: #c92a2a; }
+
+  .flow { position: absolute; left: 24px; top: 986px; width: 996px;
+    font-size: 13px; color: #4b5563; line-height: 1.7; }
+  .flow code { font-family: ui-monospace, Menlo, monospace; background: #eef1f5;
+    padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+  .panel { position: absolute; left: 1044px; top: 96px; width: 512px; height: 874px;
+    background: #fff; border: 1px solid #e3e6eb; border-radius: 10px; padding: 14px; }
+  .panel h2 { margin: 0 0 4px 0; font-size: 16px; }
+  .panel .hint { font-size: 12px; color: #6b7280; margin-bottom: 10px; }
+  .bug { border-top: 1px solid #f0f1f4; padding: 8px 0; font-size: 12.5px; line-height: 1.45; }
+  .bug:first-of-type { border-top: none; }
+  .sev { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px;
+    border-radius: 9px; margin-right: 6px; vertical-align: 1px; }
+  .s-h { background: #ffe3e3; color: #c92a2a; }
+  .s-m { background: #fff3bf; color: #9c6f00; }
+  .s-l { background: #e7f5ff; color: #1864ab; }
+  .s-ok { background: #d3f9d8; color: #2b8a3e; }
+  .bug .f { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<div class="title">pfi — 蛋白功能注释模型骨架</div>
+<div class="sub">15 文件 / 1236 行 · 已在 H200 跑通 smoke + 3 单测 · commit dab5ed9</div>
+<div class="badge-ok">复测通过：4 单测 · 6 步 smoke（ce 5.73→5.20，loc 0.70→0.48）</div>
+
+<!-- ================= 数据层 ================= -->
+<div class="band b1">
+  <div class="band-title">数据层 <span class="band-file">src/pfi/data.py</span></div>
+
+  <div class="chip" style="left:44px; top:44px; width:225px; height:84px;">
+    <b>ProteinSample</b><div class="loc">data.py:34</div>
+    一条样本：(序列, start, end, 文本)
+  </div>
+
+  <div class="chip" style="left:289px; top:44px; width:225px; height:84px;">
+    <b>JsonlDataset</b><div class="loc">data.py:54</div>
+    读 tasks/*.jsonl，可 join 序列表
+  </div>
+
+  <div class="chip" style="left:534px; top:44px; width:225px; height:84px;">
+    <b>SyntheticDataset</b><div class="loc">data.py:88</div>
+    没有真实数据时造样本<br>（smoke 用这个）
+  </div>
+
+  <div class="chip" style="left:779px; top:44px; width:225px; height:84px;">
+    <b>collate()</b><div class="loc">data.py:151</div>
+    <div class="shape">residue_ids [B,L] · text_ids [B,T]</div>
+    <div class="shape">span_mask [B,L] · text_keys</div>
+  </div>
+</div>
+
+<!-- ================= 模型层 ================= -->
+<div class="band b2">
+  <div class="band-title">模型层 <span class="band-file">src/pfi/model.py</span></div>
+
+  <div class="chip" style="left:44px; top:44px; width:300px; height:92px;">
+    <div class="step">1</div>
+    <b>Encoder</b> &nbsp;Tiny / ESM2<div class="loc">model.py:29 / 50</div>
+    <div class="shape">residue_ids → H [B,L,D]</div>
+  </div>
+
+  <div class="chip" style="left:364px; top:44px; width:300px; height:92px;">
+    <div class="step">2</div>
+    <b>RegionPooler</b><div class="loc">model.py:122</div>
+    <div class="shape">H, span → z_region [B,D]</div>
+    attention / mean，空区间退化
+  </div>
+
+  <div class="chip" style="left:684px; top:44px; width:300px; height:92px;">
+    <div class="step g">2'</div>
+    <b>TextTower</b><div class="loc">model.py:96</div>
+    <div class="shape">text_ids → z_text [B,D]</div>
+    字节级词表，中文可进
+  </div>
+
+  <div class="chip" style="left:44px; top:160px; width:300px; height:92px;">
+    <div class="step">3</div>
+    <b>Translator</b> &nbsp;MLP / QFormer<div class="loc">model.py:166 / 182</div>
+    <div class="shape">z_region → memory [B,1,d]</div>
+  </div>
+
+  <div class="chip" style="left:364px; top:160px; width:300px; height:92px;">
+    <div class="step">4</div>
+    <b>Decoder</b> &nbsp;Tiny / HF / Megatron<div class="loc">model.py:206 / 240 / 275</div>
+    <div class="shape">text_ids, memory → logits [B,T,V]</div>
+    <div class="shape">+ gen_hidden [B,T,d]</div>
+  </div>
+
+  <div class="chip" style="left:684px; top:160px; width:300px; height:92px;">
+    <div class="step r">5</div>
+    <b>LocalizeHead</b><div class="loc">model.py:338</div>
+    <div class="shape">H, z_text → loc [B,L]</div>
+    双线性打分，参数很小
+  </div>
+
+  <div class="chip" style="left:44px; top:276px; width:940px; height:44px;
+       background:#fffdf5; border-color:#f0e2b6;">
+    <b>ProteinFunctionModel.forward</b>
+    <span class="loc">model.py:391</span>
+    &nbsp;把 1→2→3→4→5 串起来；同时用 z_text 和 z_text_hat 各打一次分
+  </div>
+</div>
+
+<!-- ================= 损失层 ================= -->
+<div class="band b3">
+  <div class="band-title">损失层 <span class="band-file">src/pfi/losses.py</span></div>
+
+  <div class="chip" style="left:44px; top:38px; width:300px; height:98px;">
+    <b>annotation_ce</b><div class="loc">losses.py:19</div>
+    给区域，写出文本<br>标准下一个 token 交叉熵
+  </div>
+
+  <div class="chip" style="left:364px; top:38px; width:300px; height:98px;">
+    <b>info_nce</b><div class="loc">losses.py:31</div>
+    z_region ↔ z_text 双向对比<br>
+    <span style="color:#c92a2a">假负例 mask：同一句话不互相当负例</span>
+  </div>
+
+  <div class="chip" style="left:684px; top:38px; width:300px; height:98px;">
+    <b>span_bce × 2</b><div class="loc">losses.py:60</div>
+    loc_true：真文本定位<br>
+    <b style="color:#c92a2a">loc_hat：生成文本还要能定位回去（循环项）</b>
+  </div>
+</div>
+
+<!-- ================= 训练层 ================= -->
+<div class="band b4">
+  <div class="band-title">训练层 <span class="band-file">src/pfi/train.py</span></div>
+
+  <div class="chip" style="left:44px; top:38px; width:300px; height:98px;">
+    <b>configure_optim</b> · <b>lr_at</b><div class="loc">train.py:26 / 43</div>
+    AdamW 分组衰减<br>线性 warmup + cosine
+  </div>
+
+  <div class="chip" style="left:364px; top:38px; width:300px; height:98px;">
+    <b>train</b><div class="loc">train.py:79</div>
+    AMP + grad accum + 梯度裁剪<br>DDP（torchrun）已支持
+  </div>
+
+  <div class="chip" style="left:684px; top:38px; width:300px; height:98px;">
+    <b>evaluate</b> · <b>save/select_ckpt</b><div class="loc">train.py:62 / 180 / 188</div>
+    checkpoint 默认取最后一个<br>也支持按 cycle 挑
+  </div>
+</div>
+
+<div class="flow">
+  <b>数据流</b>：<code>residue_ids</code> → ①Encoder → H →
+  ②Pooler(+span) → z_region → ③Translator → memory → ④Decoder(text_ids) → logits / gen_hidden →
+  gen_hidden 求均值得 z_text_hat → ⑤LocalizeHead 分别与 z_text、z_text_hat 打分 →
+  三组损失相加反向。
+  <br><b>循环项的意义</b>：用<b>模型自己生成的</b>隐状态去定位，逼生成文本携带位置信息，而不是靠字符串匹配。
+</div>
+
+<!-- ================= 问题清单 ================= -->
+<div class="panel">
+  <h2>检查结果：8 处，已修 3</h2>
+  <div class="hint">按严重程度排序 · 行号对应检查时快照</div>
+
+  <div class="bug">
+    <span class="sev s-ok">已修</span><b>translator_kind 被忽略</b>
+    <div class="f">model.py:385 → 新增 build_translator</div>
+    原来配置写 <code>translator_kind: qformer</code> 也构造 MLPTranslator。
+    现在按配置分发，两者接口在 ProteinFunctionModel 内统一，并新增单测覆盖。
+  </div>
+
+  <div class="bug">
+    <span class="sev s-ok">已修</span><b>z_text_hat 把 padding 算进均值</b>
+    <div class="f">model.py:402</div>
+    <code>gen_hidden.mean(1)</code> 把 padding 也算进去，文本越短污染越重。
+    已改为按 <code>text_mask</code> 加权平均。
+  </div>
+
+  <div class="bug">
+    <span class="sev s-ok">已修</span><b>位置编码长度与输入宽度不一致</b>
+    <div class="f">model.py:382</div>
+    TextTower 位置编码按 <code>decoder_max_len</code> 建，输入宽度却是
+    <code>max_text_tokens</code>，调大就静默越界。已加 8 的余量。
+  </div>
+
+  <div class="bug">
+    <span class="sev s-m">中</span><b>evaluate 定义了但从未调用</b>
+    <div class="f">train.py:62</div>
+    <code>eval_every</code> 到点只存 checkpoint，不跑验证。等于没有验证集监控。
+  </div>
+
+  <div class="bug">
+    <span class="sev s-m">中</span><b>Megatron 软提示加到了每个位置</b>
+    <div class="f">model.py:318</div>
+    现在是把 memory 广播加到全部 token 上，不是当 prefix。
+    语义上不对，但会静默跑出结果——这种最危险。要么真做 prefix，要么直接报错。
+  </div>
+
+  <div class="bug">
+    <span class="sev s-l">低</span><b>bf16 下 scaler 分支恒假</b>
+    <div class="f">train.py:110</div>
+    <code>use_amp and not cfg.train.bf16</code> 在 bf16=True 时永远不成立，
+    整段是死代码，留着容易误导读代码的人。
+  </div>
+
+  <div class="bug">
+    <span class="sev s-l">低</span><b>loc 权重硬编码</b>
+    <div class="f">losses.py:80</div>
+    定位监督的 0.5 写死在函数里，配置文件改不到，和另外三项风格不一致。
+  </div>
+
+  <div class="bug">
+    <span class="sev s-l">低</span><b>JsonlDataset.max_residues 未使用</b>
+    <div class="f">data.py:76</div>
+    截断实际发生在 <code>encode_residues</code>，这个属性是残留。
+  </div>
+</div>
+
+</body>
+</html>
