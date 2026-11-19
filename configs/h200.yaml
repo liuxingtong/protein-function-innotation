@@ -1,0 +1,54 @@
+# H200 正式配置：ESM-2 650M 冻结 + Qwen2.5-0.5B 解码器
+# 用法见 scripts/submit_rjob.sh
+data:
+  jsonl_glob: "/mnt/shared-storage-gpfs2/beam-gpfs02/protein/tasks/*.jsonl"
+  proteins_jsonl: ""
+  max_residues: 512
+  max_text_tokens: 96
+  batch_size: 32
+  num_workers: 8
+  synthetic_size: 0
+
+model:
+  # 编码器：ESM-2 650M，冻结
+  encoder_kind: esm2
+  encoder_name: "facebook/esm2_t33_650M_UR50D"
+  encoder_dim: 1280
+  freeze_encoder: true
+
+  # 文本塔
+  text_vocab: 256
+  text_dim: 256
+  text_layers: 4
+  text_heads: 8
+
+  pooler_kind: attention
+  translator_kind: mlp
+  translator_layers: 2
+  translator_dropout: 0.0
+
+  # 解码器：先小模型跑通，换成 7B 时只改 decoder_name
+  decoder_kind: hf
+  decoder_name: "Qwen/Qwen2.5-0.5B"
+  decoder_max_len: 128
+
+loss:
+  ce_weight: 1.0
+  contrastive_weight: 0.5
+  cycle_weight: 0.5
+  temperature: 0.07
+  label_smoothing: 0.0
+
+train:
+  lr: 1.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  grad_accum: 4
+  steps: 5000
+  warmup_steps: 200
+  bf16: true
+  log_every: 10
+  eval_every: 500
+  ckpt_dir: "/mnt/shared-storage-gpfs2/beam-gpfs02/protein/runs/v1"
+  seed: 1234
+  backend: torch

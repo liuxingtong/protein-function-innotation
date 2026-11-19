@@ -1,0 +1,45 @@
+# 最小配置：不需要数据、不需要 GPU，用来验证代码通路
+data:
+  jsonl_glob: ""
+  max_residues: 128
+  max_text_tokens: 48
+  batch_size: 8
+  num_workers: 0
+  synthetic_size: 256
+
+model:
+  encoder_kind: tiny
+  tiny_encoder_dim: 128
+  tiny_encoder_layers: 2
+  tiny_encoder_heads: 4
+  freeze_encoder: false
+
+  text_dim: 128
+  text_layers: 2
+  text_heads: 4
+
+  pooler_kind: attention
+  translator_kind: mlp
+  translator_layers: 2
+
+  decoder_kind: tiny
+  decoder_dim: 128
+  decoder_layers: 2
+  decoder_heads: 4
+  decoder_vocab: 256
+  decoder_max_len: 56
+
+loss:
+  ce_weight: 1.0
+  contrastive_weight: 0.5
+  cycle_weight: 0.5
+  temperature: 0.07
+
+train:
+  lr: 3.0e-4
+  steps: 20
+  warmup_steps: 2
+  grad_accum: 1
+  bf16: false
+  log_every: 1
+  ckpt_dir: runs/tiny

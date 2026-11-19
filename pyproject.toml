@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pfi"
+version = "0.1.0"
+description = "Protein function annotation: region-text alignment with cycle consistency"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.45", "peft>=0.12"]
+megatron = ["megatron-core>=0.16"]
+
+[project.scripts]
+pfi = "pfi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
