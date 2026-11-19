@@ -3,3 +3,7 @@ __pycache__/
 runs/
 *.egg-info/
 .venv/
+
+# 只读参考源码（Megatron / Bridge / NeMo），体积大，仅本地阅读，不入库
+reference/*
+!reference/README.md
