@@ -1,0 +1,37 @@
+# 统一训练底座示例。用于集群功能检查，不用于衡量蛋白注释质量。
+data:
+  synthetic_size: 16
+  max_residues: 48
+  max_text_tokens: 16
+  batch_size: 2
+  num_workers: 0
+model:
+  encoder_kind: tiny
+  tiny_encoder_dim: 16
+  tiny_encoder_layers: 1
+  tiny_encoder_heads: 4
+  text_dim: 16
+  text_layers: 1
+  text_heads: 4
+  decoder_kind: tiny
+  decoder_dim: 16
+  decoder_layers: 1
+  decoder_heads: 4
+  decoder_max_len: 24
+  localize_dim: 8
+loss:
+  ce_weight: 1.0
+  contrastive_weight: 0.5
+  localize_weight: 0.5
+  cycle_weight: 0.0         # 默认只用参考文档的三个目标。
+train:
+  backend: torch
+  steps: 4                 # 更新四次参数。
+  grad_accum: 2            # 每次更新处理两批，总共八批。
+  warmup_steps: 1
+  bf16: false
+  log_every: 1
+  eval_every: 1
+  save_every: 2
+  val_fraction: 0.2
+  ckpt_dir: /mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation/results/infra-tiny

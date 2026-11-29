@@ -35,7 +35,7 @@ model:
 loss:
   ce_weight: 1.0
   contrastive_weight: 0.5
-  cycle_weight: 0.5
+  cycle_weight: 0.0  # 辅助 cycle 暂不加入训练。
   temperature: 0.07
   label_smoothing: 0.0
 

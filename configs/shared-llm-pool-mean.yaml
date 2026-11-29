@@ -1,0 +1,45 @@
+# 区域池化对照：ESM/Qwen冻结，4个提示；只改变区域摘要模块。
+data:
+  cases_json: /mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation/experiment-2026-11-20/cases.json
+  cached_features: /mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation/experiment-2026-11-20/features.pt
+  max_residues: 512
+  max_text_tokens: 512
+  batch_size: 8
+  num_workers: 0
+model:
+  encoder_kind: cached
+  encoder_name: facebook/esm2_t6_8M_UR50D
+  freeze_encoder: true
+  decoder_kind: hf
+  decoder_name: /mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation/experiment-2026-11-20/Qwen2.5-0.5B
+  prompt_tokens: 4
+  prompt_fp32: true
+  lora_rank: 0
+  shared_pooler_kind: mean
+loss:
+  ce_weight: 1.0
+  contrastive_weight: 0.0
+  localize_weight: 0.0
+  cycle_weight: 0.0
+train:
+  recipe: shared_llm
+  backend: torch
+  device: cuda
+  steps: 300
+  lr: 0.001
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay: 0.01
+  decay_1d: true
+  lr_schedule: constant
+  warmup_steps: 0
+  sampling: replacement
+  grad_accum: 1
+  bf16: true
+  grad_clip: 1.0
+  seed: 11
+  eval_every: 300
+  save_every: 0
+  log_every: 50
+  ckpt_dir: /mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation/results/shared-llm-pool-mean-2026-11-25/seed11
