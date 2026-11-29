@@ -1,0 +1,179 @@
+{
+  "dataset": "/Users/edy/Documents/GitHub/danbai/data/protein_1m",
+  "manifest": {
+    "schema_version": "1.0",
+    "source": {
+      "database": "UniProtKB",
+      "release": "2026_04",
+      "query": "reviewed:true AND (ft_binding:* OR ft_act_site:* OR ft_site:* OR ft_motif:*)",
+      "fields": "accession,id,protein_name,organism_name,sequence,ft_binding,ft_act_site,ft_site,ft_motif"
+    },
+    "sampling": {
+      "sample_rate": 0.24,
+      "seed": 42,
+      "method": "md5(accession) % 10000 < sample_rate*10000"
+    },
+    "counts": {
+      "proteins_seen": 275580,
+      "proteins_kept": 66419,
+      "sites": 337247,
+      "tasks": 1000000,
+      "stopped_at_max_tasks": true
+    },
+    "distributions": {
+      "feature_type": {
+        "binding_site": 264895,
+        "active_site": 43605,
+        "site": 16603,
+        "motif": 12144
+      },
+      "text_confidence": {
+        "medium": 322025,
+        "low": 12475,
+        "high": 2747
+      },
+      "top_ligands": [
+        [
+          "ATP",
+          35532
+        ],
+        [
+          "substrate",
+          33570
+        ],
+        [
+          "Zn(2+)",
+          21998
+        ],
+        [
+          "Mg(2+)",
+          19414
+        ],
+        [
+          "GTP",
+          11902
+        ],
+        [
+          "S-adenosyl-L-methionine",
+          10770
+        ],
+        [
+          "NAD(+)",
+          10226
+        ],
+        [
+          "[4Fe-4S] cluster",
+          6690
+        ],
+        [
+          "NADP(+)",
+          6100
+        ],
+        [
+          "Ca(2+)",
+          4664
+        ],
+        [
+          "FMN",
+          4455
+        ],
+        [
+          "Mn(2+)",
+          4125
+        ],
+        [
+          "FAD",
+          4013
+        ],
+        [
+          "UDP-N-acetyl-alpha-D-glucosamine",
+          3573
+        ],
+        [
+          "a divalent metal cation",
+          3110
+        ],
+        [
+          "Fe cation",
+          2900
+        ],
+        [
+          "NADPH",
+          2651
+        ],
+        [
+          "L-glutamine",
+          2329
+        ],
+        [
+          "[2Fe-2S] cluster",
+          2186
+        ],
+        [
+          "carbamoyl phosphate",
+          1937
+        ],
+        [
+          "sn-glycerol 3-phosphate",
+          1917
+        ],
+        [
+          "pyridoxal 5'-phosphate",
+          1913
+        ],
+        [
+          "AMP",
+          1886
+        ],
+        [
+          "L-aspartate",
+          1817
+        ],
+        [
+          "heme b",
+          1776
+        ],
+        [
+          "ADP",
+          1603
+        ],
+        [
+          "1-deoxy-D-xylulose 5-phosphate",
+          1543
+        ],
+        [
+          "phosphoenolpyruvate",
+          1534
+        ],
+        [
+          "5-phospho-alpha-D-ribose 1-diphosphate",
+          1501
+        ],
+        [
+          "K(+)",
+          1426
+        ]
+      ]
+    },
+    "storage": {
+      "proteins_per_shard": 10000,
+      "sites_per_shard": 20000,
+      "tasks_per_shard": 50000,
+      "note": "tasks 不重复存 sequence，训练时按 protein_id 与 proteins 分片 join"
+    },
+    "coordinate_system": "1-based residue positions on the UniProt canonical sequence",
+    "label_policy": "unlabeled residues are unknown, not negative"
+  },
+  "sampling": "SHA256 order per feature type; up to 12 unique proteins per type; seed string 20261120",
+  "excluded_previous_proteins": 48,
+  "cases": 48,
+  "types": {
+    "active_site": 12,
+    "binding_site": 12,
+    "motif": 12,
+    "site": 12
+  },
+  "max_residues": 512,
+  "sequence_exact_duplicates_excluded": true,
+  "homology_split": false
+}

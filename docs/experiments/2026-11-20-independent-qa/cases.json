@@ -1,0 +1,2008 @@
+[
+  {
+    "protein_id": "B5Y342",
+    "sequence": "MLNDLKLSLQYILPKLWLTRLAGWGASKRAGWLTKLVIDLFVKYYKVDMKEAQKPDTAAYRTFNDFFVRPLRDDVRPLNTDPNVLVMPADGVISQLGAIEDDKILQAKGHDYSLEALLAGNYQMAGLFRNGSFATTYLSPRDYHRVHMPCNGILREMIYVPGDLFSVNHLTAQNVPNLFARNERVICLFDTEFGPMAQILVGATIVGSIETVWSGTVTPPREGIIKRWTWPAGDSEGSVALLKGQEMGRFKLGSTVINLFAPGQVKLVDSLQSLSVTKIGQPLATAVEASTAAEPAPLPEEEIRAEHRASPLVDDTQDQG",
+    "sequence_length": 320,
+    "protein_name": "Phosphatidylserine decarboxylase proenzyme (EC 4.1.1.65) [Cleaved into: Phosphatidylserine decarboxylase alpha chain; Phosphatidylserine decarboxylase beta chain]",
+    "organism": "Klebsiella variicola (strain 342) (Klebsiella pneumoniae)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Charge relay system; for autoendoproteolytic cleavage activity。",
+    "region_positions": [
+      89,
+      146,
+      253
+    ],
+    "positions_1based": [
+      90,
+      147,
+      254
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 B5Y342，指定残基位置（从1开始）[90, 147, 254]。这个区域有什么功能？",
+    "source_site_ids": [
+      "B5Y342_A1",
+      "B5Y342_A2",
+      "B5Y342_A3"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00662"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00662"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00662"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q9HUX5",
+    "sequence": "MNAADESLGNVLLVGLGAVAIQVALDLRRHGAGRLGALNHPGRRSQRIAEALARGACLQLEGQGQHRWLSGNAALDVFHQDPAELRDDWQTLVLCVPADSYLDVVRGLPWERLGGVRTLLLVSAFIGANLLVRSALPAGCQATVLSLSSYYAATKVIDETQPLRALTKAVKRRVYLGSSRPDCPARETWRRVLAGSGVEVVPLATPEAAEGRNVTTYVHSPFFLGEFALARILSEQGPPGFMYKLYPEGPITPGAIGAMRRLWCELSELLRRMGAEPLNLLRFLNDDNYPVHETMLPRASIDGFAEAGAERQEYLLFVRYAALLVDPFSPADEQGRHFDFSAVPFRRVSRDEDGLWRLPRVPLEDYRKLALIVALAAHFDLAMPQARSLLASYENAVSRFIDCQGASQCHPSLYPIDSRPAADAIYRQWCSTC",
+    "sequence_length": 433,
+    "protein_name": "Pseudopaline synthase (EC 1.5.1.-) (Opine dehydrogenase) (ODH) (Pseudopaline dehydrogenase)",
+    "organism": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Proton donor/acceptor。",
+    "region_positions": [
+      218
+    ],
+    "positions_1based": [
+      219
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q9HUX5，指定残基位置（从1开始）[219]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q9HUX5_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": [
+          "UniProtKB:Q8CKU7"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q8TDQ7",
+    "sequence": "MRLVILDNYDLASEWAAKYICNRIIQFKPGQDRYFTLGLPTGSTPLGCYKKLIEYHKNGHLSFKYVKTFNMDEYVGLPRNHPESYHSYMWNNFFKHIDIDPNNAHILDGNAADLQAECDAFENKIKEAGGIDLFVGGIGPDGHIAFNEPGSSLVSRTRLKTLAMDTILANAKYFDGDLSKVPTMALTVGVGTVMDAREVMILITGAHKAFALYKAIEEGVNHMWTVSAFQQHPRTIFVCDEDATLELRVKTVKYFKGLMHVHNKLVDPLFSMKDGN",
+    "sequence_length": 276,
+    "protein_name": "Glucosamine-6-phosphate deaminase 2 (GlcN6P deaminase 2) (EC 3.5.99.6) (Glucosamine-6-phosphate isomerase 2) (Glucosamine-6-phosphate isomerase SB52)",
+    "organism": "Homo sapiens (Human)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：For ring-opening step。",
+    "region_positions": [
+      140,
+      147
+    ],
+    "positions_1based": [
+      141,
+      148
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q8TDQ7，指定残基位置（从1开始）[141, 148]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q8TDQ7_A2",
+      "Q8TDQ7_A4"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": []
+      },
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "A4IQ66",
+    "sequence": "MKIALIAHDEKKAEMVAFATAYAPVLANHELYATGTTGLRIQEATGLAVHRFQSGPYGGDQEIGAMIARNEMDLVIFFRDPLTAQPHEPDISALMRLCDVYAVPLATNIGTAELLIRGLERGDLAWRNIVHGRAKSGEEKETER",
+    "sequence_length": 144,
+    "protein_name": "Methylglyoxal synthase (MGS) (EC 4.2.3.3)",
+    "organism": "Geobacillus thermodenitrificans (strain NG80-2)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Proton donor/acceptor。",
+    "region_positions": [
+      59
+    ],
+    "positions_1based": [
+      60
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 A4IQ66，指定残基位置（从1开始）[60]。这个区域有什么功能？",
+    "source_site_ids": [
+      "A4IQ66_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00549"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q1R3T4",
+    "sequence": "MPIRVPDELPAVNFLREENVFVMTTSRASGQEIRPLKVLILNLMPKKIETENQFLRLLSNSPLQVDIQLLRIDSRESRNTPAEHLNNFYCNFEDIQEQNFDGLIVTGAPLGLVEFNDVAYWPQIKQVLEWSKDHVTSTLFVCWAVQAALNILYGIPKQTRTDKLSGVYEHHILHPHALLTRGFDDSFLAPHSRYADFPAALIRDYTDLEILAETEEGDAYLFASKDKRIAFVTGHPEYDAQTLAQEYFRDVEAGLDPDVPYNYFPHNDPQNTPRASWRSHGNLLFTNWLNYYVYQITPYDLRHMNPTLD",
+    "sequence_length": 309,
+    "protein_name": "Homoserine O-succinyltransferase (HST) (EC 2.3.1.46) (Homoserine transsuccinylase) (HTS)",
+    "organism": "Escherichia coli (strain UTI89 / UPEC)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Acyl-thioester intermediate。",
+    "region_positions": [
+      141
+    ],
+    "positions_1based": [
+      142
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q1R3T4，指定残基位置（从1开始）[142]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q1R3T4_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00295"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "B1JED2",
+    "sequence": "MLIIPAIDLKDGACVRLRQGRMEDSTVFSDDPVSMAAKWVEGGCRRLHLVDLNGAFEGQPVNGEVVTAIAKRYPNLPIQIGGGIRSLETIEHYVKAGVSYVIIGTKAVKQPEFVAEACKAFPGKVIVGLDAKDGFVATDGWAEVSSVQVIDLAKRFEADGVSAIVYTDIAKDGMMQGCNVPFTAALAAATSIPVIASGGIHNLGDIKTLLDAKAPGIVGAITGRAIYEGTLDVAEAQAFCDNYKG",
+    "sequence_length": 245,
+    "protein_name": "1-(5-phosphoribosyl)-5-[(5-phosphoribosylamino)methylideneamino] imidazole-4-carboxamide isomerase (EC 5.3.1.16) (Phosphoribosylformimino-5-aminoimidazole carboxamide ribotide isomerase)",
+    "organism": "Pseudomonas putida (strain W619)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Proton donor。",
+    "region_positions": [
+      129
+    ],
+    "positions_1based": [
+      130
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 B1JED2，指定残基位置（从1开始）[130]。这个区域有什么功能？",
+    "source_site_ids": [
+      "B1JED2_A2"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01014"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "A4ILW9",
+    "sequence": "MQRSLKWFASTTTVAMLFVLIGGALVTKTDSGMGCGRSWPLCHGQWIPDDITPQLVIELSHRLVSGLAAIMVLILCIRSWRVMGHVRETKPLAVLSFVFLVLQSLIGAAAVVWGQSDFVMALHFGISLISFAAVLLLTLLIFEVDKKFSATSLQLDGQMRFHIYGIIIYSYLVVYTGALVRHTNASLACPSWPLCAKSRLLPVQFHEWVQMGHRLAAAVIIIWIAVATVHAARYYREQPVIYYGWIISLLLVLAQMVTGALVVFTELNLYISLAHAFFISCLFGVLSYLLLLALRTRRRPATAAGRSVEDTASAPLK",
+    "sequence_length": 317,
+    "protein_name": "Heme A synthase (HAS) (EC 1.17.99.9) (Cytochrome aa3-controlling protein)",
+    "organism": "Geobacillus thermodenitrificans (strain NG80-2)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点。",
+    "region_positions": [
+      57
+    ],
+    "positions_1based": [
+      58
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 A4ILW9，指定残基位置（从1开始）[58]。这个区域有什么功能？",
+    "source_site_ids": [
+      "A4ILW9_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01664"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q6F7B8",
+    "sequence": "MNKKLEALFRENVKGKVALITGASSGIGLTIAKRIAAAGAHVLLVARTQETLEEVKAAIEQQGGQASIFPCDLTDMNAIDQLSQQIMASVDHVDFLINNAGRSIRRAVHESFDRFHDFERTMQLNYFGAVRLVLNLLPHMIKRKNGQIINISSIGVLANATRFSAYVASKAALDAFSRCLSAEVLKHKISITSIYMPLVRTPMIAPTKIYKYVPTLSPEEAADLIVYAIVKRPKRIATHLGRLASITYAIAPDINNILMSIGFNLFPSSTAALGEQEKLNLLQRAYARLFPGEHW",
+    "sequence_length": 295,
+    "protein_name": "Fatty acyl-CoA reductase (EC 1.2.1.n2)",
+    "organism": "Acinetobacter baylyi (strain ATCC 33305 / BD413 / ADP1)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Proton acceptor。",
+    "region_positions": [
+      165
+    ],
+    "positions_1based": [
+      166
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q6F7B8，指定残基位置（从1开始）[166]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q6F7B8_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "PROSITE-ProRule:PRU10001"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q8YJ42",
+    "sequence": "MKFFVDTADVKEIRELNDLGLVDGVTTNPSLILKSGRDIIEVTKEICNIVKGPVSAEVAATEYEQMMKEAAVIARIADNICIKLPVTLDGLKACKALTSEGHKVNMTLCFSANQALLAAKAGATFISPFIGRLDDTGINGMELIAEIRTIYDNYDFRTEILAASVRTVNHVKEAALIGADVVTAPPATLKALVKHPLTYKGLETFLADWAKTGQKIA",
+    "sequence_length": 217,
+    "protein_name": "Transaldolase (EC 2.2.1.2)",
+    "organism": "Brucella melitensis biotype 1 (strain ATCC 23456 / CCUG 17765 / NCTC 10094 / 16M)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Proton donor/acceptor。",
+    "region_positions": [
+      56
+    ],
+    "positions_1based": [
+      57
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q8YJ42，指定残基位置（从1开始）[57]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q8YJ42_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00494"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q751E8",
+    "sequence": "MTSTSQFKQLERLGNGTYATVYKGLNKTTGLYVALKEVKLDSEEGTPSTAIREISLMKELKHENIVRLYDVIHTENKLTLVFEFMDNDLKKFMDSRLDREMPRGLELSLVKYFQWQLLQGVAFCHENRILHRDLKPQNLLINNKGQLKLGDFGLARAFGIPVNTFSSEVVTLWYRAPDVLMGSRTYCTSIDIWSCGCILAEMIMGKALFPGTNDDEQLKLIFETMGTPTEQTWVGVSQLPKYNPQIPLYPNKDIKQLLQATTKEQISDVLVNLIQGLLQLNPSMRLSAQQALSHPLFEEYH",
+    "sequence_length": 301,
+    "protein_name": "Negative regulator of the PHO system (EC 2.7.11.22) (Serine/threonine-protein kinase PHO85)",
+    "organism": "Eremothecium gossypii (strain ATCC 10895 / CBS 109.51 / FGSC 9923 / NRRL Y-1056) (Yeast) (Ashbya gossypii)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Proton acceptor。",
+    "region_positions": [
+      132
+    ],
+    "positions_1based": [
+      133
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q751E8，指定残基位置（从1开始）[133]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q751E8_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "PROSITE-ProRule:PRU00159",
+          "PROSITE-ProRule:PRU10027"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q5REY3",
+    "sequence": "MAAAVGRLLRASVARGVSAIPWGISATAALRPAACGRTSLTNLLCSGSSQAKLFSTSSSYHAPAVTQHAPYFKGTAVVNGEFKDLSLDDFKGKYLVLFFYPLDFTFVCPTEIVAFSDKANEFHDVNCEVVAVSVDSHFSHLAWINTPRKNGGLGHMNIALLSDLTKQISRDYGVLLEGSGLALRGLFIIDPNGVIKHLSVNDLPVGRSVEETLRLVKAFQYVETHGEVCPANWTPDSPTIKPNPAASKEYFQKVNQ",
+    "sequence_length": 256,
+    "protein_name": "Thioredoxin-dependent peroxide reductase, mitochondrial (EC 1.11.1.24) (Peroxiredoxin-3) (Thioredoxin-dependent peroxiredoxin 3)",
+    "organism": "Pongo abelii (Sumatran orangutan) (Pongo pygmaeus abelii)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Cysteine sulfenic acid (-SOH) intermediate。",
+    "region_positions": [
+      107
+    ],
+    "positions_1based": [
+      108
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q5REY3，指定残基位置（从1开始）[108]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q5REY3_A1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": [
+          "UniProtKB:P35705"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q7UWK9",
+    "sequence": "MFRYELIGTDGGARRGVFHTPRGPVRTPGFMPVGTLGTVKGLTIDQVAATGADMILGNTYHLRLRPGHETVAALGGLHKMCGWDGPILTDSGGFQVFSLGAINKVNEHAATFRSHIDGAKIELTPEHSIEIQQALGSDVAMVLDHVIALPAPMTQVEDALARSIRWAARCRIAADREDQALFAIVQGGLDRTLRQQCASELAAMSFEGYAVGGLSVGEPPEDMYTTTGFTTPHLPADKPRYLMGVGTPRDLLENIARGIDLFDCVMPTRNGRNALAFTDEGPLKLRNAVHKLDTRPLMEDCPCLACRHSRGYLRHLFVAGEMLGPILLSHHNLMYYGRLMQATRDAIEAGEFEAFKNAKLAGWGHEPFQETV",
+    "sequence_length": 372,
+    "protein_name": "Queuine tRNA-ribosyltransferase (EC 2.4.2.29) (Guanine insertion enzyme) (tRNA-guanine transglycosylase)",
+    "organism": "Rhodopirellula baltica (strain DSM 10527 / NCIMB 13988 / SH1)",
+    "feature_type": "active_site",
+    "text": "该位点是催化活性位点：Nucleophile。",
+    "region_positions": [
+      262
+    ],
+    "positions_1based": [
+      263
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q7UWK9，指定残基位置（从1开始）[263]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q7UWK9_A2"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00168"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q40286",
+    "sequence": "CNKLKLDKAERGDKASVDNTELLKWLDLWEPGSVIYACLGSISGLTSWQLAELGLGLESTNQPFIWVIREGEKSEGLEKWILEEGYEERKRKREDFWIRGWSPQVLILSHPAIGAFFTHCGWNSTLEGISAGVPIVACPLFAEQFYNEKLVVEVLGIGVSVGVEAAVTWGLEDKCGAVMKKEQVKKAIEIVMDKGKEGEERRRRAREIGEMAKRTIEEGGSSYLDMEMLIQYVSERSPSRA",
+    "sequence_length": 241,
+    "protein_name": "Anthocyanidin 3-O-glucosyltransferase 4 (EC 2.4.1.115) (Flavonol 3-O-glucosyltransferase 4) (UDP-glucose flavonoid 3-O-glucosyltransferase 4)",
+    "organism": "Manihot esculenta (Cassava) (Jatropha manihot)",
+    "feature_type": "binding_site",
+    "text": "该位点参与an anthocyanidin结合。",
+    "region_positions": [
+      141
+    ],
+    "positions_1based": [
+      142
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q40286，指定残基位置（从1开始）[142]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q40286_B7"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": [
+          "UniProtKB:P51094"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "B9IW07",
+    "sequence": "MTSIAISSGSFDPITLGHLDIIKRGAKVFDEVYVVVLNNSSKKPFFSVEERLDLIREATKDIPNVKVDSHSGLLVEYAKMRNANAILRGLRAVSDFEYEMQITSMNRKLDENIETFFIMTNNQYSFLSSSIVKEVARYGGSVVDLVPPVVERALKEKFQTPLK",
+    "sequence_length": 163,
+    "protein_name": "Phosphopantetheine adenylyltransferase (EC 2.7.7.3) (Dephospho-CoA pyrophosphorylase) (Pantetheine-phosphate adenylyltransferase) (PPAT)",
+    "organism": "Bacillus cereus (strain Q1)",
+    "feature_type": "binding_site",
+    "text": "该位点参与substrate结合。",
+    "region_positions": [
+      9,
+      41,
+      73,
+      87
+    ],
+    "positions_1based": [
+      10,
+      42,
+      74,
+      88
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 B9IW07，指定残基位置（从1开始）[10, 42, 74, 88]。这个区域有什么功能？",
+    "source_site_ids": [
+      "B9IW07_B2",
+      "B9IW07_B4",
+      "B9IW07_B5",
+      "B9IW07_B6"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00151"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00151"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00151"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00151"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q5HGD2",
+    "sequence": "MEKYILSIDQGTTSSRAILFNQKGEIAGVAQREFKQYFPQSGWVEHDANEIWTSVLAVMTEVINENDVRADQIAGIGITNQRETTVVWDKHTGRPIYHAIVWQSRQTQSICSELKQQGYEQTFRDKTGLLLDPYFAGTKVKWILDNVEGAREKAENGDLLFGTIDTWLVWKLSGKAAHITDYSNASRTLMFNIHDLEWDDELLELLTVPKNMLPEVKASSEVYGKTIDYHFYGQEVPIAGVAGDQQAALFGQACFERGDVKNTYGTGGFMLMNTGDKAVKSESGLLTTIAYGIDGKVNYALEGSIFVSGSAIQWLRDGLRMINSAPQSESYATRVDSTEGVYVVPAFVGLGTPYWDSEARGAIFGLTRGTEKEHFIRATLESLCYQTRDVMEAMSKDSGIDVQSLRVDGGAVKNNFIMQFQADIVNTSVERPEIQETTALGAAFLAGLAVGFWESKDDIAKNWKLEEKFDPKMDEGEREKLYRGWKKAVEATQVFKTE",
+    "sequence_length": 498,
+    "protein_name": "Glycerol kinase (EC 2.7.1.30) (ATP:glycerol 3-phosphotransferase) (Glycerokinase) (GK)",
+    "organism": "Staphylococcus aureus (strain COL)",
+    "feature_type": "binding_site",
+    "text": "该位点参与ATP结合。",
+    "region_positions": [
+      11,
+      12,
+      13,
+      265,
+      308,
+      312,
+      409
+    ],
+    "positions_1based": [
+      12,
+      13,
+      14,
+      266,
+      309,
+      313,
+      410
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q5HGD2，指定残基位置（从1开始）[12, 13, 14, 266, 309, 313, 410]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q5HGD2_B2",
+      "Q5HGD2_B4",
+      "Q5HGD2_B5",
+      "Q5HGD2_B17",
+      "Q5HGD2_B19",
+      "Q5HGD2_B21",
+      "Q5HGD2_B23"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00186"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00186"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00186"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00186"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00186"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00186"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00186"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q8EPD4",
+    "sequence": "MLKDLFGKRKKYASIPSEKAKMDVPEGLMQKCSNCKKIYYRKEMVKALQVCPNCDYHHPMTAWDRIDSLFDNGTFEEWDKEITSANPLDFPEYESKIAKDREKTSLSEGVVTGKGKVNNVQIAFAVMDSHFRMGSMGSAIGEKITRAIEAAREESIPFVIFTASGGARMQEGVLSLMQMAKTSFAVKRFRDSGGLMISVMTHPTTGGVSASFASIGDYNFAEPGALIGFAGRRIIEQTIREKLPSDFQTAEFQLHHGQVDKVIHRQDMNDTLGKLLKMHMDGRQLK",
+    "sequence_length": 286,
+    "protein_name": "Acetyl-coenzyme A carboxylase carboxyl transferase subunit beta (ACCase subunit beta) (Acetyl-CoA carboxylase carboxyltransferase subunit beta) (EC 2.1.3.15)",
+    "organism": "Oceanobacillus iheyensis (strain DSM 14371 / CIP 107618 / JCM 11309 / KCTC 3954 / HTE831)",
+    "feature_type": "binding_site",
+    "text": "该位点参与锌结合。",
+    "region_positions": [
+      31,
+      34,
+      50,
+      53
+    ],
+    "positions_1based": [
+      32,
+      35,
+      51,
+      54
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q8EPD4，指定残基位置（从1开始）[32, 35, 51, 54]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q8EPD4_B1",
+      "Q8EPD4_B2",
+      "Q8EPD4_B3",
+      "Q8EPD4_B4"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01395"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01395"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01395"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01395"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "A1A1R9",
+    "sequence": "MALSAAIILAAGEGTRMRSNKPKVLHTLAGKTFLNRVMDSVAALDPDTLAVVVHYQAERVAEAARSYNEHVTIVEQDDIPGTGRAVQCAMAQLTQKDDLDGAVLIAASDMPLLDTDTLDQLLAFHEKSGNGATVLTTILDDPTGYGRIIRDSEGNVLRIVEQKDANSSELAVREVNTSVYVFDAKLLAEAIANLKSNNAQGEFYLTDALEAAKANGAVGAFAAPDPLSVEGVNDRVQLAALAKAHNKRVCEHWMREGVTILDPDTTWIEDDVQIARDAVILPGCFLQGHTVIGEAAEVGPYTTLIGATIDAEAHVERSRVQETHIGRAANIGPWTYLRPGNELGEGSKAGAFVEMKKAHIGNGTKVPHLSYVGDADLGEHTNIGGGTITANYDGVHKHHTTIGSNVHVGAGNLFVAPVTVGDGVTTGAGSVVRHDVPSDSMVYSENTQHVVEGWKPEWER",
+    "sequence_length": 460,
+    "protein_name": "Bifunctional protein GlmU [Includes: UDP-N-acetylglucosamine pyrophosphorylase (EC 2.7.7.23) (N-acetylglucosamine-1-phosphate uridyltransferase); Glucosamine-1-phosphate N-acetyltransferase (EC 2.3.1.",
+    "organism": "Bifidobacterium adolescentis (strain ATCC 15703 / DSM 20083 / NCTC 11814 / E194a)",
+    "feature_type": "binding_site",
+    "text": "该位点参与acetyl-CoA结合。",
+    "region_positions": [
+      390,
+      391,
+      427
+    ],
+    "positions_1based": [
+      391,
+      392,
+      428
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 A1A1R9，指定残基位置（从1开始）[391, 392, 428]。这个区域有什么功能？",
+    "source_site_ids": [
+      "A1A1R9_B15",
+      "A1A1R9_B16"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01631"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01631"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "B0SKS9",
+    "sequence": "MSSIFKEGIYDTGSYARTGTLDLNGIQIQTPIFMPVGTRGSIKSLTSEDIDELGYNLILANTYHLYLKPGKEVFDHFQGLKNFMSYKKALLTDSGGFQVFSLASLFKFEDDGVRFQSHIDGSHHKFTPASVIDMQRSIGSDIMMVLDDCAPYGSDTKRLELALDRTHRWAKESFAYWMENPGGQNVFPIVQGGVNETLRLRSLETLQKIDFPGIAIGGLSVGEPRPEYIRILECMAPHLDKSRPRYLMGVGTVVDILEGVKNGIDMFDCVLPTRNARNGQVFTSKGKINLRNESHRLSDSPIDPQCECKVCKTYSLGYIRHLHKVKELTAFSLSTYHNLFFMQSFMEKMRKSIEIGNFQGFYDHWKNLFGS",
+    "sequence_length": 371,
+    "protein_name": "Queuine tRNA-ribosyltransferase (EC 2.4.2.29) (Guanine insertion enzyme) (tRNA-guanine transglycosylase)",
+    "organism": "Leptospira biflexa serovar Patoc (strain Patoc 1 / ATCC 23582 / Paris)",
+    "feature_type": "binding_site",
+    "text": "该位点参与锌结合。",
+    "region_positions": [
+      305,
+      307,
+      310,
+      336
+    ],
+    "positions_1based": [
+      306,
+      308,
+      311,
+      337
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 B0SKS9，指定残基位置（从1开始）[306, 308, 311, 337]。这个区域有什么功能？",
+    "source_site_ids": [
+      "B0SKS9_B5",
+      "B0SKS9_B6",
+      "B0SKS9_B7",
+      "B0SKS9_B8"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00168"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00168"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00168"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00168"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "B1Y0T1",
+    "sequence": "MRILVANDDGYLAPGLAALVAVCKEFGDVEVVAPEQNASGTSNALTLTRPLSVHTAANGFRYVNGTPSDCVHVALTGLLAQRPDLVVSGINNGANMGDDTIYSGTVAAAMEGYLFGVPAIAFSLVDKGWSHLDAATRAARGVLAHVLASGWHREHWLLNVNIPSRPDAAELPLQITRLGKRHASEPVICQTSPRGEPIYWIGAAGDAREAGEGTDFHAVANGHVSITPLQVDLTDHGRLGTWSQRWQDHGSRA",
+    "sequence_length": 253,
+    "protein_name": "5'-nucleotidase SurE (EC 3.1.3.5) (Nucleoside 5'-monophosphate phosphohydrolase)",
+    "organism": "Leptothrix cholodnii (strain ATCC 51168 / LMG 8142 / SP-6) (Leptothrix discophora (strain SP-6))",
+    "feature_type": "binding_site",
+    "text": "该位点参与a divalent metal cation结合。",
+    "region_positions": [
+      7,
+      8,
+      38,
+      90
+    ],
+    "positions_1based": [
+      8,
+      9,
+      39,
+      91
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 B1Y0T1，指定残基位置（从1开始）[8, 9, 39, 91]。这个区域有什么功能？",
+    "source_site_ids": [
+      "B1Y0T1_B1",
+      "B1Y0T1_B2",
+      "B1Y0T1_B3",
+      "B1Y0T1_B4"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00060"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00060"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00060"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00060"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q3C1J8",
+    "sequence": "MNSIQFPLLDRTTQNSVISTTLNDLSNWSRLSSLWPLLYGTSCCFIEFASLIGSRFDFDRYGLVPRSSPRQADLILTAGTVTMKMAPSLVRLYEQMPEPKYVIAMGACTITGGMFSTDSYSTVRGVDKLIPVDVYLPGCPPKPEAVIDAITKLRKKISRELYEDRIRSQRANRCFTTNHKFHVQHSIHTGNYDQRVLYQPPSTSEIPTEIFFKYKNSVSSPELVN",
+    "sequence_length": 225,
+    "protein_name": "NAD(P)H-quinone oxidoreductase subunit K, chloroplastic (EC 7.1.1.-) (NAD(P)H dehydrogenase subunit K) (NADH-plastoquinone oxidoreductase subunit K)",
+    "organism": "Nicotiana sylvestris (Wood tobacco) (South American tobacco)",
+    "feature_type": "binding_site",
+    "text": "该位点参与[4Fe-4S] cluster结合。",
+    "region_positions": [
+      42,
+      43,
+      107,
+      138
+    ],
+    "positions_1based": [
+      43,
+      44,
+      108,
+      139
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q3C1J8，指定残基位置（从1开始）[43, 44, 108, 139]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q3C1J8_B1",
+      "Q3C1J8_B2",
+      "Q3C1J8_B3",
+      "Q3C1J8_B4"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01356"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01356"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01356"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01356"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "P61726",
+    "sequence": "MADARRAPLKDQTDVSGARVLIVEARFYDDIQDALLEGAVAELKAAGATHDVLTVPGALEIPAAVAIAIDSAEAAGKPYDAAIALGCVVRGETIHFEIVSMESARALMDLSVARKFPLGNGIITVNTDEQAWARAKPGDLNKGGDAARAALAMLRIKRRLAKA",
+    "sequence_length": 163,
+    "protein_name": "6,7-dimethyl-8-ribityllumazine synthase 1 (DMRL synthase 1) (LS 1) (Lumazine synthase 1) (EC 2.5.1.78)",
+    "organism": "Rhodopseudomonas palustris (strain ATCC BAA-98 / CGA009)",
+    "feature_type": "binding_site",
+    "text": "该位点参与(2S)-2-hydroxy-3-oxobutyl phosphate结合。",
+    "region_positions": [
+      91,
+      92,
+      133
+    ],
+    "positions_1based": [
+      92,
+      93,
+      134
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 P61726，指定残基位置（从1开始）[92, 93, 134]。这个区域有什么功能？",
+    "source_site_ids": [
+      "P61726_B4",
+      "P61726_B6"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00178"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00178"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q4URB7",
+    "sequence": "MTLWVLGLNHQTAPVDLRERAAFAGDALPRALDSLRILPQVREAALLSTCNRTELYAMADDPQTLVAWLDMHAPGLSGYLYQHRDAEAVRHLFRVATGLDSMVLGEPQILGQVKDAWAVARAHGALGSGLDRLFQQTFSVAKRARTDTRVGANPVSVASTAVRLAQESFARLNESTVLLVGAGETIELAAKHLSEGRVRRLLIANRTLAHAQTLATQHGGVALPLTELDRHLAEADVVFSATAAREPVVTRVQVEQALRTRKRKPMLLFDLAVPRDIEASVAELSDAYLYTVDDLERAVEDNRRSRREAADQAEAIIDLQVARYVETLQANERQAPLKRLRAFGDSTRDELLAKARQQLSNGKPADEVLEQLAHALTNRLLHPPTAALRDAALNNDLDLTSAADRLFPEKPGYRHPPVATPIVRTDDANPAP",
+    "sequence_length": 432,
+    "protein_name": "Glutamyl-tRNA reductase (GluTR) (EC 1.2.1.70)",
+    "organism": "Xanthomonas campestris pv. campestris (strain 8004)",
+    "feature_type": "binding_site",
+    "text": "该位点参与NADP(+)结合。",
+    "region_positions": [
+      180,
+      181,
+      182,
+      183,
+      184,
+      185
+    ],
+    "positions_1based": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q4URB7，指定残基位置（从1开始）[181, 182, 183, 184, 185, 186]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q4URB7_B5"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00087"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q3BTU8",
+    "sequence": "MTLQRPWTGVVLAGGRSSRMGQDKALLPWHGRPLLEQMQALLRQAGAQHVVVSGNRPEYAGIADVHPDLGPLGGLASVIANAADATTLVVVPVDMPLLSAALLGKLLAPSQHRCVAFEDQMLPMCLRLDASVREALTVLMAGAASSRSLRALQHSLQCHRVTVTASERAEFVNCNTPEQWSRLIHENPD",
+    "sequence_length": 189,
+    "protein_name": "Molybdenum cofactor guanylyltransferase (MoCo guanylyltransferase) (EC 2.7.7.77) (GTP:molybdopterin guanylyltransferase) (Mo-MPT guanylyltransferase) (Molybdopterin guanylyltransferase) (Molybdopterin",
+    "organism": "Xanthomonas euvesicatoria pv. vesicatoria (strain 85-10) (Xanthomonas campestris pv. vesicatoria)",
+    "feature_type": "binding_site",
+    "text": "该位点参与镁结合。",
+    "region_positions": [
+      93
+    ],
+    "positions_1based": [
+      94
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q3BTU8，指定残基位置（从1开始）[94]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q3BTU8_B5"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00316"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "A1AF39",
+    "sequence": "MKQYLELMQKVLDEGTQKNDRTGTGTLSIFGHQMRFNLQDGFPLVTTKRCHLRSIIHELLWFLQGDTNIAYLHENNVTIWDEWADENGDLGPVYGKQWRAWPTPDGRHIDQITTVLNQLKNDPDSRRIIVSAWNVGELDKMALAPCHAFFQFYVADGKLSCQLYQRSCDVFLGLPFNIASYALLVHMMAQQCDLEVGDFVWTGGDTHLYSNHMDQTHLQLSREPRPLPKLIIKRKPESIFDYRFEDFEIEGYDPHPGIKAPVAI",
+    "sequence_length": 264,
+    "protein_name": "Thymidylate synthase (TS) (TSase) (EC 2.1.1.45)",
+    "organism": "Escherichia coli O1:K1 / APEC",
+    "feature_type": "binding_site",
+    "text": "该位点参与(6R)-5,10-methylene-5,6,7,8-tetrahydrofolate结合。",
+    "region_positions": [
+      50,
+      168,
+      262
+    ],
+    "positions_1based": [
+      51,
+      169,
+      263
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 A1AF39，指定残基位置（从1开始）[51, 169, 263]。这个区域有什么功能？",
+    "source_site_ids": [
+      "A1AF39_B2",
+      "A1AF39_B3",
+      "A1AF39_B4"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00008"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00008"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00008"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "B6J7A4",
+    "sequence": "MSEKRVEKKLIHYVKKALNDYHMINTGDRVMVCLSGGKDSYTLLSLLNSIRIEGNYKFDIFAFVLDQSQPGWDDSALRGWLDDKKIPYEILTRDTYSIVKEKIPAGKMYCSLCSRLRRGIIYRYAEEQGFSKIALGHHRDDLIQTLLMSVFYNGQIRSMPPKLLSDNKRHVLIRPLAYCQERDIIKYAMEQQFPLIPCNLCGSQKNLMRQRVKRLISDLAKENPKVPSNMLRALSNIKPSQLMDHELWNFRELNVD",
+    "sequence_length": 256,
+    "protein_name": "tRNA-cytidine(32) 2-sulfurtransferase (EC 2.8.1.-) (Two-thiocytidine biosynthesis protein A) (tRNA 2-thiocytidine biosynthesis protein TtcA)",
+    "organism": "Coxiella burnetii (strain CbuK_Q154) (Coxiella burnetii (strain Q154))",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：PP-loop motif。",
+    "region_positions": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "positions_1based": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 B6J7A4，指定残基位置（从1开始）[35, 36, 37, 38, 39, 40]。这个区域有什么功能？",
+    "source_site_ids": [
+      "B6J7A4_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_01850"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q15RR1",
+    "sequence": "MTAVTRFAPSPTGFLHVGGARTALYSWLYAKSQGGKFVLRIEDTDIERSTQEAIDAILEGMEWLGLTWDDGPYYQTKRFDRYKALINEMLEEGKAYKCFMSSAELDEIREKQKANGEKPRYPGTWRDRTDHPEGEPFVIRFKNPLEGKVLVKDHIRGNIEIANSELDDLIILRSDGTPTYNFCVVVDDWDMGITHVVRGEDHINNTPRQINILQALGAPVPEYAHVSMILGDDGKKLSKRHGAVSVMQYRDDGFLPQALLNYLVRLGWSYGDQEIFSKEEMIELFSLDAIGQSASAFNTDKLIWLNQHYIKELPVSEVLPYAKWHFEQQGIDVSNGPALEEVIKVQADRVKTLKELAEISGYFYQEYEDFDEKAAKKHLRPVAQEPLEAVKAALMALSTWNAETIHEAINKTAETLGVGMGKVGMPLRVAATGSGNSPSLDVTLNLLKPEQIAQRIDKALIYIANRQQS",
+    "sequence_length": 469,
+    "protein_name": "Glutamate--tRNA ligase (EC 6.1.1.17) (Glutamyl-tRNA synthetase) (GluRS)",
+    "organism": "Pseudoalteromonas atlantica (strain T6c / ATCC BAA-1087)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：'HIGH' region。",
+    "region_positions": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "positions_1based": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q15RR1，指定残基位置（从1开始）[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q15RR1_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00022"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q7NTI2",
+    "sequence": "MTQTALLQDLEARGLIAQTTDMAALQELLNKESVTLYCGFDPTADSLHIGSLVPILMLKRFQQAGHRPVALVGGATGMIGDPSFKAAERKLNTPDVIEGWVEKIRKQVEPFLSFEGENAAVMANNYDWFGKMNALEFLRDIGKHFSVNAMIKKESVQQRINRDDQGISYTEFSYSLLQGYDFAELNQRLGCKLQIGGSDQWGNITAGTDLTRRLNQTQVYGLTMPLVTKADGTKFGKTESGTIWLDAKKTSPYAFYQFWLGTADADVYKFLRYFSFLSVDEIASIEEADKSREGKPEGQRILAEQVTELVHGKAALEAAQRITHSLFSNDLTNLTADDFAQLAQDGLPTIKLDKSASGLIDALAAGGLAKSKSEARTFIQSGAVSVNGIKVDSLEHAIGDGERLFGQYSLLKRGKKLYALVDWQ",
+    "sequence_length": 424,
+    "protein_name": "Tyrosine--tRNA ligase (EC 6.1.1.1) (Tyrosyl-tRNA synthetase) (TyrRS)",
+    "organism": "Chromobacterium violaceum (strain ATCC 12472 / DSM 30191 / JCM 1249 / CCUG 213 / NBRC 12614 / NCIMB 9131 / NCTC 9757 / MK)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：'HIGH' region。",
+    "region_positions": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "positions_1based": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q7NTI2，指定残基位置（从1开始）[42, 43, 44, 45, 46, 47, 48, 49, 50, 51]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q7NTI2_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "O81045",
+    "sequence": "MDLCRSSILLLIIALLSPRTLSMRYELKSSKTKCIGEEIHENAMSIGKYFIVNPNEDNHPLPDSHKIIVKVMPPQGKNLHEADKVEAGQFSFTAYENGSYVACITAIDYKPETTLTIDFDWKTGVHSKEWTNVAKKSQVDMMEYQVKTLMDTVISIHEEMYYLREREEEMQELNRSTNSKMAWLSFGSLVVCLSVAGLQFWHLKTFFEKKKLI",
+    "sequence_length": 213,
+    "protein_name": "Transmembrane emp24 domain-containing protein p24delta8 (p24 family protein delta2b) (p24delta2b) (p24 family protein delta8) (p24delta8)",
+    "organism": "Arabidopsis thaliana (Mouse-ear cress)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：COPI vesicle coat-binding。",
+    "region_positions": [
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+    ],
+    "positions_1based": [
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 O81045，指定残基位置（从1开始）[206, 207, 208, 209, 210, 211, 212, 213]。这个区域有什么功能？",
+    "source_site_ids": [
+      "O81045_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "P22760",
+    "sequence": "MGRKSLYLLIVGILIAYYIYTPLPDNVEEPWRMMWINAHLKTIQNLATFVELLGLHHFMDSFKVVGSFDEVPPTSDENVTVTETKFNNILVRVYVPKRKSEALRRGLFYIHGGGWCVGSAALSGYDLLSRWTADRLDAVVVSTNYRLAPKYHFPIQFEDVYNALRWFLRKKVLAKYGVNPERIGISGDSAGGNLAAAVTQQLLDDPDVKIKLKIQSLIYPALQPLDVDLPSYQENSNFLFLSKSLMVRFWSEYFTTDRSLEKAMLSRQHVPVESSHLFKFVNWSSLLPERFIKGHVYNNPNYGSSELAKKYPGFLDVRAAPLLADDNKLRGLPLTYVITCQYDLLRDDGLMYVTRLRNTGVQVTHNHVEDGFHGAFSFLGLKISHRLINQYIEWLKENL",
+    "sequence_length": 399,
+    "protein_name": "Deacylase AADAC (EC 3.-.-.-) (Acetylesterase AADAC) (EC 3.1.1.6) (Arylacetamide deacetylase) (Arylalkyl acylamidase AADAC) (EC 3.5.1.76) (Diacylglycerol lipase activity AADAC) (EC 3.1.1.79)",
+    "organism": "Homo sapiens (Human)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：Involved in the stabilization of the negatively charged intermediate by the form。",
+    "region_positions": [
+      110,
+      111,
+      112
+    ],
+    "positions_1based": [
+      111,
+      112,
+      113
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 P22760，指定残基位置（从1开始）[111, 112, 113]。这个区域有什么功能？",
+    "source_site_ids": [
+      "P22760_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": [
+          "UniProtKB:Q5NUF3"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q0II71",
+    "sequence": "MGNRAGRSDFEWVYTDQPHTQRRKEMLAKYPAIKALMRPDPYLKWTVTAMVLAQLLACWLAQGLAWRWLFFWAYAFGGCVNHSLTLAIHDISHNTAFGTGRPSRNRWFAIFANLPVGLPYAASFKKYHVDHHRYLGGDGLDVDVPTYFEGRLFCTPARKLLWLALQPFFYTLRPLCVHPKAMTRMELCNTLVQLAADATIYALWGLKPMVYLLASSLLGLGLHPISGHFVAEHYMFLKGHETYSYYGPLNWITFNVGYHMEHHDFPSIPSCNLPLVRKIAPEYYDHLPQHHSWVKVLWDFVFDDSLGPFARVKRVCKLAENRL",
+    "sequence_length": 323,
+    "protein_name": "Sphingolipid delta(4)-desaturase/C4-monooxygenase DES2 (EC 1.14.18.5) (EC 1.14.19.17) (Degenerative spermatocyte homolog 2) (Sphingolipid 4-desaturase) (Sphingolipid C4-monooxygenase)",
+    "organism": "Bos taurus (Bovine)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：Histidine box-1。",
+    "region_positions": [
+      88,
+      89,
+      90,
+      91,
+      92
+    ],
+    "positions_1based": [
+      89,
+      90,
+      91,
+      92,
+      93
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q0II71，指定残基位置（从1开始）[89, 90, 91, 92, 93]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q0II71_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000305"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "B0KMR5",
+    "sequence": "MSARWTTAVLDPQITGGLAVARSPDGFLVDANGALFPRDWLKRQDLDVLCEHGIGHFDGQPVFLLELRSATDVPGCSWRGLRAFMLEGDFDTYKVLGYAAQIGTWAREHRFCGSCGQAMTQIRWERAMYCQPCDLRSYPRISPSMIVLVTRGDEILLARSPRFVTGVYSTLAGFAEPGESAEDCLVREVREEVAVEVQNIQYVGSQCWPFPHSMMLGFHAEYAGGDIVMQPDEIEDAQWFSVHDLPPLPAGRSIARYLIDLYVARRLGLPEPVLPR",
+    "sequence_length": 276,
+    "protein_name": "NAD-capped RNA hydrolase NudC (DeNADding enzyme NudC) (EC 3.6.1.-) (NADH pyrophosphatase) (EC 3.6.1.22)",
+    "organism": "Pseudomonas putida (strain GB-1)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：Nudix box。",
+    "region_positions": [
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193
+    ],
+    "positions_1based": [
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 B0KMR5，指定残基位置（从1开始）[173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194]。这个区域有什么功能？",
+    "source_site_ids": [
+      "B0KMR5_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00297"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q9EUU8",
+    "sequence": "MSMGILDELDWRGLIAQSTDRETLANDLANGPMTVYSGFDPTAPSLHAGHLVPLLTLRRFQRAGHRPIVLAGGATGMIGDPRDTGERTLNTADTVADWAGRIRGQLERFVEFDDTPTGAIVENNLNWTGRLSAIEFLRDLGKYFSVNVMLDRETVRRRLEGDGISYTEFSYMLLQANDFVELHQRYGCALQIGGSDQWGNIVAGARLVRQKLGATVHAMTTPLVTDSEGKKFGKSTGGGNLWLDPEMTSPYAWYQYFVNTADADVIGYLRWFTFLSADEIAELEDATQNRAHERAAQKRLARELTTLVHGEGATTAVELASQALFGRAELADLDESTLGAALREASNGQVAELKPGGPDSIVDLLVETGLAASKGAARRNVAEGGVYVNNIRIESDEWIPQHSDFLHERWLVLRRGKRHIAGVERVGA",
+    "sequence_length": 428,
+    "protein_name": "Tyrosine--tRNA ligase (EC 6.1.1.1) (Tyrosyl-tRNA synthetase) (TyrRS)",
+    "organism": "Mycolicibacterium fortuitum (Mycobacterium fortuitum)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：'HIGH' region。",
+    "region_positions": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "positions_1based": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q9EUU8，指定残基位置（从1开始）[41, 42, 43, 44, 45, 46, 47, 48, 49, 50]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q9EUU8_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "Q54DX7",
+    "sequence": "MDSNNSNNNNKNLKQICDIPKPQFLSKGVFTLVGVLCKFWISMNTVTTSGIDKLVNEIDKTHQLKRPMITIANHSSNLDDPLLWGVLPNRILMDPSKQRWTLGASNILFTNWFYSKFFSLGKCIKIVRGDGIYQDGMNESIDRLSEGQWLHIFPEGRISQQTQLLYFKWGLGRLVGECYRRTGVVPLVVPIYHQGMEKSMPLAKLPIPRVGINLDIKVGDNIYCDQVISKYIDDNKISDLTDYLSQDDKKRKDFYKTITLHIEDEYQKIIPPTNRGRFSHPTIKD",
+    "sequence_length": 285,
+    "protein_name": "Taffazin (Taz) (EC 2.3.1.-) (1-acylglycerophosphocholine O-acyltransferase)",
+    "organism": "Dictyostelium discoideum (Social amoeba)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：HXXXXD motif。",
+    "region_positions": [
+      73,
+      74,
+      75,
+      76,
+      77,
+      78
+    ],
+    "positions_1based": [
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q54DX7，指定残基位置（从1开始）[74, 75, 76, 77, 78, 79]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q54DX7_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": [
+          "UniProtKB:Q3TFD2"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "A0A0C5Q309",
+    "sequence": "MTEVDDGCGGRLRGSVLLEDECDLKQECETPTHSLVQGRDPPVVVVWRNVVLMSVLHTAAVYGLVLLPSASAYTLLAFCFVSSALGITAGAHRLWSHRSYKASLPLRIFLAVANSMGFQNDIYEWARDHRVHHKYSETDADPHNASRGFFFAHIGWLLVKKHPKVIENGQKLELSDLKNDRVVMFQRRFYKHSVVVMCFLIPAMLPWFLWAESLWVGYFVPVLLRYALVLNATWLVNSAAHMWGNQPYDVNINPRENRFVTFSAIGEGFHNYHHTFPYDYATSEFGCRLNLTTCFINLMCVLGLAKDCRRVPTELVMARVKRTGDGSHRSG",
+    "sequence_length": 331,
+    "protein_name": "Acyl-CoA desaturase 1 (EC 1.14.19.1) (Delta(9)-desaturase 1) (Delta-9 desaturase 1) (Fatty acid desaturase 1) (Stearoyl-CoA desaturase 1)",
+    "organism": "Tachysurus fulvidraco (Yellow catfish) (Pimelodus fulvidraco)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：Histidine box-1。",
+    "region_positions": [
+      91,
+      92,
+      93,
+      94,
+      95,
+      96
+    ],
+    "positions_1based": [
+      92,
+      93,
+      94,
+      95,
+      96,
+      97
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 A0A0C5Q309，指定残基位置（从1开始）[92, 93, 94, 95, 96, 97]。这个区域有什么功能？",
+    "source_site_ids": [
+      "A0A0C5Q309_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": [
+          "UniProtKB:P13516"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q5U4S8",
+    "sequence": "MAVLDLALQGLAIFGCILFFVLWFMHFLSIVYTRLHLNKKVSDKQPYSKLPGVSLLKPLKGVDSNLINNLETFFELDYPKFEILLCVQDLDDPAVDVCKKLLGKYPSVDAKLFIGGKKVGINPKINNLMPGYEVAKYDLIWICDSGIKVKPDTLTDMANQMTEKVGLVHGLPYVADRQGFAATLEQVYFGTSHPRSYISANVTGIKCVTGMSCLMRKEVLDQAGGLIAFAQYIAEDYFMAKAIADRGWKFSMATQVAMQNSGCYSISQFQSRMIRWAKLRINMLPATIICEPISECFVASLIIGWAAHHIFRWDIMVFFMCHCLAWFIFDYIQLRGVQGGPLNFSKLDYAVAWFIRESMTIYIFLSALWDPTISWRTGRYRLRCGGTAEEILDV",
+    "sequence_length": 394,
+    "protein_name": "Ceramide glucosyltransferase-B (EC 2.4.1.80) (Glycosylceramide synthase-B) (UDP-glucose ceramide glucosyltransferase-B)",
+    "organism": "Xenopus laevis (African clawed frog)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：(Q/R)XXRW。",
+    "region_positions": [
+      271,
+      272,
+      273,
+      274,
+      275
+    ],
+    "positions_1based": [
+      272,
+      273,
+      274,
+      275,
+      276
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q5U4S8，指定残基位置（从1开始）[272, 273, 274, 275, 276]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q5U4S8_M4"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000305"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "Q68Y52",
+    "sequence": "MSGATKFIKCVTVGDGAVGKTCMLICYTSNKFPTDYIPTVFDNFSANVSVDGNIVNLGLWDTAGQEDYSRLRPLSYRGADIFVLAFSLISRASYENVLKKWMPELRRFAPNVPIVLVGTKLDLRDHRSYLADHPAASAITTAQGEELRKQIGAAAYIECSSKTQQNIKAVFDTAIKVVLQPPRRRGETTMARKKTRRSTGCSLKNLMCGSACVV",
+    "sequence_length": 214,
+    "protein_name": "Rac-like GTP-binding protein 2 (EC 3.6.5.2) (OsRac2)",
+    "organism": "Oryza sativa subsp. japonica (Rice)",
+    "feature_type": "motif",
+    "text": "该位点是序列 motif：Effector region。",
+    "region_positions": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "positions_1based": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q68Y52，指定残基位置（从1开始）[36, 37, 38, 39, 40, 41, 42, 43, 44]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q68Y52_M1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "P51572",
+    "sequence": "MSLQWTAVATFLYAEVFVVLLLCIPFISPKRWQKIFKSRLVELLVSYGNTFFVVLIVILVLLVIDAVREIRKYDDVTEKVNLQNNPGAMEHFHMKLFRAQRNLYIAGFSLLLSFLLRRLVTLISQQATLLASNEAFKKQAESASEAAKKYMEENDQLKKGAAVDGGKLDVGNAEVKLEEENRSLKADLQKLKDELASTKQKLEKAENQVLAMRKQSEGLTKEYDRLLEEHAKLQAAVDGPMDKKEE",
+    "sequence_length": 246,
+    "protein_name": "B-cell receptor-associated protein 31 (BCR-associated protein 31) (Bap31) (6C6-AG tumor-associated antigen) (Protein CDM) (p28)",
+    "organism": "Homo sapiens (Human)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Cleavage; by caspase-8。",
+    "region_positions": [
+      163,
+      164,
+      237,
+      238
+    ],
+    "positions_1based": [
+      164,
+      165,
+      238,
+      239
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 P51572，指定残基位置（从1开始）[164, 165, 238, 239]。这个区域有什么功能？",
+    "source_site_ids": [
+      "P51572_S1",
+      "P51572_S2"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": []
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "P17819",
+    "sequence": "MVKVAINGFGRIGRLVLRIALQRKALEVVAVNDPFISVDYAAYMFKYDSTHGRYKGEVTTSGNDLVIDGHKIAVFQEKDPANLPWGKLGVDIVIDSTGVFKELDSAQKHLDAGAKKVVITAPSKTAPMFVVGVNEDKYNGETIVSNASCTTNCLAPIAKIINDEFGIDEALMTTVHSITATQKTVDGPSHKDWRGGRTASGNIIPSSTGAAKAVGKVLPELQGKLTGMAFRVPTVDVSVVDLTVKLAKEATYDEIKAAVKKASQGKLKNVVGYTEDSVVSSDFLGDTHSTIFDASAGIQLSPKFVKVVAWYDNEYGYSERVVDLVEHVA",
+    "sequence_length": 329,
+    "protein_name": "Glyceraldehyde-3-phosphate dehydrogenase 1 (GAPDH 1) (EC 1.2.1.12)",
+    "organism": "Kluyveromyces lactis (strain ATCC 8585 / CBS 2359 / DSM 70799 / NBRC 1267 / NRRL Y-1140 / WM37) (Yeast) (Candida sphaerica)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Activates thiol group during catalysis。",
+    "region_positions": [
+      175
+    ],
+    "positions_1based": [
+      176
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 P17819，指定残基位置（从1开始）[176]。这个区域有什么功能？",
+    "source_site_ids": [
+      "P17819_S1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "Q9EQV9",
+    "sequence": "MKLYGLGVLVAIILYEKHGLAFQSGHVLSALPRTSRQVQLLQNLTTTYEVVLWQPVTAEFIEKKKEVHFFVNASDVNSVKAYLNASRIPFNVLMNNVEDLIQQQTSNDTVSPRASSSYYEQYHSLNEIYSWIEVITEQHPDMLQKIYIGSSYEKYPLYVLKVSGKEHRVKNAIWIDCGIHAREWISPAFCLWFIGYVTQFHGKENTYTRLLRHVDFYIMPVMNVDGYDYTWKKNRMWRKNRSVHMNNRCVGTDLNRNFASKHWCEKGASSFSCSETYCGLYPESEPEVKAVADFLRRNINHIKAYISMHSYSQQILFPYSYNRSKSKDHEELSLVASEAVRAIESINKNTRYTHGSGSESLYLAPGGSDDWIYDLGIKYSFTIELRDTGRYGFLLPERFIKPTCAEALAAVSKIAWHVIRNS",
+    "sequence_length": 422,
+    "protein_name": "Carboxypeptidase B2 (EC 3.4.17.20) (Carboxypeptidase R) (CPR) (Carboxypeptidase U) (CPU) (Thrombin-activable fibrinolysis inhibitor) (TAFI)",
+    "organism": "Rattus norvegicus (Rat)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Cleavage; by thrombin。",
+    "region_positions": [
+      322,
+      323
+    ],
+    "positions_1based": [
+      323,
+      324
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q9EQV9，指定残基位置（从1开始）[323, 324]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q9EQV9_S1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "Q5HNJ4",
+    "sequence": "MSKLILAVNAGSSSLKFQLIKMPEEKLVTKGVIERIGLSDSIFTIHVNGEKLTDIRDIHNHEEAVNIMLDSFKEHEMIKDITDIQGTGHRVVHGGETFPKSVVVTDEVESQIEELSELAPLHNPANLMGIRAFRKLLPEIPHVAVFDTSFHQTMPEQAYLYSLPYHYYEDYGIRKYGFHGTSHKYVSRRAAQIVGRPIEDLRIISCHIGNGASIAAIDGGESIDTSMGFTPLAGVTMGTRSGNLDPALIPFIMEKTGKTADEVLEILNKESGLLGLTGTSSDLRDLTEEAKHGRQRSRVALDLFASKIHKYIGSYAARMHGVDVIVFTAGIGENSHIIRGKVLEGLEFMGVYWDPKKNESLHGEEGYINYPHSPVKVLVVPTDEEVMISRDVIKYGKLNDNTPKKEEFDTNESIEVN",
+    "sequence_length": 417,
+    "protein_name": "Acetate kinase (EC 2.7.2.1) (Acetokinase)",
+    "organism": "Staphylococcus epidermidis (strain ATCC 35984 / DSM 28319 / BCRC 17069 / CCUG 31568 / BM 3577 / RP62A)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Transition state stabilizer。",
+    "region_positions": [
+      178,
+      239
+    ],
+    "positions_1based": [
+      179,
+      240
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q5HNJ4，指定残基位置（从1开始）[179, 240]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q5HNJ4_S1",
+      "Q5HNJ4_S2"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00020"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00020"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q91V57",
+    "sequence": "MALTLFDTDEYRPPVWKSYLYQLQQEAPHPRRVTCTCEVENRPKYYGREYHGMISREETDQLLSVAEGSYLIRESQRQPGTYTLALRFGSQTRNFRLYYDGKHFVGEKRFESIHDLVTDGLITLYIETKAAEYIAKMTINPIYEHIGYTTLNREPAYKQHMAVLKETHDEKEATGQDGVSEKRLTSLVRRATLKENEQIPKYEKVHNFKVHTFRGPHWCEYCANFMWGLIAQGVKCADCGLNVHKQCSKMVPNDCKPDLKHVKKVYSCDLTTLVKAHITKRPMVVDMCIREIESRGLNSEGLYRVSGFSDLIEDVKMAFDRDGEKADISVNMYEDINIITGALKLYFRDLPIPLITYDAYPKFIESAKIMDPDEQLETLHEALRSLPPAHCETLRYLMAHLKRVTLHEKENLMSAENLGIVFGPTLMRSPELDPMAALNDIRYQRLVVELLIKNEDILF",
+    "sequence_length": 459,
+    "protein_name": "N-chimaerin (A-chimaerin) (Alpha-chimerin) (N-chimerin) (NC) (Rho GTPase-activating protein 2)",
+    "organism": "Mus musculus (Mouse)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Arginine finger; crucial for GTP hydrolysis by stabilizing the transition state。",
+    "region_positions": [
+      303
+    ],
+    "positions_1based": [
+      304
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q91V57，指定残基位置（从1开始）[304]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q91V57_S1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "PROSITE-ProRule:PRU00172"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "P43031",
+    "sequence": "MLLLLHLLPAVLPASALGSCTGAGADRQLVLAKVRARVLEHLSPPAMQEPQKDVRRVHRRDVLEEVEVPPEEQEDTSQVILFPSTDVPCEPTQPDKLLEEEGIFTYLFQPSAHALSRTLTSAQLWFYSGPSAAPNHSAPAVLTLSPQGRVPVVATASRTPEHWTVFDFGPDALPQLAQPLFVLLVRCPGCPCLADGDKMPFLVATTRAKAAGRARRSAVPWSPAALSLLQRPSEDVAAHTNCRRASLNISFEELGWDNWIVHPSSFVFHYCHGNCAEGHGLSHRLGVQLCCAALPGTMRSLRVRTTSDGGYSFKYETVPNILAQDCTCV",
+    "sequence_length": 329,
+    "protein_name": "Inhibin alpha chain",
+    "organism": "Gallus gallus (Chicken)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Cleavage。",
+    "region_positions": [
+      59,
+      60,
+      215,
+      216
+    ],
+    "positions_1based": [
+      60,
+      61,
+      216,
+      217
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 P43031，指定残基位置（从1开始）[60, 61, 216, 217]。这个区域有什么功能？",
+    "source_site_ids": [
+      "P43031_S1",
+      "P43031_S2"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": []
+      },
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "Q32EW7",
+    "sequence": "MGPVMLDVEGYELDAEEREILAHPLVGGLILFTRNYHDPAQLRELVRQIRAASRNHLVVAVDQEGGRVQRFREGFTRLPAAQSFAALLGMEEGGKLAQEAGWLMASEMIAMDIDISFAPVLDVGHISAAIGERSYHADPEKALAIASRFIDGMHEAGMKTTGKHFPGHGAVTADSHKETPCDPRPQAEIRAKDMSVFSTLIRENKLDAIMPAHVIYSDVDPRPASGSSYWLKTVLRQELGFDGVIFSDDLSMEGAAIMGSYAERGQASLDAGCDMILVCNNRKGAVSVLDNLSPIKAERVTRLYHKGSFSRQELMDSARWKAISARLNQLHERWQEEKAGH",
+    "sequence_length": 341,
+    "protein_name": "Beta-hexosaminidase (EC 3.2.1.52) (Beta-N-acetylhexosaminidase) (N-acetyl-beta-glucosaminidase)",
+    "organism": "Shigella dysenteriae serotype 1 (strain Sd197)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Important for catalytic activity。",
+    "region_positions": [
+      173
+    ],
+    "positions_1based": [
+      174
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q32EW7，指定残基位置（从1开始）[174]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q32EW7_S1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00364"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "P02510",
+    "sequence": "MDIAIHHPWIRRPFFPFHSPSRLFDQFFGEHLLESDLFPASTSLSPFYLRPPSFLRAPSWIDTGLSEMRLEKDRFSVNLDVKHFSPEELKVKVLGDVIEVHGKHEERQDEHGFISREFHRKYRIPADVDPLAITSSLSSDGVLTVNGPRKQASGPERTIPITREEKPAVTAAPKK",
+    "sequence_length": 175,
+    "protein_name": "Alpha-crystallin B chain (Alpha(B)-crystallin)",
+    "organism": "Bos taurus (Bovine)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Not glycated。",
+    "region_positions": [
+      71,
+      81,
+      102,
+      120,
+      149,
+      165,
+      173,
+      174
+    ],
+    "positions_1based": [
+      72,
+      82,
+      103,
+      121,
+      150,
+      166,
+      174,
+      175
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 P02510，指定残基位置（从1开始）[72, 82, 103, 121, 150, 166, 174, 175]。这个区域有什么功能？",
+    "source_site_ids": [
+      "P02510_S1",
+      "P02510_S2",
+      "P02510_S3",
+      "P02510_S4",
+      "P02510_S5",
+      "P02510_S6",
+      "P02510_S7",
+      "P02510_S8"
+    ],
+    "evidence": [
+      {
+        "codes": [],
+        "sources": []
+      },
+      {
+        "codes": [],
+        "sources": []
+      },
+      {
+        "codes": [],
+        "sources": []
+      },
+      {
+        "codes": [],
+        "sources": []
+      },
+      {
+        "codes": [],
+        "sources": []
+      },
+      {
+        "codes": [],
+        "sources": []
+      },
+      {
+        "codes": [],
+        "sources": []
+      },
+      {
+        "codes": [],
+        "sources": []
+      }
+    ]
+  },
+  {
+    "protein_id": "A5F3L6",
+    "sequence": "MTQKLPLALFLMGPTASGKTDLAIRLRQKYPVEIISVDSALIYRGMDIGTAKPDAQELALAPHRLIDILDPSEAYSAADFRRDALKEMADIVAQGKIPLLVGGTMLYFKALLEGLSPLPAADPVIRQQIELEAEKLGWQALHDQLQQIDPVSAQRIHPNDPQRLSRALEVYRISGKTLTELTQTKGEAIPYRVLQFAIAPKERAELHRRIELRFEKMVESGFEEEVKALYARDDLHPDLPSIRCVGYRQMWDYLDGHGTLDEAIYRGICATRQLAKRQITWLRSWDDLTWLDSENVDQAVETLSNAIASNEISCV",
+    "sequence_length": 315,
+    "protein_name": "tRNA dimethylallyltransferase (EC 2.5.1.75) (Dimethylallyl diphosphate:tRNA dimethylallyltransferase) (DMAPP:tRNA dimethylallyltransferase) (DMATase) (Isopentenyl-diphosphate:tRNA isopentenyltransfera",
+    "organism": "Vibrio cholerae serotype O1 (strain ATCC 39541 / Classical Ogawa 395 / O395)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Interaction with substrate tRNA。",
+    "region_positions": [
+      103,
+      125
+    ],
+    "positions_1based": [
+      104,
+      126
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 A5F3L6，指定残基位置（从1开始）[104, 126]。这个区域有什么功能？",
+    "source_site_ids": [
+      "A5F3L6_S1",
+      "A5F3L6_S2"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00185"
+        ]
+      },
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00185"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "Q97E97",
+    "sequence": "MFLIVGLGNPGLKYEHTRHNMGFDAIENIAAKHNISIDKKGFKGLYGKGIIDGEKVILLKPYTYMNLSGESVVEAANYYKINKENIVVIYDDISLDVGKIRIRTKGSAGGHNGIKNIVLHLSSEEFPRVKVGVGEPTENLVNYVLGKFSQDERKKIEEVLNIVTEAVECMVVDGVQNAMNKFNGLKL",
+    "sequence_length": 187,
+    "protein_name": "Peptidyl-tRNA hydrolase (Pth) (EC 3.1.1.29)",
+    "organism": "Clostridium acetobutylicum (strain ATCC 824 / DSM 792 / JCM 1419 / IAM 19013 / LMG 5710 / NBRC 13948 / NRRL B-527 / VKM B-1787 / 2291 / W)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Discriminates between blocked and unblocked aminoacyl-tRNA。",
+    "region_positions": [
+      8
+    ],
+    "positions_1based": [
+      9
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 Q97E97，指定残基位置（从1开始）[9]。这个区域有什么功能？",
+    "source_site_ids": [
+      "Q97E97_S1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_00083"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "P60065",
+    "sequence": "MSSDADAHKVGLIPVTLMVSGNIMGSGVFLLPANLAATGGIAIYGWLVTIIGALALSMVYAKMSSLDPSPGGSYAYARRCFGPFLGYQTNVLYWLACWIGNIAMVVIGVGYLSYFFPILKDPLVLTLTCVAVLWIFVLLNIVGPKMITRVQAVATVLALVPIVGIAVFGWFWFKGETYMAAWNVSGMNTFGAIQSTLNVTLWSFIGVESASVAAGVVKNPKRNVPIATIGGVLIAAVCYVLSTTAIMGMIPNAALRVSASPFGDAARMALGDTAGAIVSFCAAAGCLGSLGGWTLLAGQTAKAAADDGLFPPIFARVNKAGTPVAGLLIVGVLMTIFQFSSMSPNAAKEFGLVSSVSVIFTLVPYLYTCAALLLLGHGHFGKARPLYLLITFVAFVYCIWAVIGSGAKEVMWSFVTLMVITALYALNYNRIHKNPYPLDAPVKQD",
+    "sequence_length": 445,
+    "protein_name": "Arginine/agmatine antiporter",
+    "organism": "Salmonella typhi",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Middle gate。",
+    "region_positions": [
+      292
+    ],
+    "positions_1based": [
+      293
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 P60065，指定残基位置（从1开始）[293]。这个区域有什么功能？",
+    "source_site_ids": [
+      "P60065_S4"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000250"
+        ],
+        "sources": [
+          "UniProtKB:P60063"
+        ]
+      }
+    ]
+  },
+  {
+    "protein_id": "A4U7A7",
+    "sequence": "MSLLTEVETPIRNEWGCRCNDSSDPLVVAASIIGILHLILWILDRLFFKCIYRLFKHGLKRGPSTEGVPESMREEYRKEQQSAVDADDSHFVNIELE",
+    "sequence_length": 97,
+    "protein_name": "Matrix protein 2 (Proton channel protein M2)",
+    "organism": "Influenza A virus (strain A/USA:Albany/12/1951 H1N1)",
+    "feature_type": "site",
+    "text": "该位点是功能位点：Essential for channel activity, possibly by being protonated during channel acti。",
+    "region_positions": [
+      36
+    ],
+    "positions_1based": [
+      37
+    ],
+    "question_to_model": "请描述该蛋白区域的功能：",
+    "question_for_reader": "蛋白 A4U7A7，指定残基位置（从1开始）[37]。这个区域有什么功能？",
+    "source_site_ids": [
+      "A4U7A7_S1"
+    ],
+    "evidence": [
+      {
+        "codes": [
+          "ECO:0000255"
+        ],
+        "sources": [
+          "HAMAP-Rule:MF_04069"
+        ]
+      }
+    ]
+  }
+]

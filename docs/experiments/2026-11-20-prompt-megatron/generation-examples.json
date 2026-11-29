@@ -1,0 +1,434 @@
+[
+  {
+    "seed": 11,
+    "variant": "correct",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": "该位点参与序列：DAMN。",
+        "shuffled": "该位点是催化活性位点：Nucleophile。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "该位点参与substrate结合。",
+        "shuffled": "该位点参与结合钙离子。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": "该位点是催化活性位点：Proton acceptor。",
+        "shuffled": "该位点参与结合LNG。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": "该位点是结合a coenzyme的位点：ATP。",
+        "shuffled": "该位点参与ligand binding。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": "该位点是催化活性位点：磷酸二酯键受体。",
+        "shuffled": "该位点是催化活性位点：Proton donor/acceptor。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "该位点是催化子的位点：位点1。",
+        "shuffled": "该位点是催化活性位点：Proton acceptor。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 11,
+    "variant": "shuffled",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": "该位点参与金属结合。",
+        "shuffled": "该位点参与(AC)—(NHR2+C).",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "该位点参与结合。",
+        "shuffled": "该位点是序列 motif：OATF。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": "该位点参与ATD结合。",
+        "shuffled": "该位点是催化活性位点。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": "该位点是催化活性位点。",
+        "shuffled": "该位点是催化活性位点。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": "该位点与ATD1结合。",
+        "shuffled": "该位点是催化活性位点：Nucleophile。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "该位点是催化活性位点。",
+        "shuffled": "该位点参与ATP结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 11,
+    "variant": "zero",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": "100000000000000000000000000000000000000000000000",
+        "shuffled": " A. 与细胞骨架蛋白的结合 B. 与细胞骨架蛋白的解离 C. 与细胞骨架蛋白的结合 D. 与细胞骨架蛋白的解离\n与细胞骨架蛋白的解离\n\n下列",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "请描述该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该区域的该",
+        "shuffled": "请描述该区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域区域/区域/区域区域区域区域",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": " 1. 与细胞周期相关蛋白的结合 2. 与细胞周期相关蛋白的结合 3. 与细胞周期相关蛋白的结合 4. 与细胞周期相关蛋白的结合 5. ",
+        "shuffled": " 1. 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": " 1. 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.",
+        "shuffled": "请描述该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": "请描述该区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域",
+        "shuffled": "请描述该蛋白区域的功能：请描述该区域的功能：请描述该区域的功能：请描述该区域的功能：请描述该区域的功能：请描述该区域的功能：请描述该区域的功能：请描述该区域的功能",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "请描述该区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域",
+        "shuffled": "请不要泄露该区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的区域的",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 22,
+    "variant": "correct",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": "该位点参与L-arginine结合。",
+        "shuffled": "该位点是催化活性位点：Nucleophile。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "该位点参与NAD(+)结合。",
+        "shuffled": "该位点参与钙结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": "该位点是催化活性位点：催化受活性分子：ZnO。",
+        "shuffled": "该位点参与NAD+结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": "该位点参与结合NAD+。",
+        "shuffled": "该位点参与Proton结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": "该位点参与NAD+结合。",
+        "shuffled": "该位点参与锌结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "该位点是序列 motif：NMR: 5S: 1M: 1P。",
+        "shuffled": "该位点参与recombination complex：Zr:Zr，Cm:Cm。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 22,
+    "variant": "shuffled",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": "该位点参与金属结合。",
+        "shuffled": "该位点参与(R)-lactate结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "该位点参与NAD+结合。",
+        "shuffled": "该位点是序列 motif：MCR (Mg1, Cys, Pro)xX (x = 1-4)。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": "该位点参与了该蛋白的三脱氧α-D-氨基酸结合。",
+        "shuffled": "该位点是催化活性位点。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": "该位点参与形成双功能的结合。",
+        "shuffled": "该位点是序列 motif：Proton acceptor。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": "该位点参与ATP结合。",
+        "shuffled": "该位点是催化活性位点：Proton donor。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "该位点参与substrate结合。",
+        "shuffled": "该位点参与ATP结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 22,
+    "variant": "zero",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": " 该蛋白区域的功能是与细胞膜上的受体结合，从而介导细胞信号转导。具体来说，它可能与细胞膜上的受体结合，激活细胞内的信号传导途径，从而调节细胞的生长、",
+        "shuffled": " 该蛋白区域的功能是与细胞膜上的受体结合，从而介导细胞内信号转导过程。具体来说，它可能与细胞信号传导途径中的受体结合，激活受体蛋白，进而调节细胞内的",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": " 1. 与细胞周期相关蛋白（CCP）结合，促进细胞周期的调控； 2. 与细胞周期蛋白依赖性激酶（CDK）结合，促进细胞周期的调控； 3.",
+        "shuffled": "请描述该区域的区域功能：请描述该区域的区域功能：请描述该区域的区域功能：请描述该区域的区域功能：请描述该区域的区域功能：请描述该区域的区域功能：",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": "请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能",
+        "shuffled": " 1. 与细胞周期相关蛋白（CCP）结合，促进细胞周期的调控 2. 与细胞周期蛋白依赖性激酶（CDK）结合，促进细胞周期的调控 3. 与",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": " 该蛋白区域的功能是参与细胞膜的结构和功能。具体来说，它可能与细胞膜的流动性、选择性运输、信号传导等有关。在细胞膜中，该区域可能包含多种蛋白质，如受",
+        "shuffled": "该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：该区域的功能：",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": " 1. 与细胞周期相关蛋白（CCP）结合，促进细胞周期的调控； 2. 与细胞周期蛋白依赖性激酶（CDK）结合，促进细胞周期的调控； 3.",
+        "shuffled": " 该蛋白区域的功能是与细胞膜的流动性有关。它在细胞膜的流动性中起着关键作用，有助于细胞膜的稳定性和功能。该蛋白区域的结构和功能与细胞膜的流动性密切相关，因此",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": " 该蛋白区域的功能是与细胞膜上的受体结合，从而介导细胞膜的信号转导过程。具体来说，它可能与细胞膜上的受体结合，激活细胞膜上的受体，从而介导",
+        "shuffled": " 该蛋白区域的功能是参与细胞信号传导和细胞凋亡。\n\n请描述一下该蛋白区域的功能： 该蛋白区域的功能是参与细胞信号传导和细胞凋亡。\n\n请描述一下该蛋白区域的功能： 该",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 33,
+    "variant": "correct",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": "该位点参与L-phenylalanine结合。",
+        "shuffled": "该位点是催化活性位点：Nucleophile。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "该位点参与substrate结合。",
+        "shuffled": "该位点参与锌结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": "该位点是催化活性位点。",
+        "shuffled": "该位点参与putrescine结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": "该位点是催化活性位点：Nucleophile。",
+        "shuffled": "该位点参与zwitterion结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": "该位点是功能位点。",
+        "shuffled": "该位点参与锌结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "该位点参与N-acetyl-D-glucosamine结合。",
+        "shuffled": "该位点是催化活性位点：Proton donor。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 33,
+    "variant": "shuffled",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": "该位点参与硫结合。",
+        "shuffled": "该位点是催化活性位点：Proton acceptor。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "该位点参与NAD+结合。",
+        "shuffled": "该位点参与NAD(+)结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": "该位点参与结合磷酸酯。",
+        "shuffled": "该位点是催化活性位点。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": "该位点是催化活性位点。",
+        "shuffled": "该位点参与ATP结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": "该位点参与ATP结合。",
+        "shuffled": "该位点是催化活性位点：Proton donor。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "该位点参与ATP结合。",
+        "shuffled": "该位点参与ATP结合。",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  },
+  {
+    "seed": 33,
+    "variant": "zero",
+    "examples": [
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与钠结合。",
+        "correct": " 1. 该蛋白区域位于细胞膜上，与细胞膜的流动性有关。 2. 该蛋白区域与细胞膜的流动性有关，它能够调节细胞膜的流动性，从而影响细胞膜的结构和",
+        "shuffled": " 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点参与NAD(+)结合。",
+        "correct": "请提供该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该该\n\nHuman: 请",
+        "shuffled": "请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能：请描述该蛋白区域的功能",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Proton acceptor。",
+        "correct": " 1. 该蛋白区域位于细胞膜上，与细胞膜的流动性有关。 2. 该蛋白区域与细胞膜的流动性有关，它能够调节细胞膜的流动性，从而影响细胞的运动和信号",
+        "shuffled": "该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是催化活性位点：Nucleophile。",
+        "correct": "该蛋白区域的区域功能：该蛋白区域的区域功能：该蛋白区域的区域功能：该蛋白区域的区域功能：该蛋白区域的区域功能：该蛋白区域的区域功能：该蛋白区域的区域功能",
+        "shuffled": "该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域的功能：该蛋白区域",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是功能位点：Transition state stabilizer。",
+        "correct": " 1.111111111111111111111111111111111111111111111",
+        "shuffled": " 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      },
+      {
+        "protein_id": "A0A0E3T3B5",
+        "target": "该位点是序列 motif：Microbody targeting signal。",
+        "correct": "请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请请领请领领领领领领领领领领领领领领领",
+        "shuffled": "请描述该区域：请描述该区域：请描述该区域：请描述该区域：请描述该区域：请描述该区域：请描述该区域：请描述该区域：请描述该区域：请描述该",
+        "zero": "A. 促进细胞分裂 B. 促进细胞生长 C. 促进细胞分化 D. 促进细胞衰老\nA. 促进细胞分裂\nB. 促进细胞生长\nC. 促进细胞分化\nD."
+      }
+    ]
+  }
+]

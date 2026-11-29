@@ -1,0 +1,6 @@
+{
+  "src/pfi/prompt_experiment.py": "f1159ab3188410b056491f999563a22220a3c9f0928bda679472429104f25ce1",
+  "src/pfi/megatron_parity.py": "cf240a89cae1084e56d869f5ead788869faefaad15b60062fc187335ae2b862a",
+  "docs/experiments/2026-11-19-grounding/selected-cases.json": "bd23a0b531899908fcf0420896b64444902de6f1669c7623b51ffa9153d26357",
+  "runs/stage1-grounding/features-ec986935ab5eef5b.pt": "1e3aefdc3ed9db07e563c225745f9fa5fc96c6153da91b35cd6e294a1e3357c9"
+}

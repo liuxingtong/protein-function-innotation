@@ -1,0 +1,2673 @@
+{
+  "audit": {
+    "selected_proteins": 128,
+    "site_records": 840,
+    "merged_site_records": 289,
+    "skipped_long_proteins": 52,
+    "id_suffixes_removed": 509,
+    "noncontiguous_samples": 95,
+    "samples_without_negatives": 29,
+    "samples": 180,
+    "excluded_no_negative_samples": 29,
+    "train_cases": 118,
+    "validation_cases": 33,
+    "train_proteins": 39,
+    "validation_proteins": 9
+  },
+  "config_stage1": {
+    "data_root": "/Users/edy/Documents/GitHub/danbai/data/protein_1m",
+    "out": "runs/stage1-grounding",
+    "encoder": "runs/models/esm2_t6_8M_UR50D",
+    "max_proteins": 128,
+    "max_residues": 512,
+    "max_train_cases": 128,
+    "steps": 300,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "device": "cpu",
+    "threads": 4
+  },
+  "config_stage2": {
+    "data_root": "/Users/edy/Documents/GitHub/danbai/data/protein_1m",
+    "out": "runs/stage2-cosine",
+    "encoder": "runs/models/esm2_t6_8M_UR50D",
+    "max_proteins": 128,
+    "max_residues": 512,
+    "max_train_cases": 128,
+    "steps": 300,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "device": "cpu",
+    "threads": 4,
+    "variants": [
+      "known_mask_cosine"
+    ]
+  },
+  "summary": {
+    "old_all_negative": {
+      "train": {
+        "average_precision": {
+          "mean": 0.48545830448468524,
+          "sample_sd": 0.012926450998868185,
+          "by_seed": [
+            0.47053262591362,
+            0.49281519651412964,
+            0.49302709102630615
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.1346947052490784,
+          "sample_sd": 0.019651154675424415,
+          "by_seed": [
+            0.12807881773399013,
+            0.11920529801324503,
+            0.1568
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.5672302465086098,
+          "sample_sd": 0.008350928475739351,
+          "by_seed": [
+            0.5596338413276915,
+            0.5761722781837492,
+            0.5658846200143887
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.5786000455965811,
+          "sample_sd": 0.009347437425866233,
+          "by_seed": [
+            0.5708223205855769,
+            0.5889700215612339,
+            0.5760077946429324
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.5707148091865537,
+          "sample_sd": 0.01798315945713387,
+          "by_seed": [
+            0.5537868387741494,
+            0.5895940182188806,
+            0.5687635705666312
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.3439322334823332,
+          "sample_sd": 0.004282840233062648,
+          "by_seed": [
+            0.33967594870511125,
+            0.3482411441721013,
+            0.343879607569787
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.00010261576971970499,
+          "sample_sd": 8.078896444153893e-05,
+          "by_seed": [
+            5.5972239351831377e-05,
+            5.5972239351831377e-05,
+            0.0001959028304554522
+          ]
+        },
+        "query_control": {
+          "cases": 111,
+          "correct_ap": 0.47169673442840576,
+          "swapped_ap": 0.33705948789914447
+        }
+      },
+      "validation": {
+        "average_precision": {
+          "mean": 0.3494088351726532,
+          "sample_sd": 0.0025213543658858567,
+          "by_seed": [
+            0.34848552942276,
+            0.34747928380966187,
+            0.3522616922855377
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.08280657395701643,
+          "sample_sd": 0.009853639233956952,
+          "by_seed": [
+            0.07142857142857142,
+            0.08849557522123894,
+            0.08849557522123894
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.5135217588959318,
+          "sample_sd": 0.009455433072982012,
+          "by_seed": [
+            0.5198143558068709,
+            0.5026483890233617,
+            0.5181025318575628
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.5730889870126517,
+          "sample_sd": 0.016725673197129184,
+          "by_seed": [
+            0.5835003337808071,
+            0.5537960485372909,
+            0.5819705787198568
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.5036371483314084,
+          "sample_sd": 0.009832100063991465,
+          "by_seed": [
+            0.5145013933551723,
+            0.4953508487549321,
+            0.5010592028841205
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.29545454545454547,
+          "sample_sd": 0.017495462702715948,
+          "by_seed": [
+            0.3055555555555556,
+            0.3055555555555556,
+            0.27525252525252525
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.0012678127968683839,
+          "sample_sd": 0.00023239395330777545,
+          "by_seed": [
+            0.0010649627074599266,
+            0.001521375379525125,
+            0.0012171003036201
+          ]
+        },
+        "query_control": {
+          "cases": 32,
+          "correct_ap": 0.3375452160835266,
+          "swapped_ap": 0.25471775730450946
+        }
+      }
+    },
+    "known_mask": {
+      "train": {
+        "average_precision": {
+          "mean": 0.9719296097755432,
+          "sample_sd": 0.0027694942777541642,
+          "by_seed": [
+            0.9697058796882629,
+            0.9710511565208435,
+            0.9750317931175232
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.9032922007019396,
+          "sample_sd": 0.007786932065942774,
+          "by_seed": [
+            0.9056956115779645,
+            0.8945868945868947,
+            0.9095940959409595
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.9458579722013177,
+          "sample_sd": 0.016533050383042966,
+          "by_seed": [
+            0.959431575769085,
+            0.9274453491730205,
+            0.9506969916618476
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.9470888670056294,
+          "sample_sd": 0.01341740886581888,
+          "by_seed": [
+            0.957425281430921,
+            0.9319258729871521,
+            0.9519154465988151
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.9464283483025815,
+          "sample_sd": 0.012408824353972598,
+          "by_seed": [
+            0.9469339477957464,
+            0.9337744518822315,
+            0.9585766452297665
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.3655725823971088,
+          "sample_sd": 0.02428435476249819,
+          "by_seed": [
+            0.3925804207147677,
+            0.3586003083822127,
+            0.3455370180943461
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.30953580141067505,
+          "sample_sd": 0.027305863027041553,
+          "by_seed": [
+            0.3066159188747406,
+            0.2838072180747986,
+            0.33818426728248596
+          ]
+        },
+        "query_control": {
+          "cases": 111,
+          "correct_ap": 0.9680005311965942,
+          "swapped_ap": 0.2460079789161682
+        }
+      },
+      "validation": {
+        "average_precision": {
+          "mean": 0.4149414698282878,
+          "sample_sd": 0.05509125835960583,
+          "by_seed": [
+            0.44801536202430725,
+            0.35134461522102356,
+            0.44546443223953247
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.4560982298389744,
+          "sample_sd": 0.04164198736303192,
+          "by_seed": [
+            0.4444444444444445,
+            0.42152466367713,
+            0.5023255813953488
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.5419158975433822,
+          "sample_sd": 0.009368438185128154,
+          "by_seed": [
+            0.5466234474019571,
+            0.5311272625218738,
+            0.5479969827063156
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.603303002039171,
+          "sample_sd": 0.03349789219404306,
+          "by_seed": [
+            0.6178459173669576,
+            0.5649914655775305,
+            0.6270716231730249
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.520415742192917,
+          "sample_sd": 0.018739987830785797,
+          "by_seed": [
+            0.5282974153243262,
+            0.4990222105520895,
+            0.5339276007023351
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.11980920314253647,
+          "sample_sd": 0.01984414591852453,
+          "by_seed": [
+            0.09696969696969697,
+            0.12962962962962962,
+            0.13282828282828282
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.23464679221312204,
+          "sample_sd": 0.020193264309688135,
+          "by_seed": [
+            0.25270044803619385,
+            0.21284040808677673,
+            0.23839952051639557
+          ]
+        },
+        "query_control": {
+          "cases": 32,
+          "correct_ap": 0.4158829251925151,
+          "swapped_ap": 0.1955531140168508
+        }
+      }
+    },
+    "protein_only": {
+      "train": {
+        "average_precision": {
+          "mean": 0.4496421416600545,
+          "sample_sd": 0.0018585740864688553,
+          "by_seed": [
+            0.44842666387557983,
+            0.45178163051605225,
+            0.4487181305885315
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.14301677536971655,
+          "sample_sd": 0.028356367082990844,
+          "by_seed": [
+            0.1111111111111111,
+            0.16534181240063592,
+            0.1525974025974026
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.6187521073188486,
+          "sample_sd": 0.008162922638936553,
+          "by_seed": [
+            0.6281766377515712,
+            0.6141701325521631,
+            0.6139095516528114
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.6349347374802642,
+          "sample_sd": 0.003940465045135478,
+          "by_seed": [
+            0.6381970444519042,
+            0.6305567167444617,
+            0.6360504512444266
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.6302325523091168,
+          "sample_sd": 0.005482129829124775,
+          "by_seed": [
+            0.6364800913137646,
+            0.6262256408292872,
+            0.6279919247842984
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.0880865340486477,
+          "sample_sd": 0.00432027937922486,
+          "by_seed": [
+            0.09243084239345456,
+            0.08379069141781006,
+            0.08803806833467849
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.02526213601231575,
+          "sample_sd": 0.0072119712857119525,
+          "by_seed": [
+            0.024935631081461906,
+            0.03263181447982788,
+            0.018218962475657463
+          ]
+        },
+        "query_control": {
+          "cases": 111,
+          "correct_ap": 0.4397082030773163,
+          "swapped_ap": 0.4397082030773163
+        }
+      },
+      "validation": {
+        "average_precision": {
+          "mean": 0.22765221198399863,
+          "sample_sd": 0.002454999256633472,
+          "by_seed": [
+            0.23045958578586578,
+            0.22590792179107666,
+            0.2265891283750534
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.12702536829931355,
+          "sample_sd": 0.032207206132209225,
+          "by_seed": [
+            0.09009009009009009,
+            0.1492537313432836,
+            0.14173228346456693
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.47450865105246054,
+          "sample_sd": 0.010871815222982528,
+          "by_seed": [
+            0.46290378509597346,
+            0.48445736921646376,
+            0.47616479884494434
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.5408723370173726,
+          "sample_sd": 0.0063337439694884715,
+          "by_seed": [
+            0.539312757068762,
+            0.547840187710429,
+            0.5354640662729268
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.4681000790890606,
+          "sample_sd": 0.01347814620951984,
+          "by_seed": [
+            0.45853966538762225,
+            0.48351557120338257,
+            0.462245000676177
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.11952861952861953,
+          "sample_sd": 0.023867755688144487,
+          "by_seed": [
+            0.10101010101010101,
+            0.14646464646464646,
+            0.1111111111111111
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.028272223969300587,
+          "sample_sd": 0.010480203115049632,
+          "by_seed": [
+            0.016202647238969803,
+            0.0335463248193264,
+            0.03506769984960556
+          ]
+        },
+        "query_control": {
+          "cases": 32,
+          "correct_ap": 0.22687115768591562,
+          "swapped_ap": 0.2268736610809962
+        }
+      }
+    },
+    "known_mask_cosine": {
+      "train": {
+        "average_precision": {
+          "mean": 0.9996373256047567,
+          "sample_sd": 0.00011451380696631034,
+          "by_seed": [
+            0.9995416402816772,
+            0.9996061325073242,
+            0.9997642040252686
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.9904231379836099,
+          "sample_sd": 0.001070906033581489,
+          "by_seed": [
+            0.9897674418604652,
+            0.9898430286241922,
+            0.9916589434661723
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.9941316896912742,
+          "sample_sd": 0.0008504150676362303,
+          "by_seed": [
+            0.9931497149548288,
+            0.9946226770594969,
+            0.9946226770594969
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.9918345519280501,
+          "sample_sd": 5.2870937386356905e-05,
+          "by_seed": [
+            0.9917735018281855,
+            0.9918650769779824,
+            0.9918650769779824
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.9918592393008712,
+          "sample_sd": 0.002061965208548154,
+          "by_seed": [
+            0.994240191637301,
+            0.9906687631326563,
+            0.9906687631326563
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.5116466437627953,
+          "sample_sd": 0.04599275978859941,
+          "by_seed": [
+            0.5264715143890119,
+            0.46006972768563,
+            0.548398689213744
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.3285103936990102,
+          "sample_sd": 0.01290148575922453,
+          "by_seed": [
+            0.33227917551994324,
+            0.31414419412612915,
+            0.33910781145095825
+          ]
+        },
+        "query_control": {
+          "cases": 111,
+          "correct_ap": 0.9995789925257365,
+          "swapped_ap": 0.23699956635634103
+        }
+      },
+      "validation": {
+        "average_precision": {
+          "mean": 0.40774930516878766,
+          "sample_sd": 0.0458621960363417,
+          "by_seed": [
+            0.4382207989692688,
+            0.35500413179397583,
+            0.4300229847431183
+          ]
+        },
+        "f1_at_zero": {
+          "mean": 0.46404869159356416,
+          "sample_sd": 0.022968677755025306,
+          "by_seed": [
+            0.48888888888888893,
+            0.4435797665369649,
+            0.4596774193548387
+          ]
+        },
+        "macro_sample_ap": {
+          "mean": 0.5765902327392438,
+          "sample_sd": 0.04203035984760967,
+          "by_seed": [
+            0.5758640954666066,
+            0.5349276462061838,
+            0.6189789565449412
+          ]
+        },
+        "macro_protein_ap": {
+          "mean": 0.6390771268615647,
+          "sample_sd": 0.05624256186903567,
+          "by_seed": [
+            0.6480389949151132,
+            0.5788917095651702,
+            0.6903006761044106
+          ]
+        },
+        "macro_function_ap": {
+          "mean": 0.563256419038978,
+          "sample_sd": 0.04234277867647547,
+          "by_seed": [
+            0.5652553115853632,
+            0.5199495948337275,
+            0.6045643506978435
+          ]
+        },
+        "annotated_positive_recall_at_5": {
+          "mean": 0.12704826038159373,
+          "sample_sd": 0.03440376185131953,
+          "by_seed": [
+            0.14191919191919192,
+            0.08771043771043771,
+            0.15151515151515152
+          ]
+        },
+        "unknown_prediction_rate": {
+          "mean": 0.28977128863334656,
+          "sample_sd": 0.01800315050550246,
+          "by_seed": [
+            0.3081545829772949,
+            0.27217403054237366,
+            0.2889852523803711
+          ]
+        },
+        "query_control": {
+          "cases": 32,
+          "correct_ap": 0.40416231751441956,
+          "swapped_ap": 0.1882818341255188
+        }
+      }
+    }
+  },
+  "exploratory_bootstrap": {
+    "known_minus_old": {
+      "mean_macro_protein_ap_delta": 0.03021401502651934,
+      "paired_protein_bootstrap_95_percentile": [
+        -0.01082862527397128,
+        0.072665218539812
+      ],
+      "proteins": 9,
+      "note": "Exploratory only; no homology split; selection used this validation set."
+    },
+    "cosine_minus_dot": {
+      "mean_macro_protein_ap_delta": 0.03577412482239371,
+      "paired_protein_bootstrap_95_percentile": [
+        -0.01555572461888749,
+        0.09003520317332947
+      ],
+      "proteins": 9,
+      "note": "Exploratory only; no homology split; selection used this validation set."
+    }
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "variant": "old_all_negative",
+      "updates": 300,
+      "seconds": 3.106943250008044,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.6602236032485962
+        },
+        {
+          "update": 50,
+          "loss": 0.10288166999816895
+        },
+        {
+          "update": 100,
+          "loss": 0.07131966203451157
+        },
+        {
+          "update": 150,
+          "loss": 0.051223717629909515
+        },
+        {
+          "update": 200,
+          "loss": 0.07143232226371765
+        },
+        {
+          "update": 250,
+          "loss": 0.06433194875717163
+        },
+        {
+          "update": 300,
+          "loss": 0.05934567004442215
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.5652173913043478,
+        "recall_at_zero": 0.07222222222222222,
+        "f1_at_zero": 0.12807881773399013,
+        "average_precision": 0.47053262591362,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.04326018691062927,
+        "macro_sample_ap": 0.5596338413276915,
+        "macro_sample_f1": 0.052439975121680873,
+        "macro_protein_ap": 0.5708223205855769,
+        "macro_function_ap": 0.5537868387741494,
+        "annotated_positive_recall_at_5": 0.33967594870511125,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.6426050341377656,
+            "macro_f1": 0.075655574402714
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.4490981266241182,
+            "macro_f1": 0.0
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.5514409754957471,
+            "macro_f1": 0.11775590001396453
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.5289922773229833,
+            "macro_f1": 0.04767890254054824
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.7097775049507618,
+            "macro_f1": 0.07576923076923077
+          }
+        },
+        "unknown_prediction_rate": 5.5972239351831377e-05,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.5344827586206896,
+            "recall_at_zero": 0.06224899598393574,
+            "f1_at_zero": 0.11151079136690646,
+            "average_precision": 0.461302250623703,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.04008293151855469
+          },
+          "swapped": {
+            "precision_at_zero": 0.36363636363636365,
+            "recall_at_zero": 0.04819277108433735,
+            "f1_at_zero": 0.08510638297872342,
+            "average_precision": 0.3409387767314911,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.045611608773469925
+          },
+          "ap_drop_when_swapped": 0.12036347389221191
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.2857142857142857,
+        "recall_at_zero": 0.04081632653061224,
+        "f1_at_zero": 0.07142857142857142,
+        "average_precision": 0.34848552942276,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.033980581909418106,
+        "macro_sample_ap": 0.5198143558068709,
+        "macro_sample_f1": 0.054571690935327294,
+        "macro_protein_ap": 0.5835003337808071,
+        "macro_function_ap": 0.5145013933551723,
+        "annotated_positive_recall_at_5": 0.3055555555555556,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5757577096422514,
+            "macro_f1": 0.03116883116883117
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.5111111129323641,
+            "macro_f1": 0.08888888888888888
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.28361380100250244,
+            "macro_f1": 0.0
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.523431759165681,
+            "macro_f1": 0.04931300583474497
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5114943280816078,
+            "macro_f1": 0.06666666666666667
+          }
+        },
+        "unknown_prediction_rate": 0.0010649627074599266,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.3076923076923077,
+            "recall_at_zero": 0.0425531914893617,
+            "f1_at_zero": 0.07476635514018691,
+            "average_precision": 0.3369280695915222,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.032258063554763794
+          },
+          "swapped": {
+            "precision_at_zero": 0.25,
+            "recall_at_zero": 0.0425531914893617,
+            "f1_at_zero": 0.07272727272727272,
+            "average_precision": 0.25942984223365784,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.03970223292708397
+          },
+          "ap_drop_when_swapped": 0.07749822735786438
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 11,
+      "variant": "known_mask",
+      "updates": 300,
+      "seconds": 3.030251666001277,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.6761065721511841
+        },
+        {
+          "update": 50,
+          "loss": 0.6318391561508179
+        },
+        {
+          "update": 100,
+          "loss": 0.4044848084449768
+        },
+        {
+          "update": 150,
+          "loss": 0.3416619300842285
+        },
+        {
+          "update": 200,
+          "loss": 0.35762256383895874
+        },
+        {
+          "update": 250,
+          "loss": 0.15805618464946747
+        },
+        {
+          "update": 300,
+          "loss": 0.3958577811717987
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.9133709981167608,
+        "recall_at_zero": 0.8981481481481481,
+        "f1_at_zero": 0.9056956115779645,
+        "average_precision": 0.9697058796882629,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.33291536569595337,
+        "macro_sample_ap": 0.959431575769085,
+        "macro_sample_f1": 0.8335329502076122,
+        "macro_protein_ap": 0.957425281430921,
+        "macro_function_ap": 0.9469339477957464,
+        "annotated_positive_recall_at_5": 0.3925804207147677,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.9743391871452332,
+            "macro_f1": 0.9002659382017165
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.950757575983351,
+            "macro_f1": 0.7348484848484849
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.9228029549121857,
+            "macro_f1": 0.857685607075851
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.9536466376513851,
+            "macro_f1": 0.8185482842441858
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.9877777725458146,
+            "macro_f1": 0.9069578134284016
+          }
+        },
+        "unknown_prediction_rate": 0.3066159188747406,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.9059304703476483,
+            "recall_at_zero": 0.8895582329317269,
+            "f1_at_zero": 0.8976697061803445,
+            "average_precision": 0.9650769233703613,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3379405736923218
+          },
+          "swapped": {
+            "precision_at_zero": 0.06938775510204082,
+            "recall_at_zero": 0.06827309236947791,
+            "f1_at_zero": 0.06882591093117409,
+            "average_precision": 0.24641959369182587,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.33863165974617004
+          },
+          "ap_drop_when_swapped": 0.7186573296785355
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.4067796610169492,
+        "recall_at_zero": 0.4897959183673469,
+        "f1_at_zero": 0.4444444444444445,
+        "average_precision": 0.44801536202430725,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.2864077687263489,
+        "macro_sample_ap": 0.5466234474019571,
+        "macro_sample_f1": 0.3476391621846167,
+        "macro_protein_ap": 0.6178459173669576,
+        "macro_function_ap": 0.5282974153243262,
+        "annotated_positive_recall_at_5": 0.09696969696969697,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.6206430335839589,
+            "macro_f1": 0.3781394901394901
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.5015022034446398,
+            "macro_f1": 0.3377777777777778
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.40213173627853394,
+            "macro_f1": 0.24444444444444446
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.5586614291305128,
+            "macro_f1": 0.35552795031055906
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5189360894262791,
+            "macro_f1": 0.3294949494949495
+          }
+        },
+        "unknown_prediction_rate": 0.25270044803619385,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.4067796610169492,
+            "recall_at_zero": 0.5106382978723404,
+            "f1_at_zero": 0.4528301886792453,
+            "average_precision": 0.4517665207386017,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.29280397295951843
+          },
+          "swapped": {
+            "precision_at_zero": 0.17073170731707318,
+            "recall_at_zero": 0.22340425531914893,
+            "f1_at_zero": 0.19354838709677422,
+            "average_precision": 0.18841427564620972,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3052109181880951
+          },
+          "ap_drop_when_swapped": 0.26335224509239197
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 11,
+      "variant": "protein_only",
+      "updates": 300,
+      "seconds": 1.9122402500070166,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.6826348304748535
+        },
+        {
+          "update": 50,
+          "loss": 0.7625414133071899
+        },
+        {
+          "update": 100,
+          "loss": 0.6655827164649963
+        },
+        {
+          "update": 150,
+          "loss": 0.6512501239776611
+        },
+        {
+          "update": 200,
+          "loss": 0.6432779431343079
+        },
+        {
+          "update": 250,
+          "loss": 0.6383989453315735
+        },
+        {
+          "update": 300,
+          "loss": 0.6495997905731201
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.6111111111111112,
+        "recall_at_zero": 0.06111111111111111,
+        "f1_at_zero": 0.1111111111111111,
+        "average_precision": 0.44842666387557983,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.033855799585580826,
+        "macro_sample_ap": 0.6281766377515712,
+        "macro_sample_f1": 0.08953274597342394,
+        "macro_protein_ap": 0.6381970444519042,
+        "macro_function_ap": 0.6364800913137646,
+        "annotated_positive_recall_at_5": 0.09243084239345456,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.6761978471030792,
+            "macro_f1": 0.07965127465127465
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.5800071472132747,
+            "macro_f1": 0.09090909090909091
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.5737612822226116,
+            "macro_f1": 0.12755625327053896
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.6302444128965845,
+            "macro_f1": 0.07526505240790955
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.6180445395410061,
+            "macro_f1": 0.15944444444444444
+          }
+        },
+        "unknown_prediction_rate": 0.024935631081461906,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.5333333333333333,
+            "recall_at_zero": 0.04819277108433735,
+            "f1_at_zero": 0.08839779005524862,
+            "average_precision": 0.440346360206604,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.031098825857043266
+          },
+          "swapped": {
+            "precision_at_zero": 0.5333333333333333,
+            "recall_at_zero": 0.04819277108433735,
+            "f1_at_zero": 0.08839779005524862,
+            "average_precision": 0.440346360206604,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.031098825857043266
+          },
+          "ap_drop_when_swapped": 0.0
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.38461538461538464,
+        "recall_at_zero": 0.05102040816326531,
+        "f1_at_zero": 0.09009009009009009,
+        "average_precision": 0.23045958578586578,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.031553398817777634,
+        "macro_sample_ap": 0.46290378509597346,
+        "macro_sample_f1": 0.08484848484848484,
+        "macro_protein_ap": 0.539312757068762,
+        "macro_function_ap": 0.45853966538762225,
+        "annotated_positive_recall_at_5": 0.10101010101010101,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5023788159092267,
+            "macro_f1": 0.08666666666666667
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.4252996362745762,
+            "macro_f1": 0.1
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.4535493751366933,
+            "macro_f1": 0.0
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.4606905160066874,
+            "macro_f1": 0.09999999999999999
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.46799430400133135,
+            "macro_f1": 0.05
+          }
+        },
+        "unknown_prediction_rate": 0.016202647238969803,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.38461538461538464,
+            "recall_at_zero": 0.05319148936170213,
+            "f1_at_zero": 0.09345794392523364,
+            "average_precision": 0.23028771579265594,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.032258063554763794
+          },
+          "swapped": {
+            "precision_at_zero": 0.38461538461538464,
+            "recall_at_zero": 0.05319148936170213,
+            "f1_at_zero": 0.09345794392523364,
+            "average_precision": 0.2302810400724411,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.032258063554763794
+          },
+          "ap_drop_when_swapped": 6.67572021484375e-06
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 22,
+      "variant": "old_all_negative",
+      "updates": 300,
+      "seconds": 3.015024375010398,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.7240724563598633
+        },
+        {
+          "update": 50,
+          "loss": 0.09511812776327133
+        },
+        {
+          "update": 100,
+          "loss": 0.08849824965000153
+        },
+        {
+          "update": 150,
+          "loss": 0.06575199961662292
+        },
+        {
+          "update": 200,
+          "loss": 0.059353720396757126
+        },
+        {
+          "update": 250,
+          "loss": 0.06847188621759415
+        },
+        {
+          "update": 300,
+          "loss": 0.04047234356403351
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.5625,
+        "recall_at_zero": 0.06666666666666667,
+        "f1_at_zero": 0.11920529801324503,
+        "average_precision": 0.49281519651412964,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.040125392377376556,
+        "macro_sample_ap": 0.5761722781837492,
+        "macro_sample_f1": 0.0719859224374128,
+        "macro_protein_ap": 0.5889700215612339,
+        "macro_function_ap": 0.5895940182188806,
+        "annotated_positive_recall_at_5": 0.3482411441721013,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.6534057705973585,
+            "macro_f1": 0.11606662781662781
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.47205931947312574,
+            "macro_f1": 0.0
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.5723837523588112,
+            "macro_f1": 0.10931008418693147
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.5447982280154009,
+            "macro_f1": 0.0499422331389256
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.7299051240086556,
+            "macro_f1": 0.18
+          }
+        },
+        "unknown_prediction_rate": 5.5972239351831377e-05,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.5185185185185185,
+            "recall_at_zero": 0.05622489959839357,
+            "f1_at_zero": 0.10144927536231883,
+            "average_precision": 0.4743249714374542,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.03731859102845192
+          },
+          "swapped": {
+            "precision_at_zero": 0.43548387096774194,
+            "recall_at_zero": 0.05421686746987952,
+            "f1_at_zero": 0.09642857142857143,
+            "average_precision": 0.33685892820358276,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.042847272008657455
+          },
+          "ap_drop_when_swapped": 0.13746604323387146
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.3333333333333333,
+        "recall_at_zero": 0.05102040816326531,
+        "f1_at_zero": 0.08849557522123894,
+        "average_precision": 0.34747928380966187,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.03640776872634888,
+        "macro_sample_ap": 0.5026483890233617,
+        "macro_sample_f1": 0.0646727010363374,
+        "macro_protein_ap": 0.5537960485372909,
+        "macro_function_ap": 0.4953508487549321,
+        "annotated_positive_recall_at_5": 0.3055555555555556,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5767772813638051,
+            "macro_f1": 0.05339105339105339
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.4744444464643796,
+            "macro_f1": 0.08888888888888888
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.2730236401160558,
+            "macro_f1": 0.0
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.5013529408885085,
+            "macro_f1": 0.04931300583474497
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5056279197335243,
+            "macro_f1": 0.1
+          }
+        },
+        "unknown_prediction_rate": 0.001521375379525125,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.3076923076923077,
+            "recall_at_zero": 0.0425531914893617,
+            "f1_at_zero": 0.07476635514018691,
+            "average_precision": 0.3341526985168457,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.032258063554763794
+          },
+          "swapped": {
+            "precision_at_zero": 0.25,
+            "recall_at_zero": 0.0425531914893617,
+            "f1_at_zero": 0.07272727272727272,
+            "average_precision": 0.24714794754981995,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.03970223292708397
+          },
+          "ap_drop_when_swapped": 0.08700475096702576
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 22,
+      "variant": "known_mask",
+      "updates": 300,
+      "seconds": 3.017901040992001,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.7053408622741699
+        },
+        {
+          "update": 50,
+          "loss": 0.5827436447143555
+        },
+        {
+          "update": 100,
+          "loss": 0.48868808150291443
+        },
+        {
+          "update": 150,
+          "loss": 0.2472795844078064
+        },
+        {
+          "update": 200,
+          "loss": 0.34136492013931274
+        },
+        {
+          "update": 250,
+          "loss": 0.22440631687641144
+        },
+        {
+          "update": 300,
+          "loss": 0.2320718616247177
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.9181286549707602,
+        "recall_at_zero": 0.8722222222222222,
+        "f1_at_zero": 0.8945868945868947,
+        "average_precision": 0.9710511565208435,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.3216300904750824,
+        "macro_sample_ap": 0.9274453491730205,
+        "macro_sample_f1": 0.7835100780869572,
+        "macro_protein_ap": 0.9319258729871521,
+        "macro_function_ap": 0.9337744518822315,
+        "annotated_positive_recall_at_5": 0.3586003083822127,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.9742342223723729,
+            "macro_f1": 0.8977929989400578
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.8795454546131871,
+            "macro_f1": 0.6325757575757576
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.8774641326495579,
+            "macro_f1": 0.7680911388945822
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.9156428139124598,
+            "macro_f1": 0.7595270169827311
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.9852777719497681,
+            "macro_f1": 0.9010270774976658
+          }
+        },
+        "unknown_prediction_rate": 0.2838072180747986,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.9112050739957717,
+            "recall_at_zero": 0.8654618473895582,
+            "f1_at_zero": 0.8877445932028837,
+            "average_precision": 0.9673105478286743,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3268831968307495
+          },
+          "swapped": {
+            "precision_at_zero": 0.06329113924050633,
+            "recall_at_zero": 0.060240963855421686,
+            "f1_at_zero": 0.06172839506172839,
+            "average_precision": 0.24615409970283508,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3275742828845978
+          },
+          "ap_drop_when_swapped": 0.7211564481258392
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.376,
+        "recall_at_zero": 0.47959183673469385,
+        "f1_at_zero": 0.42152466367713,
+        "average_precision": 0.35134461522102356,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.303398072719574,
+        "macro_sample_ap": 0.5311272625218738,
+        "macro_sample_f1": 0.35652457996392695,
+        "macro_protein_ap": 0.5649914655775305,
+        "macro_function_ap": 0.4990222105520895,
+        "annotated_positive_recall_at_5": 0.12962962962962962,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5989047388235728,
+            "macro_f1": 0.40530645687302036
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.4808103625973066,
+            "macro_f1": 0.3377777777777778
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.4438243806362152,
+            "macro_f1": 0.20634920634920637
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.5400848965282026,
+            "macro_f1": 0.3710994878500599
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5105247043073178,
+            "macro_f1": 0.32300229182582124
+          }
+        },
+        "unknown_prediction_rate": 0.21284040808677673,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.376,
+            "recall_at_zero": 0.5,
+            "f1_at_zero": 0.4292237442922374,
+            "average_precision": 0.3520752191543579,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3101736903190613
+          },
+          "swapped": {
+            "precision_at_zero": 0.1865671641791045,
+            "recall_at_zero": 0.26595744680851063,
+            "f1_at_zero": 0.2192982456140351,
+            "average_precision": 0.20973750948905945,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3325062096118927
+          },
+          "ap_drop_when_swapped": 0.14233770966529846
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 22,
+      "variant": "protein_only",
+      "updates": 300,
+      "seconds": 2.0305042920081178,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.6620661020278931
+        },
+        {
+          "update": 50,
+          "loss": 0.7136584520339966
+        },
+        {
+          "update": 100,
+          "loss": 0.6696438789367676
+        },
+        {
+          "update": 150,
+          "loss": 0.6180780529975891
+        },
+        {
+          "update": 200,
+          "loss": 0.6492612957954407
+        },
+        {
+          "update": 250,
+          "loss": 0.7647308111190796
+        },
+        {
+          "update": 300,
+          "loss": 0.5614359974861145
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.5842696629213483,
+        "recall_at_zero": 0.0962962962962963,
+        "f1_at_zero": 0.16534181240063592,
+        "average_precision": 0.45178163051605225,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.055799372494220734,
+        "macro_sample_ap": 0.6141701325521631,
+        "macro_sample_f1": 0.13364414775431724,
+        "macro_protein_ap": 0.6305567167444617,
+        "macro_function_ap": 0.6262256408292872,
+        "annotated_positive_recall_at_5": 0.08379069141781006,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.678669181962808,
+            "macro_f1": 0.17471708846708847
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.5402487678961321,
+            "macro_f1": 0.07575757575757575
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.5700699239969254,
+            "macro_f1": 0.13954648526077099
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.611576716510617,
+            "macro_f1": 0.1170409126021371
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.6268778711557388,
+            "macro_f1": 0.215
+          }
+        },
+        "unknown_prediction_rate": 0.03263181447982788,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.5375,
+            "recall_at_zero": 0.08634538152610442,
+            "f1_at_zero": 0.14878892733564014,
+            "average_precision": 0.43652328848838806,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.055286798626184464
+          },
+          "swapped": {
+            "precision_at_zero": 0.5375,
+            "recall_at_zero": 0.08634538152610442,
+            "f1_at_zero": 0.14878892733564014,
+            "average_precision": 0.43652328848838806,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.055286798626184464
+          },
+          "ap_drop_when_swapped": 0.0
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.2777777777777778,
+        "recall_at_zero": 0.10204081632653061,
+        "f1_at_zero": 0.1492537313432836,
+        "average_precision": 0.22590792179107666,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.08737864345312119,
+        "macro_sample_ap": 0.48445736921646376,
+        "macro_sample_f1": 0.13480257116620753,
+        "macro_protein_ap": 0.547840187710429,
+        "macro_function_ap": 0.48351557120338257,
+        "annotated_positive_recall_at_5": 0.14646464646464646,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5548470338185628,
+            "macro_f1": 0.1187878787878788
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.41158652529120443,
+            "macro_f1": 0.14444444444444443
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.4968632658322652,
+            "macro_f1": 0.16666666666666666
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.4782197664937247,
+            "macro_f1": 0.15862977602108036
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.4988038554787636,
+            "macro_f1": 0.08
+          }
+        },
+        "unknown_prediction_rate": 0.0335463248193264,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.2777777777777778,
+            "recall_at_zero": 0.10638297872340426,
+            "f1_at_zero": 0.15384615384615385,
+            "average_precision": 0.22510696947574615,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.0893300250172615
+          },
+          "swapped": {
+            "precision_at_zero": 0.2777777777777778,
+            "recall_at_zero": 0.10638297872340426,
+            "f1_at_zero": 0.15384615384615385,
+            "average_precision": 0.2251276671886444,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.0893300250172615
+          },
+          "ap_drop_when_swapped": -2.0697712898254395e-05
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 33,
+      "variant": "old_all_negative",
+      "updates": 300,
+      "seconds": 2.9744978329981677,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.702972948551178
+        },
+        {
+          "update": 50,
+          "loss": 0.06449320167303085
+        },
+        {
+          "update": 100,
+          "loss": 0.07865418493747711
+        },
+        {
+          "update": 150,
+          "loss": 0.047808025032281876
+        },
+        {
+          "update": 200,
+          "loss": 0.04446011781692505
+        },
+        {
+          "update": 250,
+          "loss": 0.0385577492415905
+        },
+        {
+          "update": 300,
+          "loss": 0.050718627870082855
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.5764705882352941,
+        "recall_at_zero": 0.09074074074074075,
+        "f1_at_zero": 0.1568,
+        "average_precision": 0.49302709102630615,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.05329153686761856,
+        "macro_sample_ap": 0.5658846200143887,
+        "macro_sample_f1": 0.0777275138299334,
+        "macro_protein_ap": 0.5760077946429324,
+        "macro_function_ap": 0.5687635705666312,
+        "annotated_positive_recall_at_5": 0.343879607569787,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.6456356362750133,
+            "macro_f1": 0.12291402354095853
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.45817263813858683,
+            "macro_f1": 0.0
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.5626179219356605,
+            "macro_f1": 0.1283575156767593
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.5331129240898453,
+            "macro_f1": 0.05685557787685858
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.726465930044651,
+            "macro_f1": 0.18
+          }
+        },
+        "unknown_prediction_rate": 0.0001959028304554522,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.5352112676056338,
+            "recall_at_zero": 0.07630522088353414,
+            "f1_at_zero": 0.13356766256590508,
+            "average_precision": 0.47946298122406006,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.04906703531742096
+          },
+          "swapped": {
+            "precision_at_zero": 0.3717948717948718,
+            "recall_at_zero": 0.05823293172690763,
+            "f1_at_zero": 0.10069444444444445,
+            "average_precision": 0.3333807587623596,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.05390463024377823
+          },
+          "ap_drop_when_swapped": 0.14608222246170044
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.3333333333333333,
+        "recall_at_zero": 0.05102040816326531,
+        "f1_at_zero": 0.08849557522123894,
+        "average_precision": 0.3522616922855377,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.03640776872634888,
+        "macro_sample_ap": 0.5181025318575628,
+        "macro_sample_f1": 0.0646727010363374,
+        "macro_protein_ap": 0.5819705787198568,
+        "macro_function_ap": 0.5010592028841205,
+        "annotated_positive_recall_at_5": 0.27525252525252525,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5734749803940455,
+            "macro_f1": 0.05339105339105339
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.5111111129323641,
+            "macro_f1": 0.08888888888888888
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.2761973838011424,
+            "macro_f1": 0.0
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.5231984610790792,
+            "macro_f1": 0.04931300583474497
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5063818946480751,
+            "macro_f1": 0.1
+          }
+        },
+        "unknown_prediction_rate": 0.0012171003036201,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.3076923076923077,
+            "recall_at_zero": 0.0425531914893617,
+            "f1_at_zero": 0.07476635514018691,
+            "average_precision": 0.3415548801422119,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.032258063554763794
+          },
+          "swapped": {
+            "precision_at_zero": 0.25,
+            "recall_at_zero": 0.0425531914893617,
+            "f1_at_zero": 0.07272727272727272,
+            "average_precision": 0.25757548213005066,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.03970223292708397
+          },
+          "ap_drop_when_swapped": 0.08397939801216125
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 33,
+      "variant": "known_mask",
+      "updates": 300,
+      "seconds": 3.020039832990733,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.7007065415382385
+        },
+        {
+          "update": 50,
+          "loss": 0.5397232174873352
+        },
+        {
+          "update": 100,
+          "loss": 0.4789191782474518
+        },
+        {
+          "update": 150,
+          "loss": 0.33065903186798096
+        },
+        {
+          "update": 200,
+          "loss": 0.2542118430137634
+        },
+        {
+          "update": 250,
+          "loss": 0.18114401400089264
+        },
+        {
+          "update": 300,
+          "loss": 0.243301659822464
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.90625,
+        "recall_at_zero": 0.912962962962963,
+        "f1_at_zero": 0.9095940959409595,
+        "average_precision": 0.9750317931175232,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.34106582403182983,
+        "macro_sample_ap": 0.9506969916618476,
+        "macro_sample_f1": 0.7951872487946532,
+        "macro_protein_ap": 0.9519154465988151,
+        "macro_function_ap": 0.9585766452297665,
+        "annotated_positive_recall_at_5": 0.3455370180943461,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.9758773446083069,
+            "macro_f1": 0.87875574942174
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.9185606065121564,
+            "macro_f1": 0.6363636363636364
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.9437812609331948,
+            "macro_f1": 0.9361964566046198
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.9412182441779545,
+            "macro_f1": 0.7724814226895846
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.9971428543329239,
+            "macro_f1": 0.9064457967094883
+          }
+        },
+        "unknown_prediction_rate": 0.33818426728248596,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.8986083499005965,
+            "recall_at_zero": 0.9076305220883534,
+            "f1_at_zero": 0.903096903096903,
+            "average_precision": 0.9716141223907471,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3476157486438751
+          },
+          "swapped": {
+            "precision_at_zero": 0.06262626262626263,
+            "recall_at_zero": 0.06224899598393574,
+            "f1_at_zero": 0.06243705941591138,
+            "average_precision": 0.2454502433538437,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3420870900154114
+          },
+          "ap_drop_when_swapped": 0.7261638790369034
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.46153846153846156,
+        "recall_at_zero": 0.5510204081632653,
+        "f1_at_zero": 0.5023255813953488,
+        "average_precision": 0.44546443223953247,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.2839805781841278,
+        "macro_sample_ap": 0.5479969827063156,
+        "macro_sample_f1": 0.4167964853526351,
+        "macro_protein_ap": 0.6270716231730249,
+        "macro_function_ap": 0.5339276007023351,
+        "annotated_positive_recall_at_5": 0.13282828282828282,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.6532345791657765,
+            "macro_f1": 0.48732263814616755
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.4750288630525271,
+            "macro_f1": 0.36666666666666664
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.38664959867795307,
+            "macro_f1": 0.3148148148148148
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.5638429597020149,
+            "macro_f1": 0.42897414038079
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5115512356162071,
+            "macro_f1": 0.3887878787878788
+          }
+        },
+        "unknown_prediction_rate": 0.23839952051639557,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.45689655172413796,
+            "recall_at_zero": 0.5638297872340425,
+            "f1_at_zero": 0.5047619047619049,
+            "average_precision": 0.44380703568458557,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.28784120082855225
+          },
+          "swapped": {
+            "precision_at_zero": 0.13970588235294118,
+            "recall_at_zero": 0.20212765957446807,
+            "f1_at_zero": 0.16521739130434784,
+            "average_precision": 0.1885075569152832,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3374689817428589
+          },
+          "ap_drop_when_swapped": 0.25529947876930237
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 33,
+      "variant": "protein_only",
+      "updates": 300,
+      "seconds": 1.9367452090082224,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.6851829886436462
+        },
+        {
+          "update": 50,
+          "loss": 0.562820553779602
+        },
+        {
+          "update": 100,
+          "loss": 0.6348919868469238
+        },
+        {
+          "update": 150,
+          "loss": 0.5681635737419128
+        },
+        {
+          "update": 200,
+          "loss": 0.6330397129058838
+        },
+        {
+          "update": 250,
+          "loss": 0.5638813376426697
+        },
+        {
+          "update": 300,
+          "loss": 0.6401391625404358
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.618421052631579,
+        "recall_at_zero": 0.08703703703703704,
+        "f1_at_zero": 0.1525974025974026,
+        "average_precision": 0.4487181305885315,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.04764890298247337,
+        "macro_sample_ap": 0.6139095516528114,
+        "macro_sample_f1": 0.12062667063336109,
+        "macro_protein_ap": 0.6360504512444266,
+        "macro_function_ap": 0.6279919247842984,
+        "annotated_positive_recall_at_5": 0.08803806833467849,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.6674815067400535,
+            "macro_f1": 0.15194938346254136
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.541586320000616,
+            "macro_f1": 0.07575757575757575
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.6116170436143875,
+            "macro_f1": 0.1274036281179138
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.60181813253736,
+            "macro_f1": 0.10136680749731232
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.6731575053185225,
+            "macro_f1": 0.215
+          }
+        },
+        "unknown_prediction_rate": 0.018218962475657463,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.5671641791044776,
+            "recall_at_zero": 0.07630522088353414,
+            "f1_at_zero": 0.1345132743362832,
+            "average_precision": 0.4422549605369568,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.04630269482731819
+          },
+          "swapped": {
+            "precision_at_zero": 0.5671641791044776,
+            "recall_at_zero": 0.07630522088353414,
+            "f1_at_zero": 0.1345132743362832,
+            "average_precision": 0.4422549605369568,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.04630269482731819
+          },
+          "ap_drop_when_swapped": 0.0
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.3103448275862069,
+        "recall_at_zero": 0.09183673469387756,
+        "f1_at_zero": 0.14173228346456693,
+        "average_precision": 0.2265891283750534,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.07038834691047668,
+        "macro_sample_ap": 0.47616479884494434,
+        "macro_sample_f1": 0.13841007477371114,
+        "macro_protein_ap": 0.5354640662729268,
+        "macro_function_ap": 0.462245000676177,
+        "annotated_positive_recall_at_5": 0.1111111111111111,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5221086531877518,
+            "macro_f1": 0.1187878787878788
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.4196560869614283,
+            "macro_f1": 0.16666666666666666
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.5289890865484873,
+            "macro_f1": 0.09523809523809523
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.4687542708023735,
+            "macro_f1": 0.16380575945793338
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.4932090133428574,
+            "macro_f1": 0.08
+          }
+        },
+        "unknown_prediction_rate": 0.03506769984960556,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.3103448275862069,
+            "recall_at_zero": 0.09574468085106383,
+            "f1_at_zero": 0.14634146341463414,
+            "average_precision": 0.2252187877893448,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.07196030020713806
+          },
+          "swapped": {
+            "precision_at_zero": 0.3103448275862069,
+            "recall_at_zero": 0.09574468085106383,
+            "f1_at_zero": 0.14634146341463414,
+            "average_precision": 0.22521227598190308,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.07196030020713806
+          },
+          "ap_drop_when_swapped": 6.511807441711426e-06
+        }
+      },
+      "posthoc_review": "Stricter mutually distinguishable query pairs; grouped metrics; unchanged weights."
+    },
+    {
+      "seed": 11,
+      "variant": "known_mask_cosine",
+      "updates": 300,
+      "seconds": 3.745983500004513,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.7204130291938782
+        },
+        {
+          "update": 50,
+          "loss": 0.6018268465995789
+        },
+        {
+          "update": 100,
+          "loss": 0.27622926235198975
+        },
+        {
+          "update": 150,
+          "loss": 0.21984821557998657
+        },
+        {
+          "update": 200,
+          "loss": 0.11059115082025528
+        },
+        {
+          "update": 250,
+          "loss": 0.05453065037727356
+        },
+        {
+          "update": 300,
+          "loss": 0.07523034512996674
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.994392523364486,
+        "recall_at_zero": 0.9851851851851852,
+        "f1_at_zero": 0.9897674418604652,
+        "average_precision": 0.9995416402816772,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.33542320132255554,
+        "macro_sample_ap": 0.9931497149548288,
+        "macro_sample_f1": 0.9773142112125163,
+        "macro_protein_ap": 0.9917735018281855,
+        "macro_function_ap": 0.994240191637301,
+        "annotated_positive_recall_at_5": 0.5264715143890119,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.999999996026357,
+            "macro_f1": 0.9987179487179486
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 0.9886363636363636,
+            "macro_f1": 0.9772727272727273
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.9779761859348842,
+            "macro_f1": 0.8857142857142858
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.9917516982068821,
+            "macro_f1": 0.9726844583987442
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.9999999970197677,
+            "macro_f1": 1.0
+          }
+        },
+        "unknown_prediction_rate": 0.33227917551994324,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.9939148073022313,
+            "recall_at_zero": 0.9839357429718876,
+            "f1_at_zero": 0.9889001009081736,
+            "average_precision": 0.9994738101959229,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.34070491790771484
+          },
+          "swapped": {
+            "precision_at_zero": 0.004081632653061225,
+            "recall_at_zero": 0.004016064257028112,
+            "f1_at_zero": 0.004048582995951417,
+            "average_precision": 0.23318621516227722,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.33863165974617004
+          },
+          "ap_drop_when_swapped": 0.7662875950336456
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.4330708661417323,
+        "recall_at_zero": 0.5612244897959183,
+        "f1_at_zero": 0.48888888888888893,
+        "average_precision": 0.4382207989692688,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.3082524240016937,
+        "macro_sample_ap": 0.5758640954666066,
+        "macro_sample_f1": 0.4277199733340084,
+        "macro_protein_ap": 0.6480389949151132,
+        "macro_function_ap": 0.5652553115853632,
+        "annotated_positive_recall_at_5": 0.14191919191919192,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.6221660415331522,
+            "macro_f1": 0.45950245985333704
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.5642087556421757,
+            "macro_f1": 0.4266666666666667
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.4026310642560323,
+            "macro_f1": 0.2740740740740741
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.5775857434972472,
+            "macro_f1": 0.4264871114985532
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5719043049961329,
+            "macro_f1": 0.4305555555555555
+          }
+        },
+        "unknown_prediction_rate": 0.3081545829772949,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.424,
+            "recall_at_zero": 0.5638297872340425,
+            "f1_at_zero": 0.4840182648401827,
+            "average_precision": 0.4360060691833496,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3101736903190613
+          },
+          "swapped": {
+            "precision_at_zero": 0.16101694915254236,
+            "recall_at_zero": 0.20212765957446807,
+            "f1_at_zero": 0.1792452830188679,
+            "average_precision": 0.18583303689956665,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.29280397295951843
+          },
+          "ap_drop_when_swapped": 0.25017303228378296
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "variant": "known_mask_cosine",
+      "updates": 300,
+      "seconds": 3.7483950419991743,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.900749146938324
+        },
+        {
+          "update": 50,
+          "loss": 0.4581163823604584
+        },
+        {
+          "update": 100,
+          "loss": 0.20360101759433746
+        },
+        {
+          "update": 150,
+          "loss": 0.11366592347621918
+        },
+        {
+          "update": 200,
+          "loss": 0.16797682642936707
+        },
+        {
+          "update": 250,
+          "loss": 0.0632321760058403
+        },
+        {
+          "update": 300,
+          "loss": 0.06005227193236351
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.9871086556169429,
+        "recall_at_zero": 0.9925925925925926,
+        "f1_at_zero": 0.9898430286241922,
+        "average_precision": 0.9996061325073242,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.3404388725757599,
+        "macro_sample_ap": 0.9946226770594969,
+        "macro_sample_f1": 0.9844355821424615,
+        "macro_protein_ap": 0.9918650769779824,
+        "macro_function_ap": 0.9906687631326563,
+        "annotated_positive_recall_at_5": 0.46006972768563,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.999999996026357,
+            "macro_f1": 1.0
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 1.0,
+            "macro_f1": 0.9772727272727273
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.9546768665313721,
+            "macro_f1": 0.9402427637721755
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.9935252648227069,
+            "macro_f1": 0.9812591703348006
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.9999999970197677,
+            "macro_f1": 1.0
+          }
+        },
+        "unknown_prediction_rate": 0.31414419412612915,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.9860279441117764,
+            "recall_at_zero": 0.9919678714859438,
+            "f1_at_zero": 0.9889889889889889,
+            "average_precision": 0.9995365142822266,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3462335765361786
+          },
+          "swapped": {
+            "precision_at_zero": 0.014028056112224449,
+            "recall_at_zero": 0.014056224899598393,
+            "f1_at_zero": 0.014042126379137413,
+            "average_precision": 0.23953066766262054,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.34485140442848206
+          },
+          "ap_drop_when_swapped": 0.760005846619606
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.3584905660377358,
+        "recall_at_zero": 0.5816326530612245,
+        "f1_at_zero": 0.4435797665369649,
+        "average_precision": 0.35500413179397583,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.3859223425388336,
+        "macro_sample_ap": 0.5349276462061838,
+        "macro_sample_f1": 0.39494579494579496,
+        "macro_protein_ap": 0.5788917095651702,
+        "macro_function_ap": 0.5199495948337275,
+        "annotated_positive_recall_at_5": 0.08771043771043771,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.5672031273444493,
+            "macro_f1": 0.42306878306878304
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.47910053009788195,
+            "macro_f1": 0.3747008547008547
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.652685821056366,
+            "macro_f1": 0.35555555555555557
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.5229216564608656,
+            "macro_f1": 0.3764957264957265
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.5625414226204157,
+            "macro_f1": 0.4373809523809523
+          }
+        },
+        "unknown_prediction_rate": 0.27217403054237366,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.3525641025641026,
+            "recall_at_zero": 0.5851063829787234,
+            "f1_at_zero": 0.44000000000000006,
+            "average_precision": 0.3523052930831909,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3870967626571655
+          },
+          "swapped": {
+            "precision_at_zero": 0.19083969465648856,
+            "recall_at_zero": 0.26595744680851063,
+            "f1_at_zero": 0.22222222222222224,
+            "average_precision": 0.19803088903427124,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3250620365142822
+          },
+          "ap_drop_when_swapped": 0.15427440404891968
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "variant": "known_mask_cosine",
+      "updates": 300,
+      "seconds": 3.709777750002104,
+      "trace": [
+        {
+          "update": 1,
+          "loss": 0.9095558524131775
+        },
+        {
+          "update": 50,
+          "loss": 0.39215990900993347
+        },
+        {
+          "update": 100,
+          "loss": 0.2680685818195343
+        },
+        {
+          "update": 150,
+          "loss": 0.16899614036083221
+        },
+        {
+          "update": 200,
+          "loss": 0.08728192746639252
+        },
+        {
+          "update": 250,
+          "loss": 0.03943616896867752
+        },
+        {
+          "update": 300,
+          "loss": 0.03315349668264389
+        }
+      ],
+      "train": {
+        "precision_at_zero": 0.9925788497217068,
+        "recall_at_zero": 0.9907407407407407,
+        "f1_at_zero": 0.9916589434661723,
+        "average_precision": 0.9997642040252686,
+        "known_positions": 1595,
+        "positive_prevalence": 0.33855798840522766,
+        "known_positive_prediction_rate": 0.3379310369491577,
+        "macro_sample_ap": 0.9946226770594969,
+        "macro_sample_f1": 0.9912520503007107,
+        "macro_protein_ap": 0.9918650769779824,
+        "macro_function_ap": 0.9906687631326563,
+        "annotated_positive_recall_at_5": 0.548398689213744,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 60,
+            "macro_ap": 0.999999996026357,
+            "macro_f1": 0.9994623655913979
+          },
+          "single_residue": {
+            "cases": 44,
+            "macro_ap": 1.0,
+            "macro_f1": 1.0
+          },
+          "contiguous_segment": {
+            "cases": 14,
+            "macro_ap": 0.9546768665313721,
+            "macro_f1": 0.9285714285714286
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 98,
+            "macro_ap": 0.9935252648227069,
+            "macro_f1": 0.989466754443713
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 20,
+            "macro_ap": 0.9999999970197677,
+            "macro_f1": 1.0
+          }
+        },
+        "unknown_prediction_rate": 0.33910781145095825,
+        "query_control": {
+          "cases": 111,
+          "correct": {
+            "precision_at_zero": 0.9919517102615694,
+            "recall_at_zero": 0.9899598393574297,
+            "f1_at_zero": 0.9909547738693467,
+            "average_precision": 0.9997266530990601,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3434692323207855
+          },
+          "swapped": {
+            "precision_at_zero": 0.008097165991902834,
+            "recall_at_zero": 0.008032128514056224,
+            "f1_at_zero": 0.008064516129032258,
+            "average_precision": 0.23828181624412537,
+            "known_positions": 1447,
+            "positive_prevalence": 0.3441603183746338,
+            "known_positive_prediction_rate": 0.3413960039615631
+          },
+          "ap_drop_when_swapped": 0.7614448368549347
+        }
+      },
+      "validation": {
+        "precision_at_zero": 0.38,
+        "recall_at_zero": 0.5816326530612245,
+        "f1_at_zero": 0.4596774193548387,
+        "average_precision": 0.4300229847431183,
+        "known_positions": 412,
+        "positive_prevalence": 0.23786407709121704,
+        "known_positive_prediction_rate": 0.3640776574611664,
+        "macro_sample_ap": 0.6189789565449412,
+        "macro_sample_f1": 0.4102800973614371,
+        "macro_protein_ap": 0.6903006761044106,
+        "macro_function_ap": 0.6045643506978435,
+        "annotated_positive_recall_at_5": 0.15151515151515152,
+        "region_groups": {
+          "noncontiguous": {
+            "cases": 15,
+            "macro_ap": 0.7277735829353332,
+            "macro_f1": 0.5129865845655319
+          },
+          "single_residue": {
+            "cases": 15,
+            "macro_ap": 0.5404872260987759,
+            "macro_f1": 0.3333333333333333
+          },
+          "contiguous_segment": {
+            "cases": 3,
+            "macro_ap": 0.46746447682380676,
+            "macro_f1": 0.2814814814814815
+          }
+        },
+        "evidence_groups": {
+          "other_or_unspecified": {
+            "cases": 23,
+            "macro_ap": 0.619210897580437,
+            "macro_f1": 0.39676700111482716
+          },
+          "contains_experimental_ECO0000269": {
+            "cases": 10,
+            "macro_ap": 0.6184454921633005,
+            "macro_f1": 0.4413602187286398
+          }
+        },
+        "unknown_prediction_rate": 0.2889852523803711,
+        "query_control": {
+          "cases": 32,
+          "correct": {
+            "precision_at_zero": 0.3741496598639456,
+            "recall_at_zero": 0.5851063829787234,
+            "f1_at_zero": 0.4564315352697096,
+            "average_precision": 0.42417559027671814,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.3647642731666565
+          },
+          "swapped": {
+            "precision_at_zero": 0.16546762589928057,
+            "recall_at_zero": 0.24468085106382978,
+            "f1_at_zero": 0.19742489270386265,
+            "average_precision": 0.1809815764427185,
+            "known_positions": 403,
+            "positive_prevalence": 0.23325061798095703,
+            "known_positive_prediction_rate": 0.34491315484046936
+          },
+          "ap_drop_when_swapped": 0.24319401383399963
+        }
+      }
+    }
+  ]
+}

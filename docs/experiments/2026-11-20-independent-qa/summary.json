@@ -1,0 +1,122 @@
+[
+  {
+    "type": "all",
+    "condition": "correct",
+    "nll_mean": 2.9334013507782313,
+    "nll_std": 0.08394991004274113,
+    "exact_match": 10,
+    "answers": 144
+  },
+  {
+    "type": "all",
+    "condition": "shuffled",
+    "nll_mean": 3.2203951446097334,
+    "nll_std": 0.14192532338890507,
+    "exact_match": 1,
+    "answers": 144
+  },
+  {
+    "type": "all",
+    "condition": "zero",
+    "nll_mean": 4.726239120751097,
+    "nll_std": 0.0,
+    "exact_match": 0,
+    "answers": 144
+  },
+  {
+    "type": "active_site",
+    "condition": "correct",
+    "nll_mean": 2.0799107989873518,
+    "nll_std": 0.2443646486581209,
+    "exact_match": 6,
+    "answers": 36
+  },
+  {
+    "type": "active_site",
+    "condition": "shuffled",
+    "nll_mean": 2.5069021611557134,
+    "nll_std": 0.2562022610467007,
+    "exact_match": 1,
+    "answers": 36
+  },
+  {
+    "type": "active_site",
+    "condition": "zero",
+    "nll_mean": 4.315085962190101,
+    "nll_std": 0.0,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "binding_site",
+    "condition": "correct",
+    "nll_mean": 2.040004496710996,
+    "nll_std": 0.07718098385540534,
+    "exact_match": 4,
+    "answers": 36
+  },
+  {
+    "type": "binding_site",
+    "condition": "shuffled",
+    "nll_mean": 2.3320284217596052,
+    "nll_std": 0.45089312066433646,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "binding_site",
+    "condition": "zero",
+    "nll_mean": 4.315414142608643,
+    "nll_std": 0.0,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "motif",
+    "condition": "correct",
+    "nll_mean": 4.113794428357006,
+    "nll_std": 0.41278303203006045,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "motif",
+    "condition": "shuffled",
+    "nll_mean": 4.42482051811745,
+    "nll_std": 0.24312608192974908,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "motif",
+    "condition": "zero",
+    "nll_mean": 5.71380159276477,
+    "nll_std": 0.0,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "site",
+    "condition": "correct",
+    "nll_mean": 3.465334150526259,
+    "nll_std": 0.18291446243727577,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "site",
+    "condition": "shuffled",
+    "nll_mean": 3.598685713814271,
+    "nll_std": 0.26503336529119864,
+    "exact_match": 0,
+    "answers": 36
+  },
+  {
+    "type": "site",
+    "condition": "zero",
+    "nll_mean": 4.635410093925368,
+    "nll_std": 0.0,
+    "exact_match": 0,
+    "answers": 36
+  }
+]

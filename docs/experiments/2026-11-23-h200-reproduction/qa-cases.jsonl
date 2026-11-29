@@ -1,0 +1,231 @@
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0E3T3B5", "pos": [27, 98, 188], "ref": "该位点参与钠结合。", "gen": "该位点参与序列：DAMN。", "nll": 1.4749}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0E3T3B5", "pos": [237, 238, 239, 240, 241, 242, 243, 244, 293, 392], "ref": "该位点参与NAD(+)结合。", "gen": "该位点参与substrate结合。", "nll": 1.0863}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0E3T3B5", "pos": [259], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 0.2666}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0E3T3B5", "pos": [293], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是结合a coenzyme的位点：ATP。", "nll": 1.2193}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0E3T3B5", "pos": [161], "ref": "该位点是功能位点：Transition state stabilizer。", "gen": "该位点是催化活性位点：磷酸二酯键受体。", "nll": 1.9285}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0E3T3B5", "pos": [500, 501, 502], "ref": "该位点是序列 motif：Microbody targeting signal。", "gen": "该位点是催化子的位点：位点1。", "nll": 2.9388}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0H2ZD27", "pos": [176, 238], "ref": "该位点参与an epoxide结合。", "gen": "该位点参与ligand binding。", "nll": 2.9822}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0H2ZD27", "pos": [128], "ref": "该位点是催化活性位点：Nucleophile; hydroxyalkyl-enzyme intermediate。", "gen": "该位点是催化活性位点。", "nll": 2.6866}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0H2ZD27", "pos": [152], "ref": "该位点是催化活性位点。", "gen": "该位点是催化活性位点。", "nll": 0.0049}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0H2ZD27", "pos": [296], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 0.3936}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0P6JG37", "pos": [142], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Proton donor/acceptor。", "nll": 2.0527}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A0P6JG37", "pos": [161, 319, 332], "ref": "该位点是功能位点：Important for catalytic activity。", "gen": "该位点参与结合axalış素。", "nll": 2.8624}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A179UL48", "pos": [14, 15, 16, 17, 39, 42, 86, 87, 185, 339], "ref": "该位点参与NADP(+)结合。", "gen": "该位点参与NAD(+)结合。", "nll": 1.5993}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A179UL48", "pos": [153], "ref": "该位点是催化活性位点：Acyl-thioester intermediate。", "gen": "该位点参与结合LNG。", "nll": 3.5238}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A179UL48", "pos": [250], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 0.0673}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1C7D1B7", "pos": [22, 26, 29], "ref": "该位点参与[4Fe-4S] cluster结合：4Fe-4S-S-AdoMet。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 4.7775}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1C7D1B7", "pos": [76, 385, 386, 387, 388, 408, 409, 410, 441], "ref": "该位点参与acetyl-CoA结合。", "gen": "该位点参与ADP结合。", "nll": 1.216}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1C7D1B7", "pos": [309, 311, 314], "ref": "该位点参与锌结合。", "gen": "该位点参与结合axonically linked uracil residues。", "nll": 0.1865}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1D8PHA3", "pos": [81, 84], "ref": "该位点参与heme c结合：covalent。", "gen": "该位点参与结合lithium。", "nll": 4.1441}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1D8PHA3", "pos": [85], "ref": "该位点参与heme c结合：axial binding residue。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 4.5282}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L4BKS3", "pos": [293, 346, 428], "ref": "该位点是催化性镁结合位点。", "gen": "该位点参与结合钙离子。", "nll": 2.9236}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L4BKS3", "pos": [96, 98], "ref": "该位点参与ATP结合。", "gen": "该位点参与NAD+结合。", "nll": 0.9717}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L4BKS3", "pos": [149], "ref": "该位点是催化活性位点：For ATPase activity。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 2.6489}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L4BKS3", "pos": [299], "ref": "该位点是功能位点：Modulates nuclease activity。", "gen": "该位点参与结合钙离子。", "nll": 3.2237}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L4BKS3", "pos": [427], "ref": "该位点是功能位点：Possible stabilization of Magnesium 1。", "gen": "该位点参与结合类铁化合物。", "nll": 5.2172}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L4BKS3", "pos": [123, 124, 125, 126, 127, 128, 129, 130], "ref": "该位点是序列 motif：Walker A motif。", "gen": "该位点参与DNA结合。", "nll": 3.1914}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L4BKS3", "pos": [144, 145, 146, 147, 148, 149], "ref": "该位点是序列 motif：Walker B motif。", "gen": "该位点参与AMP的结合。", "nll": 4.6909}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L7NQ96", "pos": [145, 178, 204, 239], "ref": "该位点参与锰结合。", "gen": "该位点是催化活性位点：磷酸盐结合位点。", "nll": 3.3667}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L7NQ96", "pos": [151, 178, 179, 180, 181, 210], "ref": "该位点参与substrate结合。", "gen": "该位点参与磷酸化反应。", "nll": 0.3994}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A1L7NQ96", "pos": [145, 239], "ref": "该位点是催化活性位点：Proton donor/acceptor。", "gen": "该位点是功能位点：Proton donor。", "nll": 0.874}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A384J6C4", "pos": [123, 205, 209, 226], "ref": "该位点参与chitin结合。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 3.1594}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A384J6C4", "pos": [119], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.0167}
+CASE {"stage": "frozen", "seed": 11, "pid": "A0A384J6C4", "pos": [123], "ref": "该位点是催化活性位点：Proton donor。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 0.0133}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0E3T3B5", "pos": [27, 98, 188], "ref": "该位点参与钠结合。", "gen": "该位点参与L-arginine结合。", "nll": 1.5573}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0E3T3B5", "pos": [237, 238, 239, 240, 241, 242, 243, 244, 293, 392], "ref": "该位点参与NAD(+)结合。", "gen": "该位点参与NAD(+)结合。", "nll": 0.1106}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0E3T3B5", "pos": [259], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：催化受活性分子：ZnO。", "nll": 0.4975}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0E3T3B5", "pos": [293], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与结合NAD+。", "nll": 2.5459}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0E3T3B5", "pos": [161], "ref": "该位点是功能位点：Transition state stabilizer。", "gen": "该位点参与NAD+结合。", "nll": 2.3924}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0E3T3B5", "pos": [500, 501, 502], "ref": "该位点是序列 motif：Microbody targeting signal。", "gen": "该位点是序列 motif：NMR: 5S: 1M: 1P。", "nll": 2.0641}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0H2ZD27", "pos": [176, 238], "ref": "该位点参与an epoxide结合。", "gen": "该位点参与Proton结合。", "nll": 3.4798}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0H2ZD27", "pos": [128], "ref": "该位点是催化活性位点：Nucleophile; hydroxyalkyl-enzyme intermediate。", "gen": "该位点是催化活性位点：Zrde。", "nll": 2.4846}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0H2ZD27", "pos": [152], "ref": "该位点是催化活性位点。", "gen": "该位点参与M receptor结合。", "nll": 0.4768}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0H2ZD27", "pos": [296], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Zr3c催化活性位点。", "nll": 0.5016}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0P6JG37", "pos": [142], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与锌结合。", "nll": 3.3965}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A0P6JG37", "pos": [161, 319, 332], "ref": "该位点是功能位点：Important for catalytic activity。", "gen": "该位点参与钙结合。", "nll": 3.0198}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A179UL48", "pos": [14, 15, 16, 17, 39, 42, 86, 87, 185, 339], "ref": "该位点参与NADP(+)结合。", "gen": "该位点参与M receptor结合。", "nll": 1.5627}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A179UL48", "pos": [153], "ref": "该位点是催化活性位点：Acyl-thioester intermediate。", "gen": "该位点参与NAD+结合。", "nll": 4.3384}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A179UL48", "pos": [250], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.2818}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1C7D1B7", "pos": [22, 26, 29], "ref": "该位点参与[4Fe-4S] cluster结合：4Fe-4S-S-AdoMet。", "gen": "该位点参与锌结合。", "nll": 3.982}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1C7D1B7", "pos": [76, 385, 386, 387, 388, 408, 409, 410, 441], "ref": "该位点参与acetyl-CoA结合。", "gen": "该位点参与前列腺素L结合。", "nll": 1.541}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1C7D1B7", "pos": [309, 311, 314], "ref": "该位点参与锌结合。", "gen": "该位点参与钙结合。", "nll": 0.2204}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1D8PHA3", "pos": [81, 84], "ref": "该位点参与heme c结合：covalent。", "gen": "该位点参与cathode binding to the protein dimer d核酶。", "nll": 3.3985}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1D8PHA3", "pos": [85], "ref": "该位点参与heme c结合：axial binding residue。", "gen": "该位点参与recombination complex：Zr:Zr，Cm:Cm。", "nll": 3.1351}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L4BKS3", "pos": [293, 346, 428], "ref": "该位点是催化性镁结合位点。", "gen": "该位点参与NAD+结合。", "nll": 2.2256}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L4BKS3", "pos": [96, 98], "ref": "该位点参与ATP结合。", "gen": "该位点参与ATP结合。", "nll": 0.036}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L4BKS3", "pos": [149], "ref": "该位点是催化活性位点：For ATPase activity。", "gen": "该位点参与NAD+结合。", "nll": 3.0676}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L4BKS3", "pos": [299], "ref": "该位点是功能位点：Modulates nuclease activity。", "gen": "该位点参与钙结合。", "nll": 3.2559}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L4BKS3", "pos": [427], "ref": "该位点是功能位点：Possible stabilization of Magnesium 1。", "gen": "该位点参与钙结合。", "nll": 4.654}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L4BKS3", "pos": [123, 124, 125, 126, 127, 128, 129, 130], "ref": "该位点是序列 motif：Walker A motif。", "gen": "该位点参与NAD+结合。", "nll": 4.5075}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L4BKS3", "pos": [144, 145, 146, 147, 148, 149], "ref": "该位点是序列 motif：Walker B motif。", "gen": "该位点参与结合NAD+。", "nll": 5.2268}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L7NQ96", "pos": [145, 178, 204, 239], "ref": "该位点参与锰结合。", "gen": "该位点是催化活性位点：S-腺苷甲硫氨酸结合位点。", "nll": 1.3425}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L7NQ96", "pos": [151, 178, 179, 180, 181, 210], "ref": "该位点参与substrate结合。", "gen": "该位点参与NAD结合。", "nll": 0.4203}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A1L7NQ96", "pos": [145, 239], "ref": "该位点是催化活性位点：Proton donor/acceptor。", "gen": "该位点是催化活性位点：Stereosebidentate 2'-O-methylphosphonate motif。", "nll": 1.0861}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A384J6C4", "pos": [123, 205, 209, 226], "ref": "该位点参与chitin结合。", "gen": "该位点参与NAD+结合。", "nll": 3.0289}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A384J6C4", "pos": [119], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.093}
+CASE {"stage": "frozen", "seed": 22, "pid": "A0A384J6C4", "pos": [123], "ref": "该位点是催化活性位点：Proton donor。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 0.0164}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0E3T3B5", "pos": [27, 98, 188], "ref": "该位点参与钠结合。", "gen": "该位点参与L-phenylalanine结合。", "nll": 1.5225}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0E3T3B5", "pos": [237, 238, 239, 240, 241, 242, 243, 244, 293, 392], "ref": "该位点参与NAD(+)结合。", "gen": "该位点参与substrate结合。", "nll": 0.3568}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0E3T3B5", "pos": [259], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.2817}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0E3T3B5", "pos": [293], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.409}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0E3T3B5", "pos": [161], "ref": "该位点是功能位点：Transition state stabilizer。", "gen": "该位点是功能位点。", "nll": 1.5607}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0E3T3B5", "pos": [500, 501, 502], "ref": "该位点是序列 motif：Microbody targeting signal。", "gen": "该位点参与N-acetyl-D-glucosamine结合。", "nll": 0.7336}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0H2ZD27", "pos": [176, 238], "ref": "该位点参与an epoxide结合。", "gen": "该位点参与zwitterion结合。", "nll": 2.2151}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0H2ZD27", "pos": [128], "ref": "该位点是催化活性位点：Nucleophile; hydroxyalkyl-enzyme intermediate。", "gen": "该位点是催化活性位点。", "nll": 2.9242}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0H2ZD27", "pos": [152], "ref": "该位点是催化活性位点。", "gen": "该位点参与zwitterion结合。", "nll": 0.0822}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0H2ZD27", "pos": [296], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.7933}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0P6JG37", "pos": [142], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与锌结合。", "nll": 2.2372}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A0P6JG37", "pos": [161, 319, 332], "ref": "该位点是功能位点：Important for catalytic activity。", "gen": "该位点参与钙结合。", "nll": 1.9658}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A179UL48", "pos": [14, 15, 16, 17, 39, 42, 86, 87, 185, 339], "ref": "该位点参与NADP(+)结合。", "gen": "该位点参与NAD(+)结合。", "nll": 1.1274}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A179UL48", "pos": [153], "ref": "该位点是催化活性位点：Acyl-thioester intermediate。", "gen": "该位点参与putrescine结合。", "nll": 3.8662}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A179UL48", "pos": [250], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.6563}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1C7D1B7", "pos": [22, 26, 29], "ref": "该位点参与[4Fe-4S] cluster结合：4Fe-4S-S-AdoMet。", "gen": "该位点参与锌结合。", "nll": 4.9949}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1C7D1B7", "pos": [76, 385, 386, 387, 388, 408, 409, 410, 441], "ref": "该位点参与acetyl-CoA结合。", "gen": "该位点参与zeta结合。", "nll": 1.9724}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1C7D1B7", "pos": [309, 311, 314], "ref": "该位点参与锌结合。", "gen": "该位点参与锌结合。", "nll": 0.0343}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1D8PHA3", "pos": [81, 84], "ref": "该位点参与heme c结合：covalent。", "gen": "该位点参与zinc结合。", "nll": 3.7381}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1D8PHA3", "pos": [85], "ref": "该位点参与heme c结合：axial binding residue。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 3.0361}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L4BKS3", "pos": [293, 346, 428], "ref": "该位点是催化性镁结合位点。", "gen": "该位点参与NAD结合。", "nll": 2.8664}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L4BKS3", "pos": [96, 98], "ref": "该位点参与ATP结合。", "gen": "该位点参与FAD结合。", "nll": 0.451}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L4BKS3", "pos": [149], "ref": "该位点是催化活性位点：For ATPase activity。", "gen": "该位点参与ATP结合。", "nll": 1.9688}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L4BKS3", "pos": [299], "ref": "该位点是功能位点：Modulates nuclease activity。", "gen": "该位点参与锌结合。", "nll": 3.354}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L4BKS3", "pos": [427], "ref": "该位点是功能位点：Possible stabilization of Magnesium 1。", "gen": "该位点参与钙结合。", "nll": 4.6324}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L4BKS3", "pos": [123, 124, 125, 126, 127, 128, 129, 130], "ref": "该位点是序列 motif：Walker A motif。", "gen": "该位点参与ATP结合。", "nll": 4.0358}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L4BKS3", "pos": [144, 145, 146, 147, 148, 149], "ref": "该位点是序列 motif：Walker B motif。", "gen": "该位点参与NAD+结合。", "nll": 5.142}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L7NQ96", "pos": [145, 178, 204, 239], "ref": "该位点参与锰结合。", "gen": "该位点参与功能：该位点与Zn(2+)结合。", "nll": 1.9937}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L7NQ96", "pos": [151, 178, 179, 180, 181, 210], "ref": "该位点参与substrate结合。", "gen": "该位点参与功能：位点：Reaction with α-Phosphate。", "nll": 1.2123}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A1L7NQ96", "pos": [145, 239], "ref": "该位点是催化活性位点：Proton donor/acceptor。", "gen": "该位点是功能位点：Propionylate function: Protonate function:", "nll": 2.6406}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A384J6C4", "pos": [123, 205, 209, 226], "ref": "该位点参与chitin结合。", "gen": "该位点是催化活性位点。", "nll": 2.3502}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A384J6C4", "pos": [119], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.045}
+CASE {"stage": "frozen", "seed": 33, "pid": "A0A384J6C4", "pos": [123], "ref": "该位点是催化活性位点：Proton donor。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 0.0258}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0E3T3B5", "pos": [27, 98, 188], "ref": "该位点参与钠结合。", "gen": "该位点参与磷结合。", "nll": 0.9728}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0E3T3B5", "pos": [237, 238, 239, 240, 241, 242, 243, 244, 293, 392], "ref": "该位点参与NAD(+)结合。", "gen": "该位点参与NAD(+)结合。", "nll": 0.0314}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0E3T3B5", "pos": [259], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 0.0505}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0E3T3B5", "pos": [293], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与S-adenosyl-L-methionine结合。", "nll": 0.7973}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0E3T3B5", "pos": [161], "ref": "该位点是功能位点：Transition state stabilizer。", "gen": "该位点参与pyridoxal 5'-phosphate结合。", "nll": 0.8602}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0E3T3B5", "pos": [500, 501, 502], "ref": "该位点是序列 motif：Microbody targeting signal。", "gen": "该位点是序列 motif：MCR 2。", "nll": 0.4727}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0H2ZD27", "pos": [176, 238], "ref": "该位点参与an epoxide结合。", "gen": "该位点参与ATP结合：allosteric activator。", "nll": 1.6681}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0H2ZD27", "pos": [128], "ref": "该位点是催化活性位点：Nucleophile; hydroxyalkyl-enzyme intermediate。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 3.0991}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0H2ZD27", "pos": [152], "ref": "该位点是催化活性位点。", "gen": "该位点参与S-adenosyl-L-methionine结合。", "nll": 0.1124}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0H2ZD27", "pos": [296], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.3354}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0P6JG37", "pos": [142], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与锌结合。", "nll": 0.6059}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A0P6JG37", "pos": [161, 319, 332], "ref": "该位点是功能位点：Important for catalytic activity。", "gen": "该位点参与ATP结合。", "nll": 0.9452}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A179UL48", "pos": [14, 15, 16, 17, 39, 42, 86, 87, 185, 339], "ref": "该位点参与NADP(+)结合。", "gen": "该位点参与NAD(+)结合。", "nll": 1.3875}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A179UL48", "pos": [153], "ref": "该位点是催化活性位点：Acyl-thioester intermediate。", "gen": "该位点参与putrescine结合。", "nll": 3.4316}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A179UL48", "pos": [250], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 0.0214}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1C7D1B7", "pos": [22, 26, 29], "ref": "该位点参与[4Fe-4S] cluster结合：4Fe-4S-S-AdoMet。", "gen": "该位点参与substrate结合。", "nll": 4.3587}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1C7D1B7", "pos": [76, 385, 386, 387, 388, 408, 409, 410, 441], "ref": "该位点参与acetyl-CoA结合。", "gen": "该位点参与R-phenylalanine结合。", "nll": 1.0635}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1C7D1B7", "pos": [309, 311, 314], "ref": "该位点参与锌结合。", "gen": "该位点参与锌结合。", "nll": 0.0092}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1D8PHA3", "pos": [81, 84], "ref": "该位点参与heme c结合：covalent。", "gen": "该位点参与辛烷结合：ligand binding residue。", "nll": 4.4853}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1D8PHA3", "pos": [85], "ref": "该位点参与heme c结合：axial binding residue。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 1.5444}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L4BKS3", "pos": [293, 346, 428], "ref": "该位点是催化性镁结合位点。", "gen": "该位点参与substrate结合。", "nll": 3.1127}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L4BKS3", "pos": [96, 98], "ref": "该位点参与ATP结合。", "gen": "该位点参与3',3'-c-di-GMP结合。", "nll": 0.3869}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L4BKS3", "pos": [149], "ref": "该位点是催化活性位点：For ATPase activity。", "gen": "该位点参与FAD结合。", "nll": 3.3342}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L4BKS3", "pos": [299], "ref": "该位点是功能位点：Modulates nuclease activity。", "gen": "该位点参与substrate结合。", "nll": 2.4976}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L4BKS3", "pos": [427], "ref": "该位点是功能位点：Possible stabilization of Magnesium 1。", "gen": "该位点参与putrescine结合。", "nll": 4.6766}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L4BKS3", "pos": [123, 124, 125, 126, 127, 128, 129, 130], "ref": "该位点是序列 motif：Walker A motif。", "gen": "该位点参与ATP结合。", "nll": 3.0981}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L4BKS3", "pos": [144, 145, 146, 147, 148, 149], "ref": "该位点是序列 motif：Walker B motif。", "gen": "该位点参与FAD结合。", "nll": 3.4448}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L7NQ96", "pos": [145, 178, 204, 239], "ref": "该位点参与锰结合。", "gen": "该位点参与S-adenosyl-L-methionine结合。", "nll": 1.2334}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L7NQ96", "pos": [151, 178, 179, 180, 181, 210], "ref": "该位点参与substrate结合。", "gen": "该位点参与pyridoxal 5'-phosphate结合。", "nll": 0.9928}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A1L7NQ96", "pos": [145, 239], "ref": "该位点是催化活性位点：Proton donor/acceptor。", "gen": "该位点是功能位点：Responsible for the weak stability and activity。", "nll": 0.6776}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A384J6C4", "pos": [123, 205, 209, 226], "ref": "该位点参与chitin结合。", "gen": "该位点参与xyloglucan结合。", "nll": 2.3647}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A384J6C4", "pos": [119], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 0.2374}
+CASE {"stage": "lora", "seed": 11, "pid": "A0A384J6C4", "pos": [123], "ref": "该位点是催化活性位点：Proton donor。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 0.0065}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0E3T3B5", "pos": [27, 98, 188], "ref": "该位点参与钠结合。", "gen": "该位点参与FAD结合。", "nll": 1.5747}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0E3T3B5", "pos": [237, 238, 239, 240, 241, 242, 243, 244, 293, 392], "ref": "该位点参与NAD(+)结合。", "gen": "该位点参与S-adenosyl-L-methionine结合。", "nll": 0.1197}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0E3T3B5", "pos": [259], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.3168}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0E3T3B5", "pos": [293], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点。", "nll": 0.8559}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0E3T3B5", "pos": [161], "ref": "该位点是功能位点：Transition state stabilizer。", "gen": "该位点参与S-adenosyl-L-methionine结合。", "nll": 0.7508}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0E3T3B5", "pos": [500, 501, 502], "ref": "该位点是序列 motif：Microbody targeting signal。", "gen": "该位点是序列 motif：Microbody targeting signal。", "nll": 0.091}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0H2ZD27", "pos": [176, 238], "ref": "该位点参与an epoxide结合。", "gen": "该位点参与zearalenone结合。", "nll": 2.3586}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0H2ZD27", "pos": [128], "ref": "该位点是催化活性位点：Nucleophile; hydroxyalkyl-enzyme intermediate。", "gen": "该位点是催化活性位点。", "nll": 3.4689}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0H2ZD27", "pos": [152], "ref": "该位点是催化活性位点。", "gen": "该位点是催化活性位点。", "nll": 0.0552}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0H2ZD27", "pos": [296], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.9759}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0P6JG37", "pos": [142], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与铜结合。", "nll": 1.0515}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A0P6JG37", "pos": [161, 319, 332], "ref": "该位点是功能位点：Important for catalytic activity。", "gen": "该位点参与ADP结合。", "nll": 0.8426}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A179UL48", "pos": [14, 15, 16, 17, 39, 42, 86, 87, 185, 339], "ref": "该位点参与NADP(+)结合。", "gen": "该位点参与FAD结合。", "nll": 1.8617}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A179UL48", "pos": [153], "ref": "该位点是催化活性位点：Acyl-thioester intermediate。", "gen": "该位点参与NAD(+)结合。", "nll": 3.3094}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A179UL48", "pos": [250], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.6353}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1C7D1B7", "pos": [22, 26, 29], "ref": "该位点参与[4Fe-4S] cluster结合：4Fe-4S-S-AdoMet。", "gen": "该位点是序列 motif：X'+(E)-X motif。", "nll": 4.4842}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1C7D1B7", "pos": [76, 385, 386, 387, 388, 408, 409, 410, 441], "ref": "该位点参与acetyl-CoA结合。", "gen": "该位点是序列 motif：XPO1。", "nll": 1.9709}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1C7D1B7", "pos": [309, 311, 314], "ref": "该位点参与锌结合。", "gen": "该位点参与锌结合。", "nll": 0.0565}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1D8PHA3", "pos": [81, 84], "ref": "该位点参与heme c结合：covalent。", "gen": "该位点参与heme结合。", "nll": 4.4111}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1D8PHA3", "pos": [85], "ref": "该位点参与heme c结合：axial binding residue。", "gen": "该位点是催化活性位点。", "nll": 3.8545}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L4BKS3", "pos": [293, 346, 428], "ref": "该位点是催化性镁结合位点。", "gen": "该位点参与钙结合。", "nll": 2.3805}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L4BKS3", "pos": [96, 98], "ref": "该位点参与ATP结合。", "gen": "该位点参与R-phenylalanine结合。", "nll": 0.6918}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L4BKS3", "pos": [149], "ref": "该位点是催化活性位点：For ATPase activity。", "gen": "该位点参与S-adenosyl-L-methionine结合。", "nll": 3.2805}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L4BKS3", "pos": [299], "ref": "该位点是功能位点：Modulates nuclease activity。", "gen": "该位点参与锰结合。", "nll": 1.7543}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L4BKS3", "pos": [427], "ref": "该位点是功能位点：Possible stabilization of Magnesium 1。", "gen": "该位点参与钙结合。", "nll": 4.135}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L4BKS3", "pos": [123, 124, 125, 126, 127, 128, 129, 130], "ref": "该位点是序列 motif：Walker A motif。", "gen": "该位点参与ADP结合。", "nll": 2.7906}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L4BKS3", "pos": [144, 145, 146, 147, 148, 149], "ref": "该位点是序列 motif：Walker B motif。", "gen": "该位点参与ADP结合。", "nll": 3.276}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L7NQ96", "pos": [145, 178, 204, 239], "ref": "该位点参与锰结合。", "gen": "该位点是催化活性位点。", "nll": 2.1968}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L7NQ96", "pos": [151, 178, 179, 180, 181, 210], "ref": "该位点参与substrate结合。", "gen": "该位点参与FAD结合。", "nll": 0.6389}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A1L7NQ96", "pos": [145, 239], "ref": "该位点是催化活性位点：Proton donor/acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.924}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A384J6C4", "pos": [123, 205, 209, 226], "ref": "该位点参与chitin结合。", "gen": "该位点是催化活性位点。", "nll": 2.184}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A384J6C4", "pos": [119], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.0039}
+CASE {"stage": "lora", "seed": 22, "pid": "A0A384J6C4", "pos": [123], "ref": "该位点是催化活性位点：Proton donor。", "gen": "该位点是催化活性位点：Proton donor。", "nll": 0.0057}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0E3T3B5", "pos": [27, 98, 188], "ref": "该位点参与钠结合。", "gen": "该位点参与put结合。", "nll": 1.6872}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0E3T3B5", "pos": [237, 238, 239, 240, 241, 242, 243, 244, 293, 392], "ref": "该位点参与NAD(+)结合。", "gen": "该位点参与酸性环境结合。", "nll": 0.4415}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0E3T3B5", "pos": [259], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.1448}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0E3T3B5", "pos": [293], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与AMP参与NAD分子亚基结合。", "nll": 0.414}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0E3T3B5", "pos": [161], "ref": "该位点是功能位点：Transition state stabilizer。", "gen": "该位点参与a peptide结合。", "nll": 0.819}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0E3T3B5", "pos": [500, 501, 502], "ref": "该位点是序列 motif：Microbody targeting signal。", "gen": "该位点参与AT结合。", "nll": 1.6216}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0H2ZD27", "pos": [176, 238], "ref": "该位点参与an epoxide结合。", "gen": "该位点参与put 磷酸结合。", "nll": 2.9311}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0H2ZD27", "pos": [128], "ref": "该位点是催化活性位点：Nucleophile; hydroxyalkyl-enzyme intermediate。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 4.1612}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0H2ZD27", "pos": [152], "ref": "该位点是催化活性位点。", "gen": "该位点参与py结合。", "nll": 1.6245}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0H2ZD27", "pos": [296], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点。", "nll": 0.4732}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0P6JG37", "pos": [142], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与put结合。", "nll": 1.1345}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A0P6JG37", "pos": [161, 319, 332], "ref": "该位点是功能位点：Important for catalytic activity。", "gen": "该位点参与钙结合。", "nll": 3.545}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A179UL48", "pos": [14, 15, 16, 17, 39, 42, 86, 87, 185, 339], "ref": "该位点参与NADP(+)结合。", "gen": "该位点参与AT结合。", "nll": 1.9538}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A179UL48", "pos": [153], "ref": "该位点是催化活性位点：Acyl-thioester intermediate。", "gen": "该位点参与put结合。", "nll": 5.0301}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A179UL48", "pos": [250], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点参与磷结合。", "nll": 0.8012}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1C7D1B7", "pos": [22, 26, 29], "ref": "该位点参与[4Fe-4S] cluster结合：4Fe-4S-S-AdoMet。", "gen": "该位点参与py结合。", "nll": 5.3303}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1C7D1B7", "pos": [76, 385, 386, 387, 388, 408, 409, 410, 441], "ref": "该位点参与acetyl-CoA结合。", "gen": "该位点参与AT活性结合。", "nll": 4.3115}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1C7D1B7", "pos": [309, 311, 314], "ref": "该位点参与锌结合。", "gen": "该位点参与put结合。", "nll": 0.4421}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1D8PHA3", "pos": [81, 84], "ref": "该位点参与heme c结合：covalent。", "gen": "该位点参与ax结合。", "nll": 5.4582}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1D8PHA3", "pos": [85], "ref": "该位点参与heme c结合：axial binding residue。", "gen": "该位点是催化活性位点：Protonophile。", "nll": 5.4233}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L4BKS3", "pos": [293, 346, 428], "ref": "该位点是催化性镁结合位点。", "gen": "该位点参与镁结合。", "nll": 2.7926}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L4BKS3", "pos": [96, 98], "ref": "该位点参与ATP结合。", "gen": "该位点参与参与参与参与参与。", "nll": 1.2196}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L4BKS3", "pos": [149], "ref": "该位点是催化活性位点：For ATPase activity。", "gen": "该位点参与镁结合。", "nll": 2.2579}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L4BKS3", "pos": [299], "ref": "该位点是功能位点：Modulates nuclease activity。", "gen": "该位点参与钙结合。", "nll": 4.7891}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L4BKS3", "pos": [427], "ref": "该位点是功能位点：Possible stabilization of Magnesium 1。", "gen": "该位点参与钙结合。", "nll": 4.421}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L4BKS3", "pos": [123, 124, 125, 126, 127, 128, 129, 130], "ref": "该位点是序列 motif：Walker A motif。", "gen": "该位点参与AT结合。", "nll": 3.4713}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L4BKS3", "pos": [144, 145, 146, 147, 148, 149], "ref": "该位点是序列 motif：Walker B motif。", "gen": "该位点参与镁结合。", "nll": 3.7772}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L7NQ96", "pos": [145, 178, 204, 239], "ref": "该位点参与锰结合。", "gen": "该位点参与FM结合。", "nll": 1.6873}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L7NQ96", "pos": [151, 178, 179, 180, 181, 210], "ref": "该位点参与substrate结合。", "gen": "该位点参与ACh结合。", "nll": 2.1863}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A1L7NQ96", "pos": [145, 239], "ref": "该位点是催化活性位点：Proton donor/acceptor。", "gen": "该位点是催化活性位点：Protonophile。", "nll": 0.4627}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A384J6C4", "pos": [123, 205, 209, 226], "ref": "该位点参与chitin结合。", "gen": "该位点参与xylog。", "nll": 1.1949}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A384J6C4", "pos": [119], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.0083}
+CASE {"stage": "lora", "seed": 33, "pid": "A0A384J6C4", "pos": [123], "ref": "该位点是催化活性位点：Proton donor。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.4431}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0E3T3B5", "pos": [27, 98, 188], "ref": "该位点参与钠结合。", "gen": "该位点参与钙结合。", "nll": 1.6743}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0E3T3B5", "pos": [237, 238, 239, 240, 241, 242, 243, 244, 293, 392], "ref": "该位点参与NAD(+)结合。", "gen": "该位点参与substrate结合。", "nll": 0.402}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0E3T3B5", "pos": [259], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Proton acceptor。", "nll": 0.1261}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0E3T3B5", "pos": [293], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该区域是Protonic位点：Protonic位点。", "nll": 0.965}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0E3T3B5", "pos": [161], "ref": "该位点是功能位点：Transition state stabilizer。", "gen": "该位点参与结合油。", "nll": 3.1019}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0E3T3B5", "pos": [500, 501, 502], "ref": "该位点是序列 motif：Microbody targeting signal。", "gen": "该位点是结合宿主蛋白Porcinial porter位点。", "nll": 1.9785}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0H2ZD27", "pos": [176, 238], "ref": "该位点参与an epoxide结合。", "gen": "该位点参与i-merophosphorylation：i-merophosphorylation是指i-merophosphorylation是指在细胞内，i-merophosphorylation是指在细胞内，i-meroph", "nll": 3.6985}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0H2ZD27", "pos": [128], "ref": "该位点是催化活性位点：Nucleophile; hydroxyalkyl-enzyme intermediate。", "gen": "该位点是催化活性位点。", "nll": 2.6829}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0H2ZD27", "pos": [152], "ref": "该位点是催化活性位点。", "gen": "该位点是催化活性位点。", "nll": 0.0412}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0H2ZD27", "pos": [296], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是该抗性基因编码的hormone受体的活性位点。", "nll": 1.4324}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0P6JG37", "pos": [142], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点参与蛋白质与核酸结合：Protein-DNA结合。", "nll": 1.9565}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A0P6JG37", "pos": [161, 319, 332], "ref": "该位点是功能位点：Important for catalytic activity。", "gen": "该位点参与矿质结合。", "nll": 2.359}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A179UL48", "pos": [14, 15, 16, 17, 39, 42, 86, 87, 185, 339], "ref": "该位点参与NADP(+)结合。", "gen": "该位点参与矿质结合。", "nll": 1.489}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A179UL48", "pos": [153], "ref": "该位点是催化活性位点：Acyl-thioester intermediate。", "gen": "该位点参与putative dimerization。", "nll": 3.0536}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A179UL48", "pos": [250], "ref": "该位点是催化活性位点：Proton acceptor。", "gen": "该位点是催化活性位点：Proton ligand结合。", "nll": 0.176}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1C7D1B7", "pos": [22, 26, 29], "ref": "该位点参与[4Fe-4S] cluster结合：4Fe-4S-S-AdoMet。", "gen": "该位点参与结合蛋白质half胱蛋白ase。", "nll": 4.59}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1C7D1B7", "pos": [76, 385, 386, 387, 388, 408, 409, 410, 441], "ref": "该位点参与acetyl-CoA结合。", "gen": "该位点参与矿质结合。", "nll": 1.1871}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1C7D1B7", "pos": [309, 311, 314], "ref": "该位点参与锌结合。", "gen": "该位点参与钙结合。", "nll": 0.6528}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1D8PHA3", "pos": [81, 84], "ref": "该位点参与heme c结合：covalent。", "gen": "该位点参与hcerotropic结合。", "nll": 2.7778}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1D8PHA3", "pos": [85], "ref": "该位点参与heme c结合：axial binding residue。", "gen": "该位点是该hring的请惠位：hunacytokine（hco）", "nll": 3.71}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L4BKS3", "pos": [293, 346, 428], "ref": "该位点是催化性镁结合位点。", "gen": "该位点参与钙结合。", "nll": 2.8432}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L4BKS3", "pos": [96, 98], "ref": "该位点参与ATP结合。", "gen": "该位点参与NAD+结合。", "nll": 0.9225}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L4BKS3", "pos": [149], "ref": "该位点是催化活性位点：For ATPase activity。", "gen": "该位点是催化活性位点：NAD+结合。", "nll": 2.0968}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L4BKS3", "pos": [299], "ref": "该位点是功能位点：Modulates nuclease activity。", "gen": "该位点参与钙结合。", "nll": 2.7021}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L4BKS3", "pos": [427], "ref": "该位点是功能位点：Possible stabilization of Magnesium 1。", "gen": "该位点参与钙结合。", "nll": 3.877}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L4BKS3", "pos": [123, 124, 125, 126, 127, 128, 129, 130], "ref": "该位点是序列 motif：Walker A motif。", "gen": "该位点参与矿质离子结合。", "nll": 3.4709}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L4BKS3", "pos": [144, 145, 146, 147, 148, 149], "ref": "该位点是序列 motif：Walker B motif。", "gen": "该位点参与S-位点结合。", "nll": 4.7811}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L7NQ96", "pos": [145, 178, 204, 239], "ref": "该位点参与锰结合。", "gen": "该位点是功能位点：Role of the motif: This位点是功能位点:", "nll": 4.442}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L7NQ96", "pos": [151, 178, 179, 180, 181, 210], "ref": "该位点参与substrate结合。", "gen": "该位点参与pyridoxal 5'-phosphate结合。", "nll": 1.0048}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A1L7NQ96", "pos": [145, 239], "ref": "该位点是催化活性位点：Proton donor/acceptor。", "gen": "该位点是催化活性位点：zymasezyme。", "nll": 0.5966}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A384J6C4", "pos": [123, 205, 209, 226], "ref": "该位点参与chitin结合。", "gen": "该位点参与xyloglucan结合。", "nll": 1.9057}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A384J6C4", "pos": [119], "ref": "该位点是催化活性位点：Nucleophile。", "gen": "该位点是催化活性位点：Nucleophile。", "nll": 0.0264}
+CASE {"stage": "grounding", "seed": 11, "pid": "A0A384J6C4", "pos": [123], "ref": "该位点是催化活性位点：Proton donor。", "gen": "该位点是催化活性位点：Proton donor/acceptor。", "nll": 0.1786}

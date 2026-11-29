@@ -1,0 +1,12 @@
+{
+  "job": "pfi-independent-qa-1120-296401",
+  "checkpoint": "results/generation-2026-11-20/correct-{11,22,33}.pt",
+  "root": "/mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation",
+  "sha256": {
+    "scripts/sample_prompt_cases.py": "51d7065044eb95aa3aa1a1b0c38693820e428e46cc342fcef70418d611b95f54",
+    "src/pfi/prompt_case_eval.py": "a983980b5684c8f04d719ed721d3398376e4bc29ed485f95d362795c764020ce",
+    "src/pfi/prompt_experiment.py": "f1159ab3188410b056491f999563a22220a3c9f0928bda679472429104f25ce1",
+    "runs/prompt-independent-2026-11-20/cases.json": "aa47554c78a61af2e0af50277a16b433875e0390014477cd276b366c3cb8150c",
+    "runs/prompt-independent-2026-11-20/features.pt": "63745ea7672ebe852909003916e4cd7c962efed37f9eab447b380ddca5e3a547"
+  }
+}

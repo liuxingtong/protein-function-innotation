@@ -1,0 +1,15 @@
+{
+  "selected_proteins": 128,
+  "site_records": 840,
+  "merged_site_records": 289,
+  "skipped_long_proteins": 52,
+  "id_suffixes_removed": 509,
+  "noncontiguous_samples": 95,
+  "samples_without_negatives": 29,
+  "samples": 180,
+  "excluded_no_negative_samples": 29,
+  "train_cases": 118,
+  "validation_cases": 33,
+  "train_proteins": 39,
+  "validation_proteins": 9
+}

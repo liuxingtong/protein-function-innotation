@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "weight_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+  "download_endpoint": "https://hf-mirror.com",
+  "remote_loading": "local_files_only via HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1",
+  "encoder": "facebook/esm2_t6_8M_UR50D, cached features from previous experiment"
+}

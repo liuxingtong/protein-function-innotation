@@ -1,0 +1,1876 @@
+{
+  "model": "/Users/edy/Documents/GitHub/protein-function-innotation/runs/models/Qwen2.5-0.5B",
+  "spec": {
+    "hidden": 896,
+    "heads": 14,
+    "groups": 2,
+    "intermediate": 4864,
+    "layers": 24,
+    "vocab": 151936,
+    "eps": 1e-06,
+    "rope_base": 1000000.0,
+    "max_positions": 32768,
+    "tied": true
+  },
+  "torch": "2.8.0",
+  "source_sha256": {
+    "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+    "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+  },
+  "checks": [
+    {
+      "tp": 1,
+      "exact_round_trip": true,
+      "checked_keys": 290,
+      "rank_shapes": [
+        {
+          "embedding.word_embeddings.weight": [
+            151936,
+            896
+          ],
+          "output_layer.weight": [
+            151936,
+            896
+          ],
+          "decoder.final_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.0.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.0.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.0.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.0.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.0.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.0.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.0.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.1.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.1.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.1.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.1.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.1.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.1.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.1.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.2.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.2.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.2.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.2.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.2.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.2.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.2.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.3.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.3.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.3.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.3.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.3.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.3.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.3.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.4.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.4.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.4.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.4.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.4.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.4.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.4.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.5.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.5.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.5.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.5.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.5.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.5.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.5.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.6.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.6.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.6.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.6.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.6.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.6.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.6.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.7.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.7.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.7.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.7.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.7.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.7.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.7.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.8.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.8.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.8.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.8.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.8.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.8.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.8.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.9.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.9.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.9.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.9.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.9.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.9.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.9.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.10.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.10.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.10.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.10.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.10.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.10.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.10.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.11.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.11.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.11.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.11.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.11.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.11.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.11.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.12.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.12.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.12.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.12.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.12.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.12.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.12.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.13.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.13.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.13.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.13.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.13.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.13.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.13.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.14.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.14.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.14.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.14.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.14.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.14.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.14.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.15.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.15.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.15.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.15.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.15.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.15.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.15.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.16.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.16.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.16.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.16.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.16.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.16.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.16.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.17.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.17.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.17.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.17.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.17.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.17.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.17.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.18.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.18.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.18.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.18.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.18.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.18.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.18.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.19.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.19.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.19.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.19.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.19.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.19.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.19.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.20.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.20.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.20.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.20.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.20.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.20.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.20.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.21.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.21.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.21.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.21.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.21.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.21.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.21.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.22.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.22.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.22.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.22.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.22.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.22.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.22.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.23.self_attention.linear_qkv.weight": [
+            1152,
+            896
+          ],
+          "decoder.layers.23.self_attention.linear_qkv.bias": [
+            1152
+          ],
+          "decoder.layers.23.self_attention.linear_proj.weight": [
+            896,
+            896
+          ],
+          "decoder.layers.23.mlp.linear_fc1.weight": [
+            9728,
+            896
+          ],
+          "decoder.layers.23.mlp.linear_fc2.weight": [
+            896,
+            4864
+          ],
+          "decoder.layers.23.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.23.pre_mlp_layernorm.weight": [
+            896
+          ]
+        }
+      ]
+    },
+    {
+      "tp": 2,
+      "exact_round_trip": true,
+      "checked_keys": 290,
+      "rank_shapes": [
+        {
+          "embedding.word_embeddings.weight": [
+            75968,
+            896
+          ],
+          "output_layer.weight": [
+            75968,
+            896
+          ],
+          "decoder.final_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.0.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.0.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.0.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.0.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.0.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.0.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.0.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.1.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.1.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.1.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.1.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.1.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.1.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.1.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.2.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.2.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.2.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.2.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.2.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.2.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.2.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.3.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.3.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.3.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.3.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.3.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.3.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.3.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.4.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.4.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.4.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.4.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.4.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.4.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.4.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.5.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.5.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.5.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.5.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.5.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.5.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.5.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.6.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.6.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.6.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.6.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.6.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.6.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.6.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.7.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.7.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.7.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.7.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.7.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.7.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.7.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.8.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.8.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.8.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.8.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.8.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.8.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.8.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.9.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.9.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.9.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.9.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.9.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.9.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.9.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.10.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.10.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.10.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.10.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.10.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.10.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.10.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.11.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.11.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.11.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.11.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.11.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.11.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.11.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.12.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.12.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.12.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.12.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.12.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.12.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.12.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.13.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.13.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.13.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.13.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.13.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.13.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.13.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.14.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.14.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.14.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.14.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.14.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.14.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.14.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.15.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.15.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.15.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.15.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.15.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.15.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.15.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.16.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.16.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.16.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.16.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.16.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.16.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.16.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.17.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.17.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.17.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.17.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.17.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.17.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.17.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.18.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.18.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.18.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.18.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.18.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.18.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.18.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.19.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.19.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.19.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.19.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.19.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.19.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.19.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.20.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.20.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.20.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.20.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.20.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.20.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.20.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.21.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.21.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.21.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.21.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.21.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.21.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.21.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.22.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.22.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.22.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.22.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.22.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.22.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.22.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.23.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.23.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.23.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.23.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.23.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.23.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.23.pre_mlp_layernorm.weight": [
+            896
+          ]
+        },
+        {
+          "embedding.word_embeddings.weight": [
+            75968,
+            896
+          ],
+          "output_layer.weight": [
+            75968,
+            896
+          ],
+          "decoder.final_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.0.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.0.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.0.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.0.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.0.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.0.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.0.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.1.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.1.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.1.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.1.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.1.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.1.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.1.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.2.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.2.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.2.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.2.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.2.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.2.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.2.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.3.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.3.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.3.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.3.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.3.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.3.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.3.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.4.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.4.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.4.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.4.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.4.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.4.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.4.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.5.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.5.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.5.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.5.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.5.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.5.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.5.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.6.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.6.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.6.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.6.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.6.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.6.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.6.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.7.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.7.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.7.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.7.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.7.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.7.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.7.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.8.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.8.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.8.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.8.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.8.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.8.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.8.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.9.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.9.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.9.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.9.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.9.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.9.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.9.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.10.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.10.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.10.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.10.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.10.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.10.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.10.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.11.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.11.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.11.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.11.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.11.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.11.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.11.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.12.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.12.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.12.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.12.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.12.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.12.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.12.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.13.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.13.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.13.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.13.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.13.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.13.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.13.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.14.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.14.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.14.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.14.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.14.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.14.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.14.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.15.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.15.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.15.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.15.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.15.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.15.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.15.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.16.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.16.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.16.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.16.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.16.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.16.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.16.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.17.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.17.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.17.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.17.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.17.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.17.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.17.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.18.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.18.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.18.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.18.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.18.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.18.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.18.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.19.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.19.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.19.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.19.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.19.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.19.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.19.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.20.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.20.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.20.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.20.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.20.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.20.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.20.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.21.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.21.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.21.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.21.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.21.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.21.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.21.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.22.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.22.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.22.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.22.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.22.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.22.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.22.pre_mlp_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.23.self_attention.linear_qkv.weight": [
+            576,
+            896
+          ],
+          "decoder.layers.23.self_attention.linear_qkv.bias": [
+            576
+          ],
+          "decoder.layers.23.self_attention.linear_proj.weight": [
+            896,
+            448
+          ],
+          "decoder.layers.23.mlp.linear_fc1.weight": [
+            4864,
+            896
+          ],
+          "decoder.layers.23.mlp.linear_fc2.weight": [
+            896,
+            2432
+          ],
+          "decoder.layers.23.input_layernorm.weight": [
+            896
+          ],
+          "decoder.layers.23.pre_mlp_layernorm.weight": [
+            896
+          ]
+        }
+      ]
+    }
+  ],
+  "gpu_verified": false
+}

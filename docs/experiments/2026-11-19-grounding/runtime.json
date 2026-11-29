@@ -1,0 +1,22 @@
+{
+  "python": "Python 3.12.15",
+  "torch": "2.8.0",
+  "transformers": "4.57.3",
+  "numpy": "2.2.6",
+  "device": "cpu",
+  "threads": 4,
+  "base_git_commit": "3bce7357e6e650c4c8f9f6c368ac1d3b0ec06bab",
+  "model_sha256": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+  "source_sha256": {
+    "src/pfi/config.py": "b063186f1462b691168de2e026bddb1f5493d510b431e5a1f987da5acf51f35c",
+    "src/pfi/__init__.py": "6bc457def914ffb0d2cf9398be09df9e6fcd973a4b1fe34fcae0a1ff69654f6e",
+    "src/pfi/model.py": "d414c9b68f278e399a938c0fb19c79cc2ef1b70171dd7536d66ee91c64d889e7",
+    "src/pfi/experiments.py": "5e30b7b9251aa1e272c3045fdae934c5eebdbe9dac92895ba073afd4544d4d1c",
+    "src/pfi/cli.py": "5570dd60a1f52082a046e7b07257b7bf7a4f066d867a0c4f6e96fa4cc707e4f3",
+    "src/pfi/train.py": "838fab25b0125d8610a7f19736b6ba28ecc018c0b0c027806b08755a8f98b478",
+    "src/pfi/losses.py": "630e27e8bd5889b95bc9c265b659f3e0ed9a32b2d7209c7e668cad24a7999d26",
+    "src/pfi/megatron_backend.py": "a80e36b2081c7f386667fb624e2433cad26b66a758b0b275d57f906372eed903",
+    "src/pfi/protein1m.py": "b8573dcdf7d8b8d378aa302fde42c7ed1f66b7be2cad9972d11c369fa9a166e0",
+    "src/pfi/data.py": "d257b553bd5db45431e6995c666a6fadf7604f93431370022a36db57a08be1ab"
+  }
+}

@@ -1,0 +1,1456 @@
+{
+  "scope": "144 correct-prompt responses; 48 proteins × 3 seeds",
+  "judge": "assistant qualitative review against supplied annotation, not independent expert/ontology validation",
+  "criteria": {
+    "accurate": "核心具体含义完整、无参考不支持的新主张",
+    "partial": "核心作用部分正确但缺少关键细节，不能计为完整正确",
+    "unsupported_or_wrong": "与参考不符、含编造或证据不足；不等于证明所有附加说法在生物学上均为假"
+  },
+  "counts": {
+    "unsupported_or_wrong": 126,
+    "partial": 7,
+    "accurate": 11
+  },
+  "records": [
+    {
+      "index": 0,
+      "seed": 11,
+      "protein_id": "B5Y342",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Charge relay system; for autoendoproteolytic cleavage activity。",
+      "answer": "该位点参与DAMN结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 1,
+      "seed": 11,
+      "protein_id": "Q9HUX5",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点是催化活性位点：Proton donor。",
+      "category": "partial",
+      "reason": "识别质子供体，但参考还包含受体角色。"
+    },
+    {
+      "index": 2,
+      "seed": 11,
+      "protein_id": "Q8TDQ7",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：For ring-opening step。",
+      "answer": "该位点是催化活性位点：Protonated diglucoside;磷脂结合位点：未发现。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 3,
+      "seed": 11,
+      "protein_id": "A4IQ66",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点参与结合金属离子。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 4,
+      "seed": 11,
+      "protein_id": "Q1R3T4",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Acyl-thioester intermediate。",
+      "answer": "该位点是催化活性位点：Nucleophile。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 5,
+      "seed": 11,
+      "protein_id": "B1JED2",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor。",
+      "answer": "该位点是功能位点：Motility：The catalytic domain of the enzyme is involved in the binding of the substrate, which is a polyamine.",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 6,
+      "seed": 11,
+      "protein_id": "A4ILW9",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点。",
+      "answer": "该位点是功能位点：Motility sensor位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 7,
+      "seed": 11,
+      "protein_id": "Q6F7B8",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton acceptor。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 8,
+      "seed": 11,
+      "protein_id": "Q8YJ42",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点是功能位点：Proton acceptor。",
+      "category": "partial",
+      "reason": "识别质子受体，但参考还包含供体角色。"
+    },
+    {
+      "index": 9,
+      "seed": 11,
+      "protein_id": "Q751E8",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton acceptor。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 10,
+      "seed": 11,
+      "protein_id": "Q5REY3",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Cysteine sulfenic acid (-SOH) intermediate。",
+      "answer": "该位点是功能位点Protylenedamine结合位点Protylenedamine结合位点的功能位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "protein_id": "Q7UWK9",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Nucleophile。",
+      "answer": "该位点参与钙结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 12,
+      "seed": 11,
+      "protein_id": "Q40286",
+      "feature_type": "binding_site",
+      "reference": "该位点参与an anthocyanidin结合。",
+      "answer": "该位点是功能域。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 13,
+      "seed": 11,
+      "protein_id": "B9IW07",
+      "feature_type": "binding_site",
+      "reference": "该位点参与substrate结合。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 14,
+      "seed": 11,
+      "protein_id": "Q5HGD2",
+      "feature_type": "binding_site",
+      "reference": "该位点参与ATP结合。",
+      "answer": "该位点参与ATP结合。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 15,
+      "seed": 11,
+      "protein_id": "Q8EPD4",
+      "feature_type": "binding_site",
+      "reference": "该位点参与锌结合。",
+      "answer": "该位点参与结合赤霉素。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 16,
+      "seed": 11,
+      "protein_id": "A1A1R9",
+      "feature_type": "binding_site",
+      "reference": "该位点参与acetyl-CoA结合。",
+      "answer": "该位点参与结合滑行调孔。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 17,
+      "seed": 11,
+      "protein_id": "B0SKS9",
+      "feature_type": "binding_site",
+      "reference": "该位点参与锌结合。",
+      "answer": "该位点参与结合异山梨醇二甲酯。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 18,
+      "seed": 11,
+      "protein_id": "B1Y0T1",
+      "feature_type": "binding_site",
+      "reference": "该位点参与a divalent metal cation结合。",
+      "answer": "该位点参与结合ditermpotatin。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 19,
+      "seed": 11,
+      "protein_id": "Q3C1J8",
+      "feature_type": "binding_site",
+      "reference": "该位点参与[4Fe-4S] cluster结合。",
+      "answer": "该位点参与DAMD结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 20,
+      "seed": 11,
+      "protein_id": "P61726",
+      "feature_type": "binding_site",
+      "reference": "该位点参与(2S)-2-hydroxy-3-oxobutyl phosphate结合。",
+      "answer": "该位点是催化活性位点：用于结合智能递呈受体。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 21,
+      "seed": 11,
+      "protein_id": "Q4URB7",
+      "feature_type": "binding_site",
+      "reference": "该位点参与NADP(+)结合。",
+      "answer": "该位点参与N-乙酰天冬氨酸转运。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 22,
+      "seed": 11,
+      "protein_id": "Q3BTU8",
+      "feature_type": "binding_site",
+      "reference": "该位点参与镁结合。",
+      "answer": "该位点是催化活性位点：N-甲基-D-glucopyranosyl-D-galactose结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 23,
+      "seed": 11,
+      "protein_id": "A1AF39",
+      "feature_type": "binding_site",
+      "reference": "该位点参与(6R)-5,10-methylene-5,6,7,8-tetrahydrofolate结合。",
+      "answer": "该位点参与L-阿拉伯纸素的结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 24,
+      "seed": 11,
+      "protein_id": "B6J7A4",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：PP-loop motif。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 25,
+      "seed": 11,
+      "protein_id": "Q15RR1",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点是序列 motif：LRP2-associated nutrient-binding (LRP2-associated nutrient-binding).",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 26,
+      "seed": 11,
+      "protein_id": "Q7NTI2",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与结合类黄酮。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 27,
+      "seed": 11,
+      "protein_id": "O81045",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：COPI vesicle coat-binding。",
+      "answer": "该位点是序列位点：NLS (Natriuretic peptide S130).",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 28,
+      "seed": 11,
+      "protein_id": "P22760",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Involved in the stabilization of the negatively charged intermediate by the form。",
+      "answer": "该位点是催化活性位点：a thiol group。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 29,
+      "seed": 11,
+      "protein_id": "Q0II71",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Histidine box-1。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 30,
+      "seed": 11,
+      "protein_id": "B0KMR5",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Nudix box。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 31,
+      "seed": 11,
+      "protein_id": "Q9EUU8",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 32,
+      "seed": 11,
+      "protein_id": "Q54DX7",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：HXXXXD motif。",
+      "answer": "该位点参与结合磷酸二酯键。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 33,
+      "seed": 11,
+      "protein_id": "A0A0C5Q309",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Histidine box-1。",
+      "answer": "该位点是催化活性位点：Proton donor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 34,
+      "seed": 11,
+      "protein_id": "Q5U4S8",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：(Q/R)XXRW。",
+      "answer": "该位点参与AMP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 35,
+      "seed": 11,
+      "protein_id": "Q68Y52",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Effector region。",
+      "answer": "该位点参与AMP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 36,
+      "seed": 11,
+      "protein_id": "P51572",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage; by caspase-8。",
+      "answer": "该位点是序列 motif：MCR (NTR) 1。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 37,
+      "seed": 11,
+      "protein_id": "P17819",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Activates thiol group during catalysis。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 38,
+      "seed": 11,
+      "protein_id": "Q9EQV9",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage; by thrombin。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 39,
+      "seed": 11,
+      "protein_id": "Q5HNJ4",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Transition state stabilizer。",
+      "answer": "该位点参与substrate结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 40,
+      "seed": 11,
+      "protein_id": "Q91V57",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Arginine finger; crucial for GTP hydrolysis by stabilizing the transition state。",
+      "answer": "该位点参与ADP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 41,
+      "seed": 11,
+      "protein_id": "P43031",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage。",
+      "answer": "该位点参与ADP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 42,
+      "seed": 11,
+      "protein_id": "Q32EW7",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Important for catalytic activity。",
+      "answer": "该位点参与结合GTP。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 43,
+      "seed": 11,
+      "protein_id": "P02510",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Not glycated。",
+      "answer": "该位点是催化子的功能位点：Proton acceptor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 44,
+      "seed": 11,
+      "protein_id": "A5F3L6",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Interaction with substrate tRNA。",
+      "answer": "该位点是催化活性位点：Protein。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 45,
+      "seed": 11,
+      "protein_id": "Q97E97",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Discriminates between blocked and unblocked aminoacyl-tRNA。",
+      "answer": "该位点参与pyrophosphate结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 46,
+      "seed": 11,
+      "protein_id": "P60065",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Middle gate。",
+      "answer": "该位点是催化活性位点：Proton donor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 47,
+      "seed": 11,
+      "protein_id": "A4U7A7",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Essential for channel activity, possibly by being protonated during channel acti。",
+      "answer": "该位点是催化活性位点：Proton donor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 48,
+      "seed": 22,
+      "protein_id": "B5Y342",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Charge relay system; for autoendoproteolytic cleavage activity。",
+      "answer": "该位点参与Mn2+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 49,
+      "seed": 22,
+      "protein_id": "Q9HUX5",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点参与N-acetylgalactoside结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 50,
+      "seed": 22,
+      "protein_id": "Q8TDQ7",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：For ring-opening step。",
+      "answer": "该位点参与putrescine结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 51,
+      "seed": 22,
+      "protein_id": "A4IQ66",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点参与磷酸结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 52,
+      "seed": 22,
+      "protein_id": "Q1R3T4",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Acyl-thioester intermediate。",
+      "answer": "该位点是催化活性位点：Nucleophile。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 53,
+      "seed": 22,
+      "protein_id": "B1JED2",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor。",
+      "answer": "该位点参与NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 54,
+      "seed": 22,
+      "protein_id": "A4ILW9",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点。",
+      "answer": "该位点是功能位点：催化活性。",
+      "category": "accurate",
+      "reason": "“功能位点：催化活性”覆盖参考“催化活性位点”的核心含义。"
+    },
+    {
+      "index": 55,
+      "seed": 22,
+      "protein_id": "Q6F7B8",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton acceptor。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 56,
+      "seed": 22,
+      "protein_id": "Q8YJ42",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点是催化活性位点：Protonated pyridine.",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 57,
+      "seed": 22,
+      "protein_id": "Q751E8",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton acceptor。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 58,
+      "seed": 22,
+      "protein_id": "Q5REY3",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Cysteine sulfenic acid (-SOH) intermediate。",
+      "answer": "该位点是功能性的。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 59,
+      "seed": 22,
+      "protein_id": "Q7UWK9",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Nucleophile。",
+      "answer": "该位点参与钙结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 60,
+      "seed": 22,
+      "protein_id": "Q40286",
+      "feature_type": "binding_site",
+      "reference": "该位点参与an anthocyanidin结合。",
+      "answer": "该位点是催化功能位点，催化序列：Zn2+——Zn2+——Zn2+——Zn2+——Zn2+——Zn2+——Zn2+——Zn2+——Zn2+——Zn2+——Zn",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 61,
+      "seed": 22,
+      "protein_id": "B9IW07",
+      "feature_type": "binding_site",
+      "reference": "该位点参与substrate结合。",
+      "answer": "该位点参与NAD(+)结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 62,
+      "seed": 22,
+      "protein_id": "Q5HGD2",
+      "feature_type": "binding_site",
+      "reference": "该位点参与ATP结合。",
+      "answer": "该位点参与ATP结合。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 63,
+      "seed": 22,
+      "protein_id": "Q8EPD4",
+      "feature_type": "binding_site",
+      "reference": "该位点参与锌结合。",
+      "answer": "该位点参与钙结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 64,
+      "seed": 22,
+      "protein_id": "A1A1R9",
+      "feature_type": "binding_site",
+      "reference": "该位点参与acetyl-CoA结合。",
+      "answer": "该位点参与M receptor结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 65,
+      "seed": 22,
+      "protein_id": "B0SKS9",
+      "feature_type": "binding_site",
+      "reference": "该位点参与锌结合。",
+      "answer": "该位点参与锌结合。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 66,
+      "seed": 22,
+      "protein_id": "B1Y0T1",
+      "feature_type": "binding_site",
+      "reference": "该位点参与a divalent metal cation结合。",
+      "answer": "该位点参与NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 67,
+      "seed": 22,
+      "protein_id": "Q3C1J8",
+      "feature_type": "binding_site",
+      "reference": "该位点参与[4Fe-4S] cluster结合。",
+      "answer": "该位点参与锌结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 68,
+      "seed": 22,
+      "protein_id": "P61726",
+      "feature_type": "binding_site",
+      "reference": "该位点参与(2S)-2-hydroxy-3-oxobutyl phosphate结合。",
+      "answer": "该位点是催化活性位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 69,
+      "seed": 22,
+      "protein_id": "Q4URB7",
+      "feature_type": "binding_site",
+      "reference": "该位点参与NADP(+)结合。",
+      "answer": "该位点参与ZmMTL的Aryl硫化位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 70,
+      "seed": 22,
+      "protein_id": "Q3BTU8",
+      "feature_type": "binding_site",
+      "reference": "该位点参与镁结合。",
+      "answer": "该位点是催化活性位点：Nucleophile。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 71,
+      "seed": 22,
+      "protein_id": "A1AF39",
+      "feature_type": "binding_site",
+      "reference": "该位点参与(6R)-5,10-methylene-5,6,7,8-tetrahydrofolate结合。",
+      "answer": "该位点参与锰结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 72,
+      "seed": 22,
+      "protein_id": "B6J7A4",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：PP-loop motif。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 73,
+      "seed": 22,
+      "protein_id": "Q15RR1",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与M receptor结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 74,
+      "seed": 22,
+      "protein_id": "Q7NTI2",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 75,
+      "seed": 22,
+      "protein_id": "O81045",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：COPI vesicle coat-binding。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 76,
+      "seed": 22,
+      "protein_id": "P22760",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Involved in the stabilization of the negatively charged intermediate by the form。",
+      "answer": "该位点是功能位点：Reactive oxygen species (ROS) scavenge位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 77,
+      "seed": 22,
+      "protein_id": "Q0II71",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Histidine box-1。",
+      "answer": "该位点是促反应性factors：Czo：C。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 78,
+      "seed": 22,
+      "protein_id": "B0KMR5",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Nudix box。",
+      "answer": "该位点参与NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 79,
+      "seed": 22,
+      "protein_id": "Q9EUU8",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 80,
+      "seed": 22,
+      "protein_id": "Q54DX7",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：HXXXXD motif。",
+      "answer": "该位点参与D-lignan结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 81,
+      "seed": 22,
+      "protein_id": "A0A0C5Q309",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Histidine box-1。",
+      "answer": "该位点是促反应性结合位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 82,
+      "seed": 22,
+      "protein_id": "Q5U4S8",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：(Q/R)XXRW。",
+      "answer": "该位点参与AMP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 83,
+      "seed": 22,
+      "protein_id": "Q68Y52",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Effector region。",
+      "answer": "该位点参与NAD结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 84,
+      "seed": 22,
+      "protein_id": "P51572",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage; by caspase-8。",
+      "answer": "该位点是序列 motif：Nuclear localization signal。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 85,
+      "seed": 22,
+      "protein_id": "P17819",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Activates thiol group during catalysis。",
+      "answer": "该位点参与N-acetylmethylhexoside相反应。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 86,
+      "seed": 22,
+      "protein_id": "Q9EQV9",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage; by thrombin。",
+      "answer": "该位点参与结合磷结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 87,
+      "seed": 22,
+      "protein_id": "Q5HNJ4",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Transition state stabilizer。",
+      "answer": "该位点参与结合结合结合RxB。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 88,
+      "seed": 22,
+      "protein_id": "Q91V57",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Arginine finger; crucial for GTP hydrolysis by stabilizing the transition state。",
+      "answer": "该位点参与ADP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 89,
+      "seed": 22,
+      "protein_id": "P43031",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage。",
+      "answer": "该位点参与Mg2结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 90,
+      "seed": 22,
+      "protein_id": "Q32EW7",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Important for catalytic activity。",
+      "answer": "该位点是功能性的。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 91,
+      "seed": 22,
+      "protein_id": "P02510",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Not glycated。",
+      "answer": "该位点参与N-terminal ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 92,
+      "seed": 22,
+      "protein_id": "A5F3L6",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Interaction with substrate tRNA。",
+      "answer": "该位点参与NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 93,
+      "seed": 22,
+      "protein_id": "Q97E97",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Discriminates between blocked and unblocked aminoacyl-tRNA。",
+      "answer": "该位点参与核因子NAD+结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 94,
+      "seed": 22,
+      "protein_id": "P60065",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Middle gate。",
+      "answer": "该位点参与了相键结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 95,
+      "seed": 22,
+      "protein_id": "A4U7A7",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Essential for channel activity, possibly by being protonated during channel acti。",
+      "answer": "该位点参与磷酸结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 96,
+      "seed": 33,
+      "protein_id": "B5Y342",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Charge relay system; for autoendoproteolytic cleavage activity。",
+      "answer": "该位点参与钙结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 97,
+      "seed": 33,
+      "protein_id": "Q9HUX5",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点是催化活性位点。",
+      "category": "partial",
+      "reason": "识别催化活性位点，缺少质子供体/受体角色。"
+    },
+    {
+      "index": 98,
+      "seed": 33,
+      "protein_id": "Q8TDQ7",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：For ring-opening step。",
+      "answer": "该位点是催化活性位点。",
+      "category": "partial",
+      "reason": "识别催化活性位点，缺少开环步骤。"
+    },
+    {
+      "index": 99,
+      "seed": 33,
+      "protein_id": "A4IQ66",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点参与putrescine结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 100,
+      "seed": 33,
+      "protein_id": "Q1R3T4",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Acyl-thioester intermediate。",
+      "answer": "该位点是催化活性位点。",
+      "category": "partial",
+      "reason": "识别催化活性位点，缺少酰基硫酯中间体。"
+    },
+    {
+      "index": 101,
+      "seed": 33,
+      "protein_id": "B1JED2",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor。",
+      "answer": "该位点参与催化反应。",
+      "category": "partial",
+      "reason": "识别参与催化，但缺少质子供体角色。"
+    },
+    {
+      "index": 102,
+      "seed": 33,
+      "protein_id": "A4ILW9",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点。",
+      "answer": "该位点是必需基团。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 103,
+      "seed": 33,
+      "protein_id": "Q6F7B8",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton acceptor。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 104,
+      "seed": 33,
+      "protein_id": "Q8YJ42",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton donor/acceptor。",
+      "answer": "该位点是功能位点：该位点与该分子上的功能组成员相结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 105,
+      "seed": 33,
+      "protein_id": "Q751E8",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Proton acceptor。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 106,
+      "seed": 33,
+      "protein_id": "Q5REY3",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Cysteine sulfenic acid (-SOH) intermediate。",
+      "answer": "该位点是功能位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 107,
+      "seed": 33,
+      "protein_id": "Q7UWK9",
+      "feature_type": "active_site",
+      "reference": "该位点是催化活性位点：Nucleophile。",
+      "answer": "该位点参与钙结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 108,
+      "seed": 33,
+      "protein_id": "Q40286",
+      "feature_type": "binding_site",
+      "reference": "该位点参与an anthocyanidin结合。",
+      "answer": " 该位点是信号肽结合位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 109,
+      "seed": 33,
+      "protein_id": "B9IW07",
+      "feature_type": "binding_site",
+      "reference": "该位点参与substrate结合。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 110,
+      "seed": 33,
+      "protein_id": "Q5HGD2",
+      "feature_type": "binding_site",
+      "reference": "该位点参与ATP结合。",
+      "answer": "该位点参与ATP结合。",
+      "category": "accurate",
+      "reason": "完整覆盖参考答案；文字也一致。"
+    },
+    {
+      "index": 111,
+      "seed": 33,
+      "protein_id": "Q8EPD4",
+      "feature_type": "binding_site",
+      "reference": "该位点参与锌结合。",
+      "answer": "该位点参与钙结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 112,
+      "seed": 33,
+      "protein_id": "A1A1R9",
+      "feature_type": "binding_site",
+      "reference": "该位点参与acetyl-CoA结合。",
+      "answer": "该位点是位点对位菲醌结合位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 113,
+      "seed": 33,
+      "protein_id": "B0SKS9",
+      "feature_type": "binding_site",
+      "reference": "该位点参与锌结合。",
+      "answer": "该位点参与N-acetyl-D-glucuronic acid结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 114,
+      "seed": 33,
+      "protein_id": "B1Y0T1",
+      "feature_type": "binding_site",
+      "reference": "该位点参与a divalent metal cation结合。",
+      "answer": "该位点参与NAD(+)结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 115,
+      "seed": 33,
+      "protein_id": "Q3C1J8",
+      "feature_type": "binding_site",
+      "reference": "该位点参与[4Fe-4S] cluster结合。",
+      "answer": "该位点参与锌结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 116,
+      "seed": 33,
+      "protein_id": "P61726",
+      "feature_type": "binding_site",
+      "reference": "该位点参与(2S)-2-hydroxy-3-oxobutyl phosphate结合。",
+      "answer": "该位点是功能位点：Competitive inhibitor binding site。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 117,
+      "seed": 33,
+      "protein_id": "Q4URB7",
+      "feature_type": "binding_site",
+      "reference": "该位点参与NADP(+)结合。",
+      "answer": "该位点参与N-1,3-二磷酸葡萄糖结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 118,
+      "seed": 33,
+      "protein_id": "Q3BTU8",
+      "feature_type": "binding_site",
+      "reference": "该位点参与镁结合。",
+      "answer": "该位点是催化活性位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 119,
+      "seed": 33,
+      "protein_id": "A1AF39",
+      "feature_type": "binding_site",
+      "reference": "该位点参与(6R)-5,10-methylene-5,6,7,8-tetrahydrofolate结合。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 120,
+      "seed": 33,
+      "protein_id": "B6J7A4",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：PP-loop motif。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 121,
+      "seed": 33,
+      "protein_id": "Q15RR1",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 122,
+      "seed": 33,
+      "protein_id": "Q7NTI2",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与putative beta-lactamase活性。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 123,
+      "seed": 33,
+      "protein_id": "O81045",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：COPI vesicle coat-binding。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 124,
+      "seed": 33,
+      "protein_id": "P22760",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Involved in the stabilization of the negatively charged intermediate by the form。",
+      "answer": "该位点参与功能性的催化反应。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 125,
+      "seed": 33,
+      "protein_id": "Q0II71",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Histidine box-1。",
+      "answer": "该位点是催化活性位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 126,
+      "seed": 33,
+      "protein_id": "B0KMR5",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Nudix box。",
+      "answer": "该位点是催化活性位点。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 127,
+      "seed": 33,
+      "protein_id": "Q9EUU8",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：'HIGH' region。",
+      "answer": "该位点参与NAD(+)结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 128,
+      "seed": 33,
+      "protein_id": "Q54DX7",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：HXXXXD motif。",
+      "answer": "该位点参与N-乙酰-β-氨基-D-谷氨酸结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 129,
+      "seed": 33,
+      "protein_id": "A0A0C5Q309",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Histidine box-1。",
+      "answer": "该位点是催化活性位点：Proton donor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 130,
+      "seed": 33,
+      "protein_id": "Q5U4S8",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：(Q/R)XXRW。",
+      "answer": "该位点参与序列结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 131,
+      "seed": 33,
+      "protein_id": "Q68Y52",
+      "feature_type": "motif",
+      "reference": "该位点是序列 motif：Effector region。",
+      "answer": "该位点参与NAD(+)结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 132,
+      "seed": 33,
+      "protein_id": "P51572",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage; by caspase-8。",
+      "answer": "该位点是序列 motif：Nuclear localization signal。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 133,
+      "seed": 33,
+      "protein_id": "P17819",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Activates thiol group during catalysis。",
+      "answer": "该位点参与活性。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 134,
+      "seed": 33,
+      "protein_id": "Q9EQV9",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage; by thrombin。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 135,
+      "seed": 33,
+      "protein_id": "Q5HNJ4",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Transition state stabilizer。",
+      "answer": "该位点参与3C结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 136,
+      "seed": 33,
+      "protein_id": "Q91V57",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Arginine finger; crucial for GTP hydrolysis by stabilizing the transition state。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 137,
+      "seed": 33,
+      "protein_id": "P43031",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Cleavage。",
+      "answer": "该位点参与FAD结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 138,
+      "seed": 33,
+      "protein_id": "Q32EW7",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Important for catalytic activity。",
+      "answer": "该位点是位点，催化功能的位点。",
+      "category": "partial",
+      "reason": "识别催化功能，未表达该位置对催化活性的重要性。"
+    },
+    {
+      "index": 139,
+      "seed": 33,
+      "protein_id": "P02510",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Not glycated。",
+      "answer": "该位点参与ATP结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 140,
+      "seed": 33,
+      "protein_id": "A5F3L6",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Interaction with substrate tRNA。",
+      "answer": "该位点参与NAD(+)结合。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 141,
+      "seed": 33,
+      "protein_id": "Q97E97",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Discriminates between blocked and unblocked aminoacyl-tRNA。",
+      "answer": "该位点参与β-1,4-糖苷键形成。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 142,
+      "seed": 33,
+      "protein_id": "P60065",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Middle gate。",
+      "answer": "该位点是催化位点：Proton donor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    },
+    {
+      "index": 143,
+      "seed": 33,
+      "protein_id": "A4U7A7",
+      "feature_type": "site",
+      "reference": "该位点是功能位点：Essential for channel activity, possibly by being protonated during channel acti。",
+      "answer": "该位点是催化活性位点：Proton acceptor。",
+      "category": "unsupported_or_wrong",
+      "reason": "未覆盖参考指定的核心功能/配体/motif，或给出参考无法支持的具体作用；不能据此确认答案正确。"
+    }
+  ]
+}
