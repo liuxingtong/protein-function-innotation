@@ -1,10 +1,36 @@
 # pfi — 蛋白功能注释模型骨架
 
+**学习和调试模型/loss，从 [src/pfi/modeling/](src/pfi/modeling/) 开始。**
+实现已按「是否还在训练路径上」拆成四个模块（原单文件 1000+ 行已归档）：
+
+| 模块 | 内容 | 状态 |
+|---|---|---|
+| `modeling/shared.py` | `SharedProteinLLM` / `PromptTranslator` / `SharedObjective` | **当前主线** |
+| `modeling/losses.py` | `causal_token_nll` / `span_bce`（共用）、`compute_loss`（旧架构） | 部分在用 |
+| `modeling/legacy.py` | `ProteinFunctionModel` 及零件、`GroundingLocator`、失效的 `MegatronDecoder` | 历史归档 |
+| `modeling/megatron.py` | `MegatronQwenAdapter` / `build_megatron_qwen` / `load_converted` | 单步已验收 |
+
+当前主线先读 `SharedProteinLLM.forward → annotate/localize → SharedObjective`。
+`pfi.model` / `pfi.losses` / `pfi.shared_llm` / `pfi.megatron_qwen` 仍是兼容导入，指向同一批对象。
+
+训练底座已抽到 `src/pfi/infra/`：当前接通 PyTorch 单进程/DDP、评估与断点续训。
+使用方法、后端能力及阅读顺序见 [统一训练底座](docs/training-infra.md)。
+
 > 一句话：给定蛋白序列和一个区域，模型写得出功能文本（annotation）；
 > 给定一段功能文本，模型指得回是哪些残基（localization）；
-> 两者用循环一致性扣在一起。
+> 联合训练功能注释、直接定位和区域语义对比三个目标。
 
-## 架构
+## 当前共享 LLM 架构
+
+`train.recipe: shared_llm` 使用 `modeling/shared.py` 的实现：
+
+- `PromptTranslator`：把冻结 ESM 的区域特征变成蛋白提示向量。
+- `SharedProteinLLM`：同一个 Qwen 做功能生成和文字条件定位。
+- `SharedObjective`：汇总生成、直接定位、局部语义对比三个目标。
+
+### 保留的小模型与旧基线对照
+
+下面的 TextTower 结构属于 `ProteinFunctionModel` 旧基线，用于教学与对照；当前共享 LLM 没有独立 TextTower。
 
 ```
 residue_ids ──► Encoder ──────────────► H [B,L,D]          残基级隐状态
@@ -19,17 +45,17 @@ H, z_text ─────► LocalizeHead ─► loc_true [B,L]         │
 H, z_text_hat ─► LocalizeHead ─► loc_hat  [B,L] ◄───────┘  循环项
 ```
 
-三个损失：
+默认启用的三项损失：
 
 | 损失 | 作用 | 代码位置 |
 |---|---|---|
-| `CE` | 给区域，写出功能文本 | `losses.annotation_ce` |
-| `InfoNCE` | 区域向量和文本向量靠近 | `losses.info_nce` |
-| `cycle` | 模型自己写的文本还要能定位回原区间 | `losses.span_bce(loc_hat)` |
+| `CE` | 给区域，写出功能文本 | `modeling.causal_token_nll`（当前）；`annotation_ce`（旧基线） |
+| 对比损失 | 区域向量和文本向量靠近 | `modeling.local_contrastive`（当前）；`info_nce`（旧基线） |
+| `localize` | 根据给定文本定位区域 | `modeling.span_bce` |
 
-**循环项是这套设计的核心。** 常见做法是「对比学习对齐 + 生成」，但那样模型可以写出像样的注释、
-定位却靠文本里的字符串匹配。循环项把生成出来的隐状态再喂回定位头，
-逼着生成内容必须携带位置信息，梯度也才能从定位一路回传到 decoder 和 translator。
+`cycle_weight` 默认设为 0，辅助分支代码保留供后续对照实验。
+该分支使用读入参考文本时的内部特征，并受到原区域提示影响。
+“生成新文本 → 重新编码 → 定位”的真正循环属于后续研究模块。
 
 ## 目录
 
@@ -37,9 +63,10 @@ H, z_text_hat ─► LocalizeHead ─► loc_hat  [B,L] ◄───────
 src/pfi/
   config.py            四组 dataclass，YAML 覆盖
   data.py              读 jsonl / 合成数据 / collate
-  model.py             Encoder / Pooler / Translator / Decoder / LocalizeHead
-  losses.py            CE + InfoNCE + cycle
-  train.py             优化器 / 学习率 / 训练循环 / checkpoint
+  modeling/            模型与损失：shared 主线 / losses 共用 / legacy 归档 / megatron 适配
+  model.py / losses.py / shared_llm.py / megatron_qwen.py 兼容旧导入路径
+  train.py             兼容训练入口
+  infra/               数据切分 / 后端 / Trainer / 优化器 / checkpoint
   megatron_backend.py  Megatron-Core 适配（第二阶段）
   cli.py               smoke / inspect / train / megatron-smoke
 configs/tiny.yaml      不用 GPU、不用数据
@@ -52,14 +79,14 @@ tests/test_smoke.py    前向、损失、反向、空区间、假负例
 ```bash
 pip install -e .
 
-# 1) 最小闭环：合成数据，20 步，看三个损失是否都在降
+# 1) 最小检查：合成数据，更新参数 20 次，检查训练通路
 pfi smoke --steps 20
 
 # 2) 看每个模块多少参数、哪些被冻住
 pfi inspect --config configs/h200.yaml
 
 # 3) 真实数据
-pfi train --config configs/h200.yaml \
+pfi train --config configs/tiny.yaml \
   --data "/path/to/tasks/*.jsonl" \
   --ckpt-dir /path/to/runs
 ```

@@ -21,3 +21,8 @@ pfi = "pfi.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+# reference/ 是只读上游源码，测试只收集本项目的 tests/。
+testpaths = ["tests"]
+pythonpath = ["src"]
