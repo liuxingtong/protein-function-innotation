@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pfi"
+name = "pfa"
 version = "0.1.0"
 description = "Protein function annotation: region-text alignment with cycle consistency"
 requires-python = ">=3.10"
@@ -17,7 +17,7 @@ hf = ["transformers>=4.45", "peft>=0.12"]
 megatron = ["megatron-core>=0.16"]
 
 [project.scripts]
-pfi = "pfi.cli:main"
+pfa = "pfa.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

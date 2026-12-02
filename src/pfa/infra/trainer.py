@@ -87,14 +87,14 @@ class Trainer:
             if getattr(train, name) < 0:
                 raise ValueError(f'{name} 不能为负数')
         # 原 data.collate 是字节编号；不能把它直接当作 Qwen tokenizer 的输出。
-        if train.recipe not in ('pfi', 'shared_llm'):
-            raise ValueError('recipe 只能是 pfi 或 shared_llm')
+        if train.recipe not in ('pfa', 'shared_llm'):
+            raise ValueError('recipe 只能是 pfa 或 shared_llm')
         if train.lr_schedule not in ('constant', 'cosine') or train.sampling not in ('epoch', 'replacement'):
             raise ValueError('学习率或采样策略无效')
-        if train.recipe == 'pfi' and train.sampling != 'epoch':
+        if train.recipe == 'pfa' and train.sampling != 'epoch':
             raise ValueError('replacement 采样当前用于 shared_llm 复现配方')
-        if train.recipe == 'pfi' and self.model is None and self.cfg.model.decoder_kind != 'tiny':
-            raise ValueError('pfi 配方支持 tiny 解码器；HF 生成请使用 train.recipe=shared_llm，'
+        if train.recipe == 'pfa' and self.model is None and self.cfg.model.decoder_kind != 'tiny':
+            raise ValueError('pfa 配方支持 tiny 解码器；HF 生成请使用 train.recipe=shared_llm，'
                              'Megatron 请先用 megatron-parity 验证')
 
     def fit(self, max_updates=None):

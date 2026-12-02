@@ -17,11 +17,11 @@ flowchart LR
   L --> C
 ```
 
-- `src/pfi/modeling/shared.py`：当前主线的实现；先读 `SharedProteinLLM.forward()` 和 `SharedObjective.__call__()`。同一个 `self.llm` 完成两个方向，没有独立 TextTower。旧架构已归档到 `modeling/legacy.py`。
-- `src/pfi/shared_llm.py`：保留旧导入路径，引用上述同一个类，不再放另一份实现。
-- `src/pfi/shared_data.py`：读之前的案例和冻结 ESM 缓存；保留原 train/validation；正例/负例/unknown 分开处理。
-- `src/pfi/shared_recipe.py`：只加载本地预训练权重，组装模型、损失与 DataBundle。
-- `src/pfi/infra/trainer.py`：共用现有训练、验证与恢复，支持有效 token 加权；DDP 按全局 token 总量归一化。
+- `src/pfa/modeling/shared.py`：当前主线的实现；先读 `SharedProteinLLM.forward()` 和 `SharedObjective.__call__()`。同一个 `self.llm` 完成两个方向，没有独立 TextTower。旧架构已归档到 `modeling/legacy.py`。
+- `src/pfa/shared_llm.py`：保留旧导入路径，引用上述同一个类，不再放另一份实现。
+- `src/pfa/shared_data.py`：读之前的案例和冻结 ESM 缓存；保留原 train/validation；正例/负例/unknown 分开处理。
+- `src/pfa/shared_recipe.py`：只加载本地预训练权重，组装模型、损失与 DataBundle。
+- `src/pfa/infra/trainer.py`：共用现有训练、验证与恢复，支持有效 token 加权；DDP 按全局 token 总量归一化。
 
 定位分支接收完整蛋白提示和功能文字。目标区域不传给该分支；区域标签只用于监督定位。`<region>` 是可学习的连续 Query，不是对 Qwen 词表新增一个文字编号。其 LLM hidden state 与逐残基投影点积得到位置 logits。
 

@@ -24,7 +24,7 @@ class DataConfig:
     cases_json: str = ""              # shared_llm 配方：带固定 split 的案例列表。
     cached_features: str = ""         # shared_llm 配方：冻结 ESM 的逐残基缓存。
     max_residues: int = 512           # 每条序列最多留多少个氨基酸，多的会被截掉。
-    max_text_tokens: int = 96         # pfi 字节长度上限；shared_llm 为 tokenizer 编号长度上限。
+    max_text_tokens: int = 96         # pfa 字节长度上限；shared_llm 为 tokenizer 编号长度上限。
     batch_size: int = 8               # 每批一起处理几条样本。
     num_workers: int = 2              # 额外用几个进程准备数据；0 表示不额外启动。
     synthetic_size: int = 2048        # 用假数据试跑时，提供多少条样本。
@@ -95,7 +95,7 @@ class TrainConfig:
     """控制训练跑多久、怎样更新模型，以及在哪里保存结果。"""
 
     lr: float = 3e-4                  # 学习率：控制每次参数调整的幅度，3e-4 就是 0.0003。
-    recipe: str = "pfi"               # pfi 原小模型；shared_llm 共享预训练语言模型。
+    recipe: str = "pfa"               # pfa 原小模型；shared_llm 共享预训练语言模型。
     lr_schedule: str = "cosine"       # constant 可保留旧生成实验的恒定学习率。
     sampling: str = "epoch"           # replacement 复现旧实验的有放回抽样。
     decay_1d: bool = False            # True 保留旧 AdamW 对所有 Translator 参数做 decay。

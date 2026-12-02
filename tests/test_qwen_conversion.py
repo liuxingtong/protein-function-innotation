@@ -1,7 +1,7 @@
 """权重布局测试不导入 Megatron，不需要 GPU。"""
 import pytest
 import torch
-from pfi.qwen_conversion import QwenSpec, pack_qkv, unpack_qkv, hf_to_megatron, megatron_to_hf
+from pfa.qwen_conversion import QwenSpec, pack_qkv, unpack_qkv, hf_to_megatron, megatron_to_hf
 
 
 def spec():

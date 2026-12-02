@@ -1,12 +1,12 @@
-# 从 pfi 出发，读懂 Megatron、Bridge 和 NeMo
+# 从 pfa 出发，读懂 Megatron、Bridge 和 NeMo
 
 本文依据 `reference/` 中实际下载的版本阅读，不把不同年代的 API 混在一起。这里提供阅读路线和解释，不改上游源码，也不声称这些副本已组成可运行环境。
 
 ## 1. 先分清：它们各自替你做什么
 
-把一次训练想成四件事：读数据、运行模型、计算错误、更新参数。pfi 现在自己把四件事都写好了。框架的作用，是让这些操作能够在多张卡上正确、有序地执行。
+把一次训练想成四件事：读数据、运行模型、计算错误、更新参数。pfa 现在自己把四件事都写好了。框架的作用，是让这些操作能够在多张卡上正确、有序地执行。
 
-| 名称 | 先用一句话理解 | 对 pfi 最有用的内容 |
+| 名称 | 先用一句话理解 | 对 pfa 最有用的内容 |
 |---|---|---|
 | Megatron-Core | 负责模型怎样在多张卡上共同计算 | GPT、矩阵分片、前后层接力、梯度通信 |
 | Megatron-LM | 包含 Core，也有现成语言模型训练程序 | 训练调度、配置到模型的构建流程 |
@@ -26,7 +26,7 @@
 
 函数里的几个设置对应你已熟悉的写法：
 
-| 框架里的名字 | 人话 | pfi 里相近的东西 |
+| 框架里的名字 | 人话 | pfa 里相近的东西 |
 |---|---|---|
 | cfg.model | 语言模型长什么样、分给几张卡 | ModelConfig、build_decoder |
 | cfg.tokenizer | 文字用哪一套编号规则 | HFDecoder.tokenizer，仍需接数据层 |
@@ -72,7 +72,7 @@ HF 的权重文件：模型已经学到的数字
 
 `Qwen2Bridge.mapping_registry()` 为什么不只是改个名字？例如 HF 分别存 q_proj/k_proj/v_proj，Megatron 可能将它们合并存放。转换时既要找对参数，也要保持正确的排列方式。
 
-对 pfi 的意义：当前 MegatronDecoder 新建随机 GPT，不会因 decoder_name 写了 Qwen 就自动获得 Qwen 的能力。以后迁移必须同时核对结构、编号器、权重映射和同输入下的输出。
+对 pfa 的意义：当前 MegatronDecoder 新建随机 GPT，不会因 decoder_name 写了 Qwen 就自动获得 Qwen 的能力。以后迁移必须同时核对结构、编号器、权重映射和同输入下的输出。
 
 这份 Bridge 新代码对 Qwen 已使用 ModelConfig/Builder。旧 Provider API 仍然存在，但不应把阅读 Provider 当作唯一入口。
 
@@ -117,7 +117,7 @@ LLaVA 是图像模型，但你可以借鉴它的“外部特征接语言模型�
 
 为什么返回一个函数，而不是马上把所有训练工作做完？因为框架还要安排多批小数据和不同流水线阶段的前向、反向顺序。它需要在合适时刻调用这个算损失的函数。
 
-`partial()` 你在 pfi 里已经用过：预先记住一部分参数，之后只补剩下的参数。例如框架提前记住 loss_mask，以后拿到 output 就能算损失。
+`partial()` 你在 pfa 里已经用过：预先记住一部分参数，之后只补剩下的参数。例如框架提前记住 loss_mask，以后拿到 output 就能算损失。
 
 默认 GPT step 只认识文字任务。你的新 step 还要保留 protein features、region mask、supervision mask 等字段，并把注释、定位和对比的计算接到正确的模型输出上。不能只把 compute_loss 塞进去而丢掉这些标签。
 
@@ -139,7 +139,7 @@ LLaVA 是图像模型，但你可以借鉴它的“外部特征接语言模型�
 
 之后再看 `tensor_parallel/layers.py` 中 `ColumnParallelLinear`（1107 行）与 `RowParallelLinear`（1531 行），理解一层的输出怎样交给下一层。具体是否需要 gather/reduce，取决于输入输出是否已经分片和所用配置；不要只背“每层固定几次 all-reduce”。
 
-对 pfi 的起步建议：
+对 pfa 的起步建议：
 
 - ESM 主干先冻结、保留普通模块的实现，先把区域条件正确接到语言模型。
 - Pooler、Translator 和 LocalizeHead 可以先保持小型复制模块；但有可训练参数的复制模块仍需正确同步梯度。
@@ -150,7 +150,7 @@ LLaVA 是图像模型，但你可以借鉴它的“外部特征接语言模型�
 
 文件：`reference/NeMo-2.6/nemo/collections/llm/gpt/model/base.py`，重点看 `GPTModel`（558 行）以下的几个方法：
 
-| 方法 | 人话 | 对应 pfi 的哪件事 |
+| 方法 | 人话 | 对应 pfa 的哪件事 |
 |---|---|---|
 | configure_model | 按设置真正建立里面的模型 | ProteinFunctionModel(cfg.model) |
 | data_step | 从加载器取数据，准备成所需格式 | DataLoader / collate / _move 的部分工作 |
@@ -176,6 +176,6 @@ LLaVA 是图像模型，但你可以借鉴它的“外部特征接语言模型�
 1. 在 Qwen 0.5B recipe 中找出模型、编号器、训练次数和 TP/PP。
 2. 在 GPT `_preprocess()` 中找到 decoder_input 非空时的分支，解释为什么它能接外部特征。
 3. 在 Bridge `forward_step()` 中找到两个返回值，解释 output 和 loss_function 分别由谁使用。
-4. 回到 pfi，标出将来保留自己的部分（蛋白、区域、标签含义、研究损失）和准备交给框架的部分（并行调度、优化器、保存恢复）。
+4. 回到 pfa，标出将来保留自己的部分（蛋白、区域、标签含义、研究损失）和准备交给框架的部分（并行调度、优化器、保存恢复）。
 
 做到这四件事，就能开始讨论“我的模型应该接到哪里”，不必先通读通信内核、CUDA Graph、MoE、FP8 或几千行配置项。

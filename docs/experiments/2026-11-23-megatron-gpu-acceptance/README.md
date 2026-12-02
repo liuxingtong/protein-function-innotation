@@ -10,11 +10,11 @@ HF → Core TP1 → Core TP2 三阶段对齐：
 - logits 相对 L2 误差 **3.2e-06**，余弦相似度 **0.999999999995**
 - loss 差 **4.3e-06**，检查点与优化器恢复误差 **0.0**
 
-最终判据：`GPU_CHECK_PASSED`。作业 `pfi-mgstat-1123-14866673`。
+最终判据：`GPU_CHECK_PASSED`。作业 `pfa-mgstat-1123-14866673`。
 
 ## 为什么先说"没通过"
 
-第一轮（`pfi-mggpu-check-1123`）**判决失败**：logits `max_abs=3.3e-3`、translator 梯度 `8.7e-4`，
+第一轮（`pfa-mggpu-check-1123`）**判决失败**：logits `max_abs=3.3e-3`、translator 梯度 `8.7e-4`，
 超过 fp32 容差 1e-4。排查后确认**不是实现错误**，而是判据选择的问题：
 
 | 排查 | 结果 | 说明 |
@@ -73,7 +73,7 @@ TP2 两个 rank 的梯度完全一致（`replicated_gradient_max_abs` 检查通�
 
 **Megatron bf16 的误差全面小于等于 HF bf16**：bf16 下的偏差来自 8 位尾数本身，
 迁移没有引入额外误差。因此 bf16 阶段的正确判据是"不劣于同精度 HF"，
-而不是"接近 fp32"。作业 `pfi-mgcross2-1123-51567512`。
+而不是"接近 fp32"。作业 `pfa-mgcross2-1123-51567512`。
 
 这也修正了 `run_megatron_qwen_check.sh` 的做法：bf16 不再用 fp32 阈值，
 改为 `--allow-precision-mismatch` 的跨精度对照（`scripts/run_cross_precision.sh`）。

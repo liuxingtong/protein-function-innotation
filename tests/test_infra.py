@@ -6,8 +6,8 @@ import pytest
 import torch
 from torch import nn
 
-from pfi.config import Config
-from pfi.data import ProteinSample
+from pfa.config import Config
+from pfa.data import ProteinSample
 
 
 def samples():
@@ -51,7 +51,7 @@ def objective(outputs, batch, cfg):
 
 
 def test_split_groups_protein_and_identical_sequence_without_leakage(tmp_path):
-    from pfi.infra.data import build_loaders
+    from pfa.infra.data import build_loaders
     rows = samples()
     # 相同 pid 或序列经由中间样本连接，也必须放在同一集合。
     rows += [replace(rows[0], sequence='YYY'), replace(rows[1], sequence='YYY')]
@@ -64,7 +64,7 @@ def test_split_groups_protein_and_identical_sequence_without_leakage(tmp_path):
 
 
 def test_sampler_shards_validation_without_padding_and_advances_epoch(tmp_path):
-    from pfi.infra.data import build_loaders
+    from pfa.infra.data import build_loaders
     cfg = config(tmp_path)
     first = build_loaders(samples(), cfg, 0, 2)
     second = build_loaders(samples(), cfg, 1, 2)
@@ -77,8 +77,8 @@ def test_sampler_shards_validation_without_padding_and_advances_epoch(tmp_path):
 
 
 def test_unknown_or_unimplemented_backend_cannot_silently_use_torch():
-    from pfi.infra.backends import resolve_backend, TorchBackend
-    from pfi.infra.megatron_backend import MegatronBackend
+    from pfa.infra.backends import resolve_backend, TorchBackend
+    from pfa.infra.megatron_backend import MegatronBackend
     for name in ('typo', 'fsdp2'):
         with pytest.raises((ValueError, NotImplementedError)):
             resolve_backend(name)
@@ -89,7 +89,7 @@ def test_unknown_or_unimplemented_backend_cannot_silently_use_torch():
 
 
 def test_training_counts_updates_and_evaluates_with_small_dataset(tmp_path):
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg = config(tmp_path)
     cfg.data.batch_size = 100  # 不够一批也要前进。
     result = Trainer(cfg, model=RegressionModel(), objective=objective, dataset=samples()).fit()
@@ -104,7 +104,7 @@ def test_training_counts_updates_and_evaluates_with_small_dataset(tmp_path):
 
 
 def test_resume_matches_uninterrupted_parameters_optimizer_and_data_position(tmp_path):
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg = config(tmp_path/'full')
     torch.manual_seed(10)
     Trainer(cfg, RegressionModel(), objective, samples()).fit()
@@ -124,7 +124,7 @@ def test_resume_matches_uninterrupted_parameters_optimizer_and_data_position(tmp
 
 
 def test_resume_rejects_changed_data_and_training_recipe(tmp_path):
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg = config(tmp_path)
     Trainer(cfg, RegressionModel(), objective, samples()).fit(max_updates=1)
     cfg.train.resume = str(tmp_path/'last.pt')
@@ -139,7 +139,7 @@ def test_resume_rejects_changed_data_and_training_recipe(tmp_path):
 
 @pytest.mark.parametrize('field,value', [('grad_accum', 0), ('steps', -1), ('log_every', 0)])
 def test_invalid_training_configuration_fails_before_training(tmp_path, field, value):
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg = config(tmp_path)
     setattr(cfg.train, field, value)
     with pytest.raises(ValueError):
@@ -147,14 +147,14 @@ def test_invalid_training_configuration_fails_before_training(tmp_path, field, v
 
 
 def test_empty_or_single_group_validation_rejected(tmp_path):
-    from pfi.infra.data import build_loaders
+    from pfa.infra.data import build_loaders
     for data in ([], [samples()[0]]):
         with pytest.raises(ValueError):
             build_loaders(data, config(tmp_path), 0, 1)
 
 
 def test_real_protein_model_uses_unified_entrypoint(tmp_path):
-    from pfi.train import train
+    from pfa.train import train
     cfg = config(tmp_path)
     cfg.data.synthetic_size = 6
     cfg.train.steps = 1
@@ -174,7 +174,7 @@ def test_real_protein_model_uses_unified_entrypoint(tmp_path):
 
 
 def test_disabled_objectives_do_not_require_their_model_outputs():
-    from pfi.losses import compute_loss
+    from pfa.losses import compute_loss
     cfg = Config().loss
     cfg.contrastive_weight = 0
     cfg.cycle_weight = 0
@@ -187,7 +187,7 @@ def test_disabled_objectives_do_not_require_their_model_outputs():
 
 
 def test_absolute_jsonl_path_is_usable_by_training_data_layer(tmp_path):
-    from pfi.data import build_dataset
+    from pfa.data import build_dataset
     path = tmp_path/'cases.jsonl'
     path.write_text(json.dumps({'protein_id': 'one', 'sequence': 'ACDE',
                                'start': 0, 'end': 2, 'text': 'bind'}) + '\n')
@@ -197,7 +197,7 @@ def test_absolute_jsonl_path_is_usable_by_training_data_layer(tmp_path):
 
 
 def test_evaluation_does_not_change_training_random_stream(tmp_path):
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg = config(tmp_path/'eval')
     torch.manual_seed(10)
     Trainer(cfg, RegressionModel(), objective, samples()).fit()
@@ -221,7 +221,7 @@ class ScalarModel(nn.Module):
 
 
 def test_accumulation_weights_short_batch_by_actual_sample_count(tmp_path):
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg = config(tmp_path)
     cfg.train.val_fraction = 0
     cfg.train.steps = 1
@@ -237,7 +237,7 @@ def test_accumulation_weights_short_batch_by_actual_sample_count(tmp_path):
 
 
 def test_cpu_device_choice_is_explicit():
-    from pfi.infra.backends import resolve_backend
+    from pfa.infra.backends import resolve_backend
     backend = resolve_backend('torch', device='cpu')
     try:
         backend.setup()

@@ -1,5 +1,5 @@
 import torch
-from pfi.prompt_experiment import mismatched_indices, shifted_labels, PromptTranslator
+from pfa.prompt_experiment import mismatched_indices, shifted_labels, PromptTranslator
 
 def test_mismatch_excludes_same_protein_and_same_text():
     indices=mismatched_indices(['a','b','c','d'],['x','y','x','y'],11)

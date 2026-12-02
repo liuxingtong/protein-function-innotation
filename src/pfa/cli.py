@@ -1,12 +1,12 @@
-"""你在终端输入 pfi 命令后，程序从这里开始决定做什么。
+"""你在终端输入 pfa 命令后，程序从这里开始决定做什么。
 
-    pfi smoke          用程序生成的假数据试跑几步，检查流程能不能运行
-    pfi inspect        看模型每个部分有多少个参数，哪些参数会参与学习
-    pfi train          按指定配置开始训练
-    pfi megatron-smoke 检查 Megatron 能不能建立模型并完成一次计算
+    pfa smoke          用程序生成的假数据试跑几步，检查流程能不能运行
+    pfa inspect        看模型每个部分有多少个参数，哪些参数会参与学习
+    pfa train          按指定配置开始训练
+    pfa megatron-smoke 检查 Megatron 能不能建立模型并完成一次计算
 
 建议先读文件下面的 main()，再看它选择的 _cmd_xxx() 函数。
-例如输入 pfi train --config configs/h200.yaml 后：
+例如输入 pfa train --config configs/h200.yaml 后：
     main() 读懂命令 → _cmd_train() 准备设置 → train() 开始训练
 
 这里主要负责“接收命令、准备设置、调用函数”。
@@ -23,7 +23,7 @@ from .config import Config
 
 
 def _cmd_smoke(args: argparse.Namespace) -> int:
-    """执行 pfi smoke：先用假数据训练几步，看看程序能不能跑通。
+    """执行 pfa smoke：先用假数据训练几步，看看程序能不能跑通。
 
     args 装着你在终端提供的选项。例如 --steps 20 会变成 args.steps = 20。
     这个函数准备好试跑设置，再把设置交给 train()。
@@ -64,7 +64,7 @@ def _cmd_smoke(args: argparse.Namespace) -> int:
 
 
 def _cmd_inspect(args: argparse.Namespace) -> int:
-    """执行 pfi inspect：看看模型每个部分有多大，哪些部分会学习。
+    """执行 pfa inspect：看看模型每个部分有多大，哪些部分会学习。
 
     参数就是模型内部的数字；训练时，程序会调整其中允许修改的数字。
     params 显示数字总数，trainable 显示允许训练调整的数字数量。
@@ -98,7 +98,7 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
 
 
 def _cmd_train(args: argparse.Namespace) -> int:
-    """执行 pfi train：先读配置，再根据终端输入的选项修改设置，最后训练。
+    """执行 pfa train：先读配置，再根据终端输入的选项修改设置，最后训练。
 
     比如配置文件写了训练 100 步，但你又输入 --steps 20，就改成 20 步。
     没有额外指定的设置，继续使用配置文件里的值。
@@ -129,7 +129,7 @@ def _cmd_train(args: argparse.Namespace) -> int:
 
 
 def _cmd_megatron(args: argparse.Namespace) -> int:
-    """执行 pfi megatron-smoke：检查 Megatron 模型能否建立并计算一次。
+    """执行 pfa megatron-smoke：检查 Megatron 模型能否建立并计算一次。
 
     具体检查写在 megatron_backend.py，这里只负责调用。
     它不做完整训练，也不读取训练配置文件；需要可用的 GPU 等运行条件。
@@ -159,14 +159,14 @@ def _cmd_parity(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     """读懂你输入的命令，再调用对应的函数。
 
-    平时输入 pfi train ... 时，不用自己传 argv，程序会从终端读取。
-    也可以在 Python 中调用 main(["inspect"])，相当于输入 pfi inspect。
+    平时输入 pfa train ... 时，不用自己传 argv，程序会从终端读取。
+    也可以在 Python 中调用 main(["inspect"])，相当于输入 pfa inspect。
     list[str] | None 说明 argv 可以是文字列表，也可以不提供。
     -> int 说明这个函数最后返回一个整数：这里用 0 表示正常完成。
     """
-    # 建一个读命令的工具：帮助信息里用 pfi 作为名字，并显示后面的说明文字。
-    parser = argparse.ArgumentParser(prog="pfi", description="蛋白功能注释模型骨架")
-    # 允许用户在 pfi 后面选择 smoke、inspect、train 等命令。
+    # 建一个读命令的工具：帮助信息里用 pfa 作为名字，并显示后面的说明文字。
+    parser = argparse.ArgumentParser(prog="pfa", description="蛋白功能注释模型骨架")
+    # 允许用户在 pfa 后面选择 smoke、inspect、train 等命令。
     # dest="cmd" 会把选择记在 args.cmd 里；required=True 表示必须选一个。
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -218,9 +218,9 @@ def main(argv: list[str] | None = None) -> int:
     return args.func(args)
 
 
-# 直接用 python -m pfi.cli 运行这个文件时，执行下面这行。
+# 直接用 python -m pfa.cli 运行这个文件时，执行下面这行。
 # 如果其他文件只是 import 它，就先不自动开始运行 main()。
-# 安装后直接输入 pfi，则由 pyproject.toml 中登记的入口找到 main()。
+# 安装后直接输入 pfa，则由 pyproject.toml 中登记的入口找到 main()。
 if __name__ == "__main__":
     # main() 返回 0，终端就知道程序正常结束；非零通常表示出了问题。
     sys.exit(main())

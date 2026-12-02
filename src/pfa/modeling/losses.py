@@ -1,7 +1,7 @@
 """通用损失与标签工具。
 
 causal_token_nll / span_bce 被 shared.py 与 legacy.py 共用；compute_loss 只服务
-旧架构（legacy.py + Trainer 的 pfi 配方），新主线用 shared.SharedObjective。
+旧架构（legacy.py + Trainer 的 pfa 配方），新主线用 shared.SharedObjective。
 
 注意两套 pad 约定并存，串错会静默把 padding 算进损失：
   causal_token_nll   用 ignore_index=-100（Qwen label；提示/指令/padding 已写 -100）

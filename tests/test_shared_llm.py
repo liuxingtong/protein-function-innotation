@@ -29,8 +29,8 @@ def batch():
 
 
 def test_frozen_baseline_only_translator_gets_gradients_and_lm_stays_eval():
-    from pfi.shared_llm import SharedProteinLLM, SharedObjective
-    from pfi.config import LossConfig
+    from pfa.shared_llm import SharedProteinLLM, SharedObjective
+    from pfa.config import LossConfig
     model = SharedProteinLLM(backbone(), 8, tokens=2, seed=11)
     model.train()
     assert not model.llm.training
@@ -44,7 +44,7 @@ def test_frozen_baseline_only_translator_gets_gradients_and_lm_stays_eval():
 
 
 def test_annotation_matches_old_teacher_forcing_nll():
-    from pfi.shared_llm import SharedProteinLLM
+    from pfa.shared_llm import SharedProteinLLM
     model = SharedProteinLLM(backbone(), 8, tokens=2, seed=11)
     data = batch()
     out = model(data)
@@ -60,7 +60,7 @@ def test_annotation_matches_old_teacher_forcing_nll():
 
 
 def test_shared_localization_cannot_see_target_region():
-    from pfi.shared_llm import SharedProteinLLM
+    from pfa.shared_llm import SharedProteinLLM
     model = SharedProteinLLM(backbone(), 8, tokens=2, localization=True, seed=11).eval()
     data = batch()
     first = model.localize(data)['loc_logits']
@@ -74,7 +74,7 @@ def test_shared_localization_cannot_see_target_region():
 
 
 def test_hard_contrastive_uses_same_protein_different_functions():
-    from pfi.shared_llm import local_contrastive
+    from pfa.shared_llm import local_contrastive
     z = torch.tensor([[1., 0.], [0., 1.], [1., 0.]])
     text = z.clone()
     value = local_contrastive(z, text, ['a', 'a', 'b'], ['zinc', 'calcium', 'other'], .1)
@@ -85,7 +85,7 @@ def test_hard_contrastive_uses_same_protein_different_functions():
 
 def test_lora_adds_only_adapter_parameters_and_receives_gradients():
     pytest.importorskip('peft')
-    from pfi.shared_llm import SharedProteinLLM
+    from pfa.shared_llm import SharedProteinLLM
     model = SharedProteinLLM(backbone(), 8, tokens=2, lora_rank=2, seed=11)
     model.train()
     out = model(batch())
@@ -96,8 +96,8 @@ def test_lora_adds_only_adapter_parameters_and_receives_gradients():
 
 
 def test_joint_objective_updates_shared_localization_parameters():
-    from pfi.shared_llm import SharedProteinLLM, SharedObjective
-    from pfi.config import LossConfig
+    from pfa.shared_llm import SharedProteinLLM, SharedObjective
+    from pfa.config import LossConfig
     model = SharedProteinLLM(backbone(), 8, tokens=2, localization=True, seed=11)
     data = batch()
     loss, stats = SharedObjective(LossConfig())(model(data), data)
@@ -109,7 +109,7 @@ def test_joint_objective_updates_shared_localization_parameters():
 
 
 def test_contrastive_region_is_llm_query_hidden_state():
-    from pfi.shared_llm import SharedProteinLLM
+    from pfa.shared_llm import SharedProteinLLM
     model = SharedProteinLLM(backbone(), 8, tokens=2, localization=True, seed=11).eval()
     data = batch()
     outputs = model(data)
@@ -124,7 +124,7 @@ def test_contrastive_region_is_llm_query_hidden_state():
 
 
 def test_free_generation_uses_instruction_not_reference_answer():
-    from pfi.shared_llm import SharedProteinLLM
+    from pfa.shared_llm import SharedProteinLLM
     model = SharedProteinLLM(backbone(), 8, tokens=2, seed=11).eval()
     data = batch()
     data['generation_ids'] = torch.tensor([[1,2],[1,2]])

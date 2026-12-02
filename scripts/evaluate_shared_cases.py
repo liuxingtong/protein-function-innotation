@@ -5,12 +5,12 @@ from pathlib import Path
 
 import torch
 
-from pfi.config import Config
-from pfi.infra.backends import resolve_backend
-from pfi.infra.trainer import move_batch
-from pfi.shared_recipe import build_recipe
-from pfi.shared_data import region_control_index
-from pfi.evaluation import localization_metrics, aggregate_localization, write_review_csv
+from pfa.config import Config
+from pfa.infra.backends import resolve_backend
+from pfa.infra.trainer import move_batch
+from pfa.shared_recipe import build_recipe
+from pfa.shared_data import region_control_index
+from pfa.evaluation import localization_metrics, aggregate_localization, write_review_csv
 
 
 def evaluate_cases(cfg, checkpoint, output, region_controls=False):

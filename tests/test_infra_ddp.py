@@ -9,12 +9,12 @@ import torch.multiprocessing as mp
 def _worker(rank, rendezvous, directory):
     # pytest 把 tests/ 加进 sys.path，spawn 子进程会继承这份搜索路径。
     from test_infra import RegressionModel, config, objective, samples
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     torch.set_num_threads(1)
     dist.init_process_group('gloo', init_method=f'file://{rendezvous}', rank=rank, world_size=2)
     try:
         import pytest
-        from pfi.infra.backends import resolve_backend
+        from pfa.infra.backends import resolve_backend
         backend = resolve_backend('torch', device='cpu')
         backend.setup()
         # 只有 rank 1 出现 NaN 时，两张卡都应报错，不能让另一张卡卡在 backward。
@@ -63,7 +63,7 @@ def test_two_rank_training_empty_validation_shard_and_resume(tmp_path):
 
 def test_cli_lists_actual_backend_capabilities(capsys):
     import json
-    from pfi.cli import main
+    from pfa.cli import main
     assert main(['backends']) == 0
     data = json.loads(capsys.readouterr().out)
     assert data['torch']['training'] is True

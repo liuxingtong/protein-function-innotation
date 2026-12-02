@@ -28,8 +28,8 @@
 结论：显式提示能够把梯度传回上游，TP2 的输出和权重更新与单卡对齐。这支持继续走显式 decoder_input 接入方式。
 本项只覆盖 TP、PP=1、无重计算、小随机模型、普通 rank checkpoint；尚未验证 PP、多任务跨卡归约、Qwen 权重转换、Bridge 调度或分布式 checkpoint 重分片。
 
-作业：`pfi-megatron-parity-1120-62669331`。
-代码：`src/pfi/megatron_parity.py`。原始日志与数值在同目录。
+作业：`pfa-megatron-parity-1120-62669331`。
+代码：`src/pfa/megatron_parity.py`。原始日志与数值在同目录。
 
 ## 生成实验配置
 
@@ -47,7 +47,7 @@
 解释规则：正确条件应在验证集优于错配/零提示；同一个训练好模型换错提示后变差，才更支持“使用蛋白信息”的判断。
 训练损失下降或样例文字流畅本身不足以作此判断。样本量小、未按同源性隔离，结论用于指导下一轮。
 
-代码：`src/pfi/prompt_experiment.py`；输入指纹见 `inputs-sha256.json`。
+代码：`src/pfa/prompt_experiment.py`；输入指纹见 `inputs-sha256.json`。
 
 ## 环境与验证记录
 
@@ -59,8 +59,8 @@
 ## 目录迁移（用户要求）
 
 用户要求所有实验放在 liuxingtong 目录。离线生成作业在目录要求到达时已提交，现已停止（平台确认 Stopped），该次片段不计入正式三组实验结果。
-集群输入、Qwen 权重与打包临时文件已从 /root/pfi-experiments 移至 /root/liuxingtong/pfi-experiments；已完成的 TP 数值与日志也已复制到该目录的 2026-11-20/results/。
-当前暂存位置为 /root/liuxingtong/pfi-experiments/2026-11-20/。用户指定的 liuxingtong 完整路径尚待确认，确认后同时修改作业内工作目录、结果和 checkpoint 路径再启动正式生成实验。
+集群输入、Qwen 权重与打包临时文件已从 /root/pfa-experiments 移至 /root/liuxingtong/pfa-experiments；已完成的 TP 数值与日志也已复制到该目录的 2026-11-20/results/。
+当前暂存位置为 /root/liuxingtong/pfa-experiments/2026-11-20/。用户指定的 liuxingtong 完整路径尚待确认，确认后同时修改作业内工作目录、结果和 checkpoint 路径再启动正式生成实验。
 
 
 ### 用户指定的正式目录
@@ -75,8 +75,8 @@
 ### 共享目录执行记录
 
 GPU pod 已实际确认既有目录 `/mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong`，mtime 为 11月19日。
-Megatron 共享目录重跑作业 `pfi-parity-liuxingtong-1120-71535389` 已 SUCCEED；日志 `parity-shared.log` 记录真实工作目录与三个 rank 结果。
-生成作业 `pfi-prompt-liuxingtong-1120-39274047` 已提交，使用 `scripts/run_prompt_shared.sh`，目标输出为项目目录的 `results/generation-2026-11-20/`。
+Megatron 共享目录重跑作业 `pfa-parity-liuxingtong-1120-71535389` 已 SUCCEED；日志 `parity-shared.log` 记录真实工作目录与三个 rank 结果。
+生成作业 `pfa-prompt-liuxingtong-1120-39274047` 已提交，使用 `scripts/run_prompt_shared.sh`，目标输出为项目目录的 `results/generation-2026-11-20/`。
 
 
 ## 两项正式实验的结论

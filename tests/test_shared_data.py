@@ -9,7 +9,7 @@ pytest.importorskip('tokenizers')
 from tokenizers import Tokenizer, models, pre_tokenizers
 from transformers import PreTrainedTokenizerFast
 
-from pfi.config import Config
+from pfa.config import Config
 
 
 def tokenizer():
@@ -37,7 +37,7 @@ def fixture(tmp_path):
 
 
 def test_cached_loader_preserves_split_and_old_replacement_sequence(tmp_path):
-    from pfi.shared_data import CachedPromptData
+    from pfa.shared_data import CachedPromptData
     cfg = fixture(tmp_path)
     data = CachedPromptData(cfg, tokenizer()).build(cfg, 0, 1)
     stream = [pid for b in data.train_loader for pid in b['text_keys']]
@@ -51,7 +51,7 @@ def test_cached_loader_preserves_split_and_old_replacement_sequence(tmp_path):
 
 
 def test_cached_data_rejects_leaked_protein_and_invalid_positions(tmp_path):
-    from pfi.shared_data import CachedPromptData
+    from pfa.shared_data import CachedPromptData
     cfg = fixture(tmp_path)
     path = tmp_path/'cases.json'
     rows = json.loads(path.read_text())
@@ -67,7 +67,7 @@ def test_cached_data_rejects_leaked_protein_and_invalid_positions(tmp_path):
 
 
 def test_feature_changes_change_resume_fingerprint(tmp_path):
-    from pfi.shared_data import CachedPromptData
+    from pfa.shared_data import CachedPromptData
     cfg = fixture(tmp_path)
     first = CachedPromptData(cfg, tokenizer()).build(cfg, 0, 1)
     features = torch.load(cfg.data.cached_features, weights_only=True)
@@ -79,9 +79,9 @@ def test_feature_changes_change_resume_fingerprint(tmp_path):
 
 def test_shared_recipe_trains_and_resumes_through_unified_trainer(tmp_path):
     from test_shared_llm import backbone
-    from pfi.shared_data import CachedPromptData
-    from pfi.shared_llm import SharedProteinLLM, SharedObjective
-    from pfi.infra.trainer import Trainer
+    from pfa.shared_data import CachedPromptData
+    from pfa.shared_llm import SharedProteinLLM, SharedObjective
+    from pfa.infra.trainer import Trainer
     cfg = fixture(tmp_path)
     cfg.train.recipe = 'shared_llm'
     cfg.train.device = 'cpu'
@@ -114,7 +114,7 @@ def test_shared_recipe_trains_and_resumes_through_unified_trainer(tmp_path):
 
 def test_shared_recipe_cli_runs_offline_with_saved_small_qwen(tmp_path):
     from test_shared_llm import backbone
-    from pfi.cli import main
+    from pfa.cli import main
     import yaml
     cfg = fixture(tmp_path)
     model_dir = tmp_path/'model'
@@ -152,7 +152,7 @@ def test_shared_recipe_cli_runs_offline_with_saved_small_qwen(tmp_path):
 
 def test_replacement_sampler_replicates_across_tp_ranks():
     """TP 各 rank 必须看同一批数据；DP 下才按 rank 切开。"""
-    from pfi.shared_data import ReplacementSampler, ReplicatedSampler
+    from pfa.shared_data import ReplacementSampler, ReplicatedSampler
 
     # TP：world=2 但数据副本数=1，两个 rank 的顺序必须逐项相同。
     base = ReplacementSampler(size=118, draws=8, seed=11, rank=0, world=1)
@@ -172,9 +172,9 @@ def test_replacement_sampler_replicates_across_tp_ranks():
 def test_build_accepts_data_parallel_size_and_replicates_for_tp():
     """build() 的 dp 参数要在不改动 DP 行为的前提下，让 TP 各 rank 看到同一批。"""
     import torch
-    from pfi.shared_data import CachedPromptData
-    import pathlib, tempfile
-    with tempfile.TemporaryDirectory() as tmp:
+    from pfa.shared_data import CachedPromptData
+    import pathlib, tempfale
+    with tempfale.TemporaryDirectory() as tmp:
         cfg = fixture(pathlib.Path(tmp))
         cfg.train.sampling = 'replacement'
         cfg.train.steps = 2

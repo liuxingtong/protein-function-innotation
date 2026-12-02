@@ -8,9 +8,9 @@ import torch.multiprocessing as mp
 from torch import nn
 from torch.utils.data import DataLoader, DistributedSampler
 
-from pfi.config import Config
-from pfi.infra.trainer import Trainer
-from pfi.infra.data import DataBundle
+from pfa.config import Config
+from pfa.infra.trainer import Trainer
+from pfa.infra.data import DataBundle
 
 
 class Model(nn.Module):

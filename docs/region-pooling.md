@@ -1,6 +1,6 @@
 # 先完善区域信息：均值与注意力池化对照
 
-本轮只完善区域摘要模块，代码在 `src/pfi/modeling/shared.py`，新增 `AttentionRegionPooler`。新数据 `protein_train_curated` 继续待用。
+本轮只完善区域摘要模块，代码在 `src/pfa/modeling/shared.py`，新增 `AttentionRegionPooler`。新数据 `protein_train_curated` 继续待用。
 
 | 实验 | 区域怎么汇总 | 更新的参数 | 保持相同 |
 |---|---|---|---|

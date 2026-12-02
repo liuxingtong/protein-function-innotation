@@ -5,11 +5,11 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 from transformers import AutoConfig,AutoModelForCausalLM,AutoTokenizer
-from pfi.qwen_conversion import QwenSpec,hf_to_megatron,pack_qkv
-from pfi.qwen_convert_cli import load_hf_weights
-from pfi.shared_data import CachedPromptData,file_digest
-from pfi.config import Config
-from pfi.shared_llm import SharedProteinLLM
+from pfa.qwen_conversion import QwenSpec,hf_to_megatron,pack_qkv
+from pfa.qwen_convert_cli import load_hf_weights
+from pfa.shared_data import CachedPromptData,file_digest
+from pfa.config import Config
+from pfa.shared_llm import SharedProteinLLM
 
 torch.set_num_threads(4)
 parser=argparse.ArgumentParser(description=__doc__)

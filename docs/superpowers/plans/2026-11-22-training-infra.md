@@ -20,21 +20,21 @@
 - DDP 验证不能重复补齐样本，不能因各卡验证次数不同死锁。
 
 ### Task 1: 数据与后端
-Files: src/pfi/infra/data.py, backends.py, tests/test_infra.py, src/pfi/config.py.
+Files: src/pfa/infra/data.py, backends.py, tests/test_infra.py, src/pfa/config.py.
 Interfaces: build_loaders(dataset,cfg,rank,world)->DataBundle; TorchBackend.prepare(model); resolve_backend(name).
 - [x] 测试分组切分、独立序列、固定 epoch 顺序、无重复验证采样、非法配置与后端。
 - [x] 运行测试，确认失败后实现。
 - [x] 再运行对应测试。
 
 ### Task 2: Trainer 与检查点
-Files: src/pfi/infra/checkpoint.py, trainer.py; src/pfi/train.py; tests/test_infra.py.
+Files: src/pfa/infra/checkpoint.py, trainer.py; src/pfa/train.py; tests/test_infra.py.
 Interfaces: Trainer(cfg,model=None,objective=None,dataset=None).fit(); train(cfg) 保持旧调用方式。
 - [x] 测试真实线性模型多批累积、验证、原子检查点、恢复与连续训练一致、错误配置拒绝。
 - [x] 运行测试，确认失败后实现。
 - [x] 接回原 train 入口，运行全套 pytest。
 
 ### Task 3: CLI、DDP 验证与使用文档
-Files: src/pfi/cli.py, configs/infra-tiny.yaml, docs/training-infra.md, tests/test_infra_ddp.py.
+Files: src/pfa/cli.py, configs/infra-tiny.yaml, docs/training-infra.md, tests/test_infra_ddp.py.
 Interfaces: train --resume; backends; megatron-parity.
 - [x] 增加 CLI 和双进程 Gloo 真实训练/恢复测试并先观察失败。
 - [x] 实现入口、注释、示例与能力表，运行完整测试并独立复查。

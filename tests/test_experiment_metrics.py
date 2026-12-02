@@ -3,7 +3,7 @@ import torch
 
 
 def test_metrics_ignore_unknown_predictions():
-    from pfi.experiments import localization_metrics
+    from pfa.experiments import localization_metrics
 
     labels = torch.tensor([[1., 0., 0.]])
     known = torch.tensor([[True, True, False]])
@@ -15,7 +15,7 @@ def test_metrics_ignore_unknown_predictions():
 
 
 def test_metrics_penalize_wrong_known_residue_and_handle_ties():
-    from pfi.experiments import localization_metrics
+    from pfa.experiments import localization_metrics
 
     labels = torch.tensor([[1., 0.]])
     known = torch.ones_like(labels, dtype=torch.bool)
@@ -27,8 +27,8 @@ def test_metrics_penalize_wrong_known_residue_and_handle_ties():
 
 
 def test_unknown_label_does_not_affect_compute_loss():
-    from pfi.config import LossConfig
-    from pfi.losses import compute_loss
+    from pfa.config import LossConfig
+    from pfa.losses import compute_loss
 
     outputs = {"logits": torch.zeros(1, 3, 4), "z_region": torch.ones(1, 2),
                "z_text": torch.ones(1, 2), "loc_true": torch.tensor([[1., -1., 2.]]),
@@ -45,8 +45,8 @@ def test_unknown_label_does_not_affect_compute_loss():
 
 
 def test_query_swap_excludes_overlapping_or_unsupervised_targets():
-    from pfi.data import ProteinSample
-    from pfi.experiments import swapped_indices
+    from pfa.data import ProteinSample
+    from pfa.experiments import swapped_indices
 
     samples = [
         ProteinSample("P", "ACDEFG", 0, 1, "A", region_positions=(0,), negative_positions=(2,)),
@@ -60,9 +60,9 @@ def test_query_swap_excludes_overlapping_or_unsupervised_targets():
 
 
 def test_grouped_metrics_use_only_known_labels():
-    from pfi.config import DataConfig
-    from pfi.data import ProteinSample, collate
-    from pfi.experiments import GroundingLocator, evaluate_locator
+    from pfa.config import DataConfig
+    from pfa.data import ProteinSample, collate
+    from pfa.experiments import GroundingLocator, evaluate_locator
 
     samples = [
         ProteinSample("P1", "ACDEFG", 0, 1, "A", region_positions=(0,), negative_positions=(2,)),

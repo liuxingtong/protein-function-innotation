@@ -111,11 +111,11 @@
 
 ## 修改的代码
 
-- `src/pfi/protein1m.py`：新数据适配、精确位置集合、语义合并、来源保留和审计。
-- `src/pfi/data.py` / `config.py`：新数据入口与监督 mask，拒绝把已丢失的位置夹成伪标签。
-- `src/pfi/model.py`：不同宽度的特征投影、QFormer 区域限制、可选余弦定位。
-- `src/pfi/losses.py`：使用可信位置标记计算定位损失。
-- `src/pfi/experiments.py`：冻结编码器定位实验、对照和指标，独立于尚未完善的完整训练循环。
+- `src/pfa/protein1m.py`：新数据适配、精确位置集合、语义合并、来源保留和审计。
+- `src/pfa/data.py` / `config.py`：新数据入口与监督 mask，拒绝把已丢失的位置夹成伪标签。
+- `src/pfa/model.py`：不同宽度的特征投影、QFormer 区域限制、可选余弦定位。
+- `src/pfa/losses.py`：使用可信位置标记计算定位损失。
+- `src/pfa/experiments.py`：冻结编码器定位实验、对照和指标，独立于尚未完善的完整训练循环。
 - `tests/test_grounding.py` / `test_experiment_metrics.py`：新回归检查。
 
 原有 CLI、训练调度和 Megatron 初始化没有在这轮顺带修完；HF 的 tokenizer、指令模板和任务分流仍属于后续生成实验前的工作。
@@ -126,7 +126,7 @@
 
 ```bash
 PYTHONPATH=src OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false \
-  .venv/bin/python -u -m pfi.experiments \
+  .venv/bin/python -u -m pfa.experiments \
   --data-root /Users/edy/Documents/GitHub/danbai/data/protein_1m \
   --out runs/stage1-grounding \
   --encoder runs/models/esm2_t6_8M_UR50D \
@@ -134,7 +134,7 @@ PYTHONPATH=src OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false \
   --steps 300 --batch-size 16 --seeds 11 22 33 --device cpu --threads 4
 
 PYTHONPATH=src OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false \
-  .venv/bin/python -u -m pfi.experiments \
+  .venv/bin/python -u -m pfa.experiments \
   --data-root /Users/edy/Documents/GitHub/danbai/data/protein_1m \
   --out runs/stage2-cosine \
   --encoder runs/models/esm2_t6_8M_UR50D \

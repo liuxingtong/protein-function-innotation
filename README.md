@@ -1,6 +1,6 @@
-# pfi — 蛋白功能注释模型骨架
+# pfa — 蛋白功能注释模型骨架
 
-**学习和调试模型/loss，从 [src/pfi/modeling/](src/pfi/modeling/) 开始。**
+**学习和调试模型/loss，从 [src/pfa/modeling/](src/pfa/modeling/) 开始。**
 实现已按「是否还在训练路径上」拆成四个模块（原单文件 1000+ 行已归档）：
 
 | 模块 | 内容 | 状态 |
@@ -11,9 +11,9 @@
 | `modeling/megatron.py` | `MegatronQwenAdapter` / `build_megatron_qwen` / `load_converted` | 单步已验收 |
 
 当前主线先读 `SharedProteinLLM.forward → annotate/localize → SharedObjective`。
-`pfi.model` / `pfi.losses` / `pfi.shared_llm` / `pfi.megatron_qwen` 仍是兼容导入，指向同一批对象。
+`pfa.model` / `pfa.losses` / `pfa.shared_llm` / `pfa.megatron_qwen` 仍是兼容导入，指向同一批对象。
 
-训练底座已抽到 `src/pfi/infra/`：当前接通 PyTorch 单进程/DDP、评估与断点续训。
+训练底座已抽到 `src/pfa/infra/`：当前接通 PyTorch 单进程/DDP、评估与断点续训。
 使用方法、后端能力及阅读顺序见 [统一训练底座](docs/training-infra.md)。
 
 > 一句话：给定蛋白序列和一个区域，模型写得出功能文本（annotation）；
@@ -60,7 +60,7 @@ H, z_text_hat ─► LocalizeHead ─► loc_hat  [B,L] ◄───────
 ## 目录
 
 ```
-src/pfi/
+src/pfa/
   config.py            四组 dataclass，YAML 覆盖
   data.py              读 jsonl / 合成数据 / collate
   modeling/            模型与损失：shared 主线 / losses 共用 / legacy 归档 / megatron 适配
@@ -80,13 +80,13 @@ tests/test_smoke.py    前向、损失、反向、空区间、假负例
 pip install -e .
 
 # 1) 最小检查：合成数据，更新参数 20 次，检查训练通路
-pfi smoke --steps 20
+pfa smoke --steps 20
 
 # 2) 看每个模块多少参数、哪些被冻住
-pfi inspect --config configs/h200.yaml
+pfa inspect --config configs/h200.yaml
 
 # 3) 真实数据
-pfi train --config configs/tiny.yaml \
+pfa train --config configs/tiny.yaml \
   --data "/path/to/tasks/*.jsonl" \
   --ckpt-dir /path/to/runs
 ```

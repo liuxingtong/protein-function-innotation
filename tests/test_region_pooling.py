@@ -4,7 +4,7 @@ import torch
 
 
 def test_zero_initialized_attention_is_masked_mean_and_ignores_outside():
-    from pfi.modeling import AttentionRegionPooler
+    from pfa.modeling import AttentionRegionPooler
     pool=AttentionRegionPooler(2)
     features=torch.tensor([[[2.,0.],[0.,2.],[999.,999.]]])
     mask=torch.tensor([[True,True,False]])
@@ -18,7 +18,7 @@ def test_zero_initialized_attention_is_masked_mean_and_ignores_outside():
 
 
 def test_attention_can_distinguish_equal_mean_regions_after_learning_scores():
-    from pfi.modeling import AttentionRegionPooler
+    from pfa.modeling import AttentionRegionPooler
     pool=AttentionRegionPooler(2)
     with torch.no_grad():pool.score.weight[0,0]=1.
     features=torch.tensor([[[2.,0.],[0.,2.]],[[1.,1.],[1.,1.]]])
@@ -30,8 +30,8 @@ def test_attention_can_distinguish_equal_mean_regions_after_learning_scores():
 def test_shared_attention_uses_residues_not_cached_mean_and_receives_gradients():
     pytest.importorskip('transformers')
     from test_shared_llm import backbone,batch
-    from pfi.modeling import SharedProteinLLM,SharedObjective
-    from pfi.config import LossConfig
+    from pfa.modeling import SharedProteinLLM,SharedObjective
+    from pfa.config import LossConfig
     mean=SharedProteinLLM(backbone(),8,tokens=4,seed=11)
     att=SharedProteinLLM(backbone(),8,tokens=4,seed=11,region_pooling='attention')
     for k,v in mean.translator.state_dict().items():
@@ -54,7 +54,7 @@ def test_shared_attention_uses_residues_not_cached_mean_and_receives_gradients()
 def test_shared_localization_remains_independent_of_region_labels():
     pytest.importorskip('transformers')
     from test_shared_llm import backbone,batch
-    from pfi.modeling import SharedProteinLLM
+    from pfa.modeling import SharedProteinLLM
     model=SharedProteinLLM(backbone(),8,tokens=4,seed=11,region_pooling='attention',localization=True).eval()
     data=batch();first=model.localize(data)['loc_logits']
     data.pop('region_mask');data.pop('supervision_mask')
@@ -62,7 +62,7 @@ def test_shared_localization_remains_independent_of_region_labels():
 
 
 def test_region_control_is_same_protein_disjoint_and_same_split():
-    from pfi.shared_data import region_control_index
+    from pfa.shared_data import region_control_index
     rows=[{'protein_id':'p','text':'zinc','split':'validation','region_positions':[0,1]},
           {'protein_id':'q','text':'calcium','split':'validation','region_positions':[2]},
           {'protein_id':'p','text':'calcium','split':'validation','region_positions':[1,2]},
@@ -101,7 +101,7 @@ def test_attention_recipe_checkpoint_and_region_case_export(tmp_path):
     from pathlib import Path
     from test_shared_data import fixture,tokenizer
     from test_shared_llm import backbone
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg=fixture(tmp_path)
     rows=json.loads(Path(cfg.data.cases_json).read_text())
     for i,row in enumerate(rows):row['region_positions']=[0,1] if i%2==0 else [2,3]

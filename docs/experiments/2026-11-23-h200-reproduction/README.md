@@ -41,10 +41,10 @@ ESM 缓存与 Qwen2.5-0.5B。
 
 | 作业 | 内容 | 结果 |
 |---|---|---|
-| `pfi-probe-1122-52580223` | 环境、GPFS 挂载、数据指纹 | SUCCEED |
-| `pfi-frozen-check-1123-24646066` | 短跑 20 步 + 续训 24 步 + seed11（bf16 提示） | SUCCEED |
-| `pfi-batch-fp32-1123-2012623` | fp32 提示：frozen 11/22/33、lora 11/22/33、grounding 11 | SUCCEED |
-| `pfi-report-cases2-1123` | 导出逐案例参考答案与自由生成 | SUCCEED |
+| `pfa-probe-1122-52580223` | 环境、GPFS 挂载、数据指纹 | SUCCEED |
+| `pfa-frozen-check-1123-24646066` | 短跑 20 步 + 续训 24 步 + seed11（bf16 提示） | SUCCEED |
+| `pfa-batch-fp32-1123-2012623` | fp32 提示：frozen 11/22/33、lora 11/22/33、grounding 11 | SUCCEED |
+| `pfa-report-cases2-1123` | 导出逐案例参考答案与自由生成 | SUCCEED |
 
 结果目录（GPFS）：
 `/mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation/results/`

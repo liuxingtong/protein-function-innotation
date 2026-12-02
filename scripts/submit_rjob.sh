@@ -8,15 +8,15 @@ set -euo pipefail
 source /etc/profile.d/ssh-init.sh
 
 MODE=${1:-smoke}
-NAME="pfi-${MODE}-$(date +%s)"
+NAME="-pfa${MODE}-$(date +%s)"
 IMAGE=${IMAGE:-registry.h.pjlab.org.cn/ailab-deepdivegzy-deepdivegzy_gpu/slime:v0}
 GROUP=${GROUP:-deepdivegzy_gpu_pool}
 NS=${NS:-ailab-deepdivegzy}
 
 case "$MODE" in
-  smoke)  CMD="PYTHONPATH=src python -m pfi.cli smoke --steps 20 --size 256" ;;
+  smoke)  CMD="PYTHONPATH=src python -m pfa.cli smoke --steps 20 --size 256" ;;
   pytest) CMD="PYTHONPATH=src python -m pytest -q tests" ;;
-  megatron) CMD="PYTHONPATH=src python -m pfi.cli megatron-smoke" ;;
+  megatron) CMD="PYTHONPATH=src python -m pfa.cli megatron-smoke" ;;
   *) echo "未知模式: $MODE (smoke|pytest|megatron)"; exit 1 ;;
 esac
 

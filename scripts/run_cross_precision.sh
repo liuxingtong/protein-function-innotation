@@ -27,17 +27,17 @@ BASE=(--model "$MODEL" --cases "$CASES" --features "$FEATURES" --out "$RUN" --to
 # --allow-precision-mismatch 只在跨精度对照里用：这里 dtype 本来就是要比较的变量。
 LOOSE=(--atol 1e9 --rtol 1e9 --criterion statistical --max-relative-l2 1e9 --allow-precision-mismatch)
 echo "== HF fp32 =="
-python -u -m pfi.megatron_qwen_check --engine hf "${BASE[@]}" --dtype fp32 "${LOOSE[@]}" 2>&1 | tee hf-fp32.log
+python -u -m pfa.megatron_qwen_check --engine hf "${BASE[@]}" --dtype fp32 "${LOOSE[@]}" 2>&1 | tee hf-fp32.log
 mv -f hf-tp1-rank0.pt fp32-hf.pt
 echo "== HF bf16 =="
-python -u -m pfi.megatron_qwen_check --engine hf "${BASE[@]}" --dtype bf16 "${LOOSE[@]}" 2>&1 | tee hf-bf16.log
+python -u -m pfa.megatron_qwen_check --engine hf "${BASE[@]}" --dtype bf16 "${LOOSE[@]}" 2>&1 | tee hf-bf16.log
 mv -f hf-tp1-rank0.pt bf16-hf.pt
 echo "== Megatron TP1 fp32 =="
-torchrun --standalone --nproc_per_node=1 -m pfi.megatron_qwen_check --engine megatron "${BASE[@]}" \
+torchrun --standalone --nproc_per_node=1 -m pfa.megatron_qwen_check --engine megatron "${BASE[@]}" \
     --dtype fp32 "${LOOSE[@]}" --reference "$RUN/fp32-hf.pt" 2>&1 | tee mg-fp32.log
 mv -f megatron-tp1-rank0.pt fp32-mg-tp1.pt
 echo "== Megatron TP1 bf16 =="
-torchrun --standalone --nproc_per_node=1 -m pfi.megatron_qwen_check --engine megatron "${BASE[@]}" \
+torchrun --standalone --nproc_per_node=1 -m pfa.megatron_qwen_check --engine megatron "${BASE[@]}" \
     --dtype bf16 "${LOOSE[@]}" --reference "$RUN/fp32-hf.pt" 2>&1 | tee mg-bf16.log
 mv -f megatron-tp1-rank0.pt bf16-mg-tp1.pt
 echo "== 跨精度汇总（基准 = HF fp32）=="

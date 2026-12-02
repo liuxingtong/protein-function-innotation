@@ -1,6 +1,6 @@
-# pfi × Megatron 对照讲解
+# pfa × Megatron 对照讲解
 
-> 对象：`protein-function-innotation`（下称 pfi）当前这一版骨架。
+> 对象：`protein-function-innotation`（下称 pfa）当前这一版骨架。
 > 目的：说清「你写的这套」和「Megatron 那套」是什么关系、
 > 哪些地方已经对上了、哪些地方会在上量时断掉、以及断在哪一行。
 
@@ -8,14 +8,14 @@
 
 ## 1. 一句话定位
 
-你的 pfi 是**一套完整的 PyTorch 研究代码**：四层（data / model / losses / train）拆得干净，
+你的 pfa 是**一套完整的 PyTorch 研究代码**：四层（data / model / losses / train）拆得干净，
 可替换点做成了 `xxx_kind`。它不需要 Megatron 就能跑通、能出论文。
 
 Megatron 不是「另一个框架」，它是**同一套模型代码在并行世界里的一种运行方式**。
 所以两者不是二选一，而是：
 
 ```
-pfi 的四层            Megatron 提供什么
+pfa 的四层            Megatron 提供什么
 ─────────────         ──────────────────────────────────────────
 data.py          →    不需要（Megatron 的数据层是纯 GPT 的，不适用）
 model 的 decoder →    GPTModel + TP/PP + TE kernel
@@ -33,7 +33,7 @@ encoder / pooler / translator / localize / 三个 loss 全都是普通 PyTorch�
 
 ## 2. 你的模块 → Megatron 组件的对应表
 
-| pfi 里的东西 | Megatron 里对应 | 你现在的状态 | 要不要换 |
+| pfa 里的东西 | Megatron 里对应 | 你现在的状态 | 要不要换 |
 |---|---|---|---|
 | `TinyEncoder` / `ESM2Encoder` | 无对应（Megatron 没有蛋白模型） | 普通 nn.Module，冻结 | **不换**，每卡全复制 |
 | `RegionPooler` | 无 | 普通 Module | **不换** |

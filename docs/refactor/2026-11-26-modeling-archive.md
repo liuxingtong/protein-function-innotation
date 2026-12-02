@@ -2,7 +2,7 @@
 
 ## 为什么做这次整理
 
-`src/pfi/modeling.py` 曾是 1081 行的单文件，混装了三代架构：
+`src/pfa/modeling.py` 曾是 1081 行的单文件，混装了三代架构：
 
 - **一、二部分**：当前主线 `SharedProteinLLM` + 共用损失
 - **三部分**：小模型 `ProteinFunctionModel` 及全部零件（约 450 行）
@@ -23,7 +23,7 @@
 | `modeling/losses.py` | 155 | `causal_token_nll`、`span_bce`（主线与旧架构共用）；`compute_loss`、`annotation_ce`、`info_nce`（仅旧架构） | 部分在用 |
 | `modeling/legacy.py` | 584 | `ProteinFunctionModel` 及零件、`GroundingLocator`、`MegatronDecoder` | 历史归档 |
 | `modeling/megatron.py` | 137 | `MegatronQwenAdapter`、`load_converted`、`build_megatron_qwen` | 单步已验收 |
-| `modeling/__init__.py` | 74 | re-export，保持 `from pfi.modeling import X` 可用 | — |
+| `modeling/__init__.py` | 74 | re-export，保持 `from pfa.modeling import X` 可用 | — |
 
 旧单文件已删除，备份在 `/tmp/modeling_singlefile_backup.py`（该文件此前未纳入 git）。
 
@@ -32,11 +32,11 @@
 所有旧写法继续有效，指向同一批对象：
 
 ```python
-from pfi.modeling import SharedProteinLLM   # 包 re-export
-from pfi.shared_llm import SharedObjective  # shim
-from pfi.model import ProteinFunctionModel  # shim
-from pfi.losses import causal_token_nll     # shim
-from pfi.megatron_qwen import build_megatron_qwen
+from pfa.modeling import SharedProteinLLM   # 包 re-export
+from pfa.shared_llm import SharedObjective  # shim
+from pfa.model import ProteinFunctionModel  # shim
+from pfa.losses import causal_token_nll     # shim
+from pfa.megatron_qwen import build_megatron_qwen
 ```
 
 shim 的文档字符串已更新，直接指向新位置，不再指向已删除的单文件。
@@ -63,7 +63,7 @@ if cfg.decoder_kind == "megatron":
 
 ### 2. 主线缺少不依赖 transformers 的冒烟测试
 
-`pfi` 旧配方之所以删不掉，是因为 `tests/test_infra.py` 等靠 `ProteinFunctionModel`
+`pfa` 旧配方之所以删不掉，是因为 `tests/test_infra.py` 等靠 `ProteinFunctionModel`
 在 CPU 上验证 Trainer 循环。新增 `tests/test_shared_smoke.py`（手写最小假 LLM，
 不依赖 `transformers`、不需要 GPU）覆盖主线契约：
 
@@ -87,19 +87,19 @@ if cfg.decoder_kind == "megatron":
 
 拆分过程中唯一需要改的测试是
 `tests/test_modeling_entry.py::test_shared_loss_uses_central_function_when_debugging`：
-它原本 monkey-patch `pfi.modeling.span_bce`，而 `SharedObjective` 通过
+它原本 monkey-patch `pfa.modeling.span_bce`，而 `SharedObjective` 通过
 `from .losses import span_bce` 绑定的是 `shared` 模块内的引用。补丁位置已改为
-`pfi.modeling.shared`，并加了断言确认它与 `pfi.modeling.losses` 是同一函数——
+`pfa.modeling.shared`，并加了断言确认它与 `pfa.modeling.losses` 是同一函数——
 **没有放松断言，只是让补丁打在真实生效的位置**。
 
 ## 尚未完成 / 待办
 
-以下是与 Codex「PFI跑实验」会话对照后，仍未闭环的事项。
+以下是与 Codex「PFA跑实验」会话对照后，仍未闭环的事项。
 
 > **网络进展**：`ssh pjlab`（`h.pjlab.org.cn`）仍然断开，但 `ssh pjlab-ip`（`198.18.0.2`）
 > 可用。第 1 项已通过后者取回，结论见下节；其余各项仍需在集群侧执行。
 
-1. ~~取回 `pfi-mgtrain5-1123-96864511`~~ **已完成，见「fp32 训练轨迹对照」一节。**
+1. ~~取回 `pfa-mgtrain5-1123-96864511`~~ **已完成，见「fp32 训练轨迹对照」一节。**
 2. **修 TP 验证失配**：`evaluate()` 按 rank 切验证集，但 `backend.average()` 有
    `all_reduce`，分片为空的 rank 提前返回 → `DistBackendError` / 死锁。
 3. **修 TP 数据分片语义**：`ReplacementSampler` 按 `rank::world` 切分，DP 正确、
@@ -108,12 +108,12 @@ if cfg.decoder_kind == "megatron":
    而 Megatron 适配器把 GPT 建成 fp32。**注意：它不是训练分叉的充分原因**，
    fp32 下分叉依然存在（见下节）。
 5. **补定位与对比的效果指标**：目前定位只报 BCE（0.9295），缺 AP/F1、Top-k、随机基线。
-6. **`legacy.py` 与 `pfi` 配方的最终下线**：需先确认没有实验还依赖
-   `GroundingLocator`，并决定 `train.recipe=pfi` 是保留还是明确拒绝。
+6. **`legacy.py` 与 `pfa` 配方的最终下线**：需先确认没有实验还依赖
+   `GroundingLocator`，并决定 `train.recipe=pfa` 是保留还是明确拒绝。
 7. **`localize()` / `generate_annotation()` 的 Megatron 迁移**：适配器目前对
    `output_hidden_states` / `use_cache` 抛 `NotImplementedError`，定位分支尚未迁移。
 
-## fp32 训练轨迹对照（`pfi-mgtrain5-1123-96864511`）
+## fp32 训练轨迹对照（`pfa-mgtrain5-1123-96864511`）
 
 作业 `Succeeded`。脚本 `mg_train_short.sh` **已固定 `bf16=False`**，因此这是一次
 纯 fp32 对照——正好用来检验「训练分叉由 bf16 精度语义不一致引起」这一假设。
@@ -176,13 +176,13 @@ DP  rank1:       [66, 54, 69, 60, 93, 35]    ← 不同 ✅
 
 测试从 89 项通过（新增 2 项锁住 TP/DP 语义）。
 
-### 集群验证（`pfi-tpfix3-1126-21573119`，Succeeded）
+### 集群验证（`pfa-tpfax3-1126-21573119`，Succeeded）
 
 前两次提交都因环境问题失败，与代码无关：
 
-1. `pfi-tpfix-1126-44209133` FAILED —— pod 内找不到脚本（rsync 属主 501:staff 导致同步遗漏）
-2. `pfi-tpfix2-1126-58193014` FAILED —— **`GPFS_MISSING`**：提交时漏了 `--mount` 参数
-3. `pfi-tpfix3-1126-21573119` **Succeeded** —— 补上
+1. `pfa-tpfax-1126-44209133` FAILED —— pod 内找不到脚本（rsync 属主 501:staff 导致同步遗漏）
+2. `pfa-tpfax2-1126-58193014` FAILED —— **`GPFS_MISSING`**：提交时漏了 `--mount` 参数
+3. `pfa-tpfax3-1126-21573119` **Succeeded** —— 补上
    `--mount=gpfs://gpfs2/beam-gpfs02:/mnt/shared-storage-gpfs2/beam-gpfs02` 后正常
 
 | 后端 | eval@20 token NLL（修复前 → 修复后） | 训练轨迹 |
@@ -228,7 +228,7 @@ Translator 初始权重哈希完全相同（`df7c208a51ac0d03`）。两条路径
 在反向过程中异步规约，若 `clip_grad_norm_` 在这些通信完成前执行，会拿到
 不完整（或重复计入）的范数，从而改变实际更新幅度。
 
-### 诊断结果（`pfi-probe2-1126-46957647`）
+### 诊断结果（`pfa-probe2-1126-46957647`）
 
 逐步 dump `translator.net.0.weight` 的哈希与梯度范数，前 5 步：
 
@@ -255,7 +255,7 @@ Translator 初始权重哈希完全相同（`df7c208a51ac0d03`）。两条路径
   **每一步都被裁剪到 1.0**，有效步长完全由梯度**方向**决定，对方向噪声极敏感；
 - AdamW 的 `exp_avg_sq` 在最初几步还未稳定，`g/sqrt(v)` 会把相对差异放大。
 
-### 关裁剪对照（`pfi-noclip-1126-76851334`）—— 结论确定
+### 关裁剪对照（`pfa-noclip-1126-76851334`）—— 结论确定
 
 设置：`grad_clip=0`、`lr=1e-6`、10 步、fp32。降 lr 是因为梯度范数高达 1053，
 不裁剪时 `lr*g` 会达到 1.05，直接破坏量级仅 1e-2 的参数。
@@ -295,7 +295,7 @@ Translator 初始权重哈希完全相同（`df7c208a51ac0d03`）。两条路径
 
 ## 梯度范数为什么是 76——以及 `grad_clip=1.0` 是否该改
 
-### 分解（`pfi-graddiag-1126-77787435`，fp32，第 1 步）
+### 分解（`pfa-graddiag-1126-77787435`，fp32，第 1 步）
 
 | 参数 | shape | grad_norm | per-elem | param_norm |
 |---|---|---:|---:|---:|
@@ -314,7 +314,7 @@ Translator 初始权重哈希完全相同（`df7c208a51ac0d03`）。两条路径
 从"参数量 100 万所以 `grad_clip` 该是 10~100"出发，我曾判断 `grad_clip=1.0`
 不合理、应当调大。**这个推理是错的**，下面的实测推翻了它。
 
-### `grad_clip` 强度对照（`pfi-clipcmp-1126-44779162`，seed11，50 步，fp32）
+### `grad_clip` 强度对照（`pfa-clipcmp-1126-44779162`，seed11，50 步，fp32）
 
 | grad_clip | 50 步训练 loss | 验证 token NLL |
 |---:|---:|---:|
@@ -337,7 +337,7 @@ Translator 初始权重哈希完全相同（`df7c208a51ac0d03`）。两条路径
 
 **保留意见**：以上仅 1 个种子、50 步。`clip=1.0` 在 40→50 的骤降也可能是
 开始记忆 118 个训练案例，需要长跑与语义指标才能区分。多种子复核见
-`pfi-clipseed-1126-56129831`（2 档 × 3 种子）。
+`pfa-clipseed-1126-56129831`（2 档 × 3 种子）。
 
 ## 附：修复前的阻塞记录
 
@@ -345,14 +345,14 @@ Translator 初始权重哈希完全相同（`df7c208a51ac0d03`）。两条路径
 
 两次提交都受阻，且原因都与代码无关：
 
-1. `pfi-tpfix-1126-44209133` **FAILED**：pod 内 `bash: mg_train_short2.sh: No such file or directory`。
+1. `pfa-tpfax-1126-44209133` **FAILED**：pod 内 `bash: mg_train_short2.sh: No such file or directory`。
    脚本确实在 staging 目录里，怀疑是 rsync 以 `501:staff` 属主写入后
    rjob 以 root 同步时未带上该文件。已加 `chmod -R a+rX` 并改为显式 `find` 定位后重提。
-2. `pfi-tpfix2-1126-58193014` 提交成功，但随后 **`ssh pjlab-ip` 也连续返回
+2. `pfa-tpfax2-1126-58193014` 提交成功，但随后 **`ssh pjlab-ip` 也连续返回
    `Connection closed` / `kex_exchange_identification: Connection reset`**，
    结果未能取回。这是继 `pjlab` 之后第二条链路也中断了。
 
-**下次连上后的第一步**：`rjob logs job pfi-tpfix2-1126-58193014 --namespace ailab-deepdivegzy`，
+**下次连上后的第一步**：`rjob logs job pfa-tpfax2-1126-58193014 --namespace ailab-deepdivegzy`，
 看它是否跑完；若同样报找不到脚本，则改为在作业命令里直接从 GPFS
 `cp $STG/mg_train_short2.sh /tmp/` 再执行，绕开 `--folder` 同步。
 

@@ -2,9 +2,9 @@
 import hashlib,json,random
 from collections import defaultdict,Counter
 from pathlib import Path
-from pfi.protein1m import iter_records,semantic_text
-from pfi.data import ProteinSample
-from pfi.experiments import cache_features
+from pfa.protein1m import iter_records,semantic_text
+from pfa.data import ProteinSample
+from pfa.experiments import cache_features
 root=Path('/Users/edy/Documents/GitHub/danbai/data/protein_1m')
 out=Path('runs/prompt-independent-2026-11-20');out.mkdir(parents=True,exist_ok=True)
 old=json.loads(Path('docs/experiments/2026-11-19-grounding/selected-cases.json').read_text());excluded={c['protein_id'] for c in old}

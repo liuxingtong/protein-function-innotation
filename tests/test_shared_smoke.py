@@ -1,7 +1,7 @@
-"""共享主线的最小可用性检查：与 pfi 旧配方解耦。
+"""共享主线的最小可用性检查：与 pfa 旧配方解耦。
 
 目的：证明"无 GPU、无预训练权重"也能验证 Trainer 走的 SharedProteinLLM，
-这样 legacy.ProteinFunctionModel 与 train.recipe=pfi 才可能整体下线。
+这样 legacy.ProteinFunctionModel 与 train.recipe=pfa 才可能整体下线。
 
 这里用最小手写假 LLM（不用 transformers），只验证接口契约与接线正确，
 不验证数值质量 —— 数值质量由 tests/test_shared_llm.py 的真实 Qwen2 配置覆盖。
@@ -13,8 +13,8 @@ import pytest
 import torch
 from torch import nn
 
-from pfi.modeling import SharedProteinLLM, SharedObjective, PromptTranslator
-from pfi.config import LossConfig
+from pfa.modeling import SharedProteinLLM, SharedObjective, PromptTranslator
+from pfa.config import LossConfig
 
 
 class FakeLLM(nn.Module):
@@ -119,7 +119,7 @@ def test_loss_backward_reaches_translator_and_nothing_else():
 
 def test_deprecated_megatron_decoder_kind_is_rejected():
     """旧 MegatronDecoder 会静默产出错误结果，必须显式拒绝而非可运行。"""
-    from pfi.modeling import build_decoder
-    from pfi.config import ModelConfig
+    from pfa.modeling import build_decoder
+    from pfa.config import ModelConfig
     with pytest.raises(NotImplementedError, match='train.backend=megatron'):
         build_decoder(ModelConfig(decoder_kind='megatron'))

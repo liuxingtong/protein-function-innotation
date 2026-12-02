@@ -3,8 +3,8 @@ from pathlib import Path
 
 import torch
 
-from pfi.config import Config
-from pfi.losses import compute_loss
+from pfa.config import Config
+from pfa.losses import compute_loss
 
 
 def test_default_loss_does_not_need_auxiliary_localization_output():

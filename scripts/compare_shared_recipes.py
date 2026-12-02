@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from pfi.evaluation import paired_comparison
+from pfa.evaluation import paired_comparison
 
 
 def main():

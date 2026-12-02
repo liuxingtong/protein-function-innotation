@@ -20,8 +20,8 @@ class GPTBoundary(nn.Module):
 
 
 def test_explicit_adapter_preserves_prompt_gradient_and_never_patches_embedding():
-    from pfi.megatron_qwen import MegatronQwenAdapter
-    from pfi.qwen_conversion import QwenSpec
+    from pfa.megatron_qwen import MegatronQwenAdapter
+    from pfa.qwen_conversion import QwenSpec
     core=GPTBoundary();original=core.embedding.word_embeddings.forward
     adapter=MegatronQwenAdapter(core,QwenSpec(8,4,2,12,1,16),1)
     adapter.requires_grad_(False)
@@ -39,8 +39,8 @@ def test_explicit_adapter_preserves_prompt_gradient_and_never_patches_embedding(
 
 
 def test_adapter_rejects_hidden_query_and_unsupported_position_semantics():
-    from pfi.megatron_qwen import MegatronQwenAdapter
-    from pfi.qwen_conversion import QwenSpec
+    from pfa.megatron_qwen import MegatronQwenAdapter
+    from pfa.qwen_conversion import QwenSpec
     adapter=MegatronQwenAdapter(GPTBoundary(),QwenSpec(8,4,2,12,1,16),1)
     data={'inputs_embeds':torch.zeros(1,3,8),'attention_mask':torch.ones(1,3)}
     with pytest.raises(NotImplementedError):adapter(**data,output_hidden_states=True)
@@ -48,7 +48,7 @@ def test_adapter_rejects_hidden_query_and_unsupported_position_semantics():
 
 
 def test_tied_core_head_can_use_embedding_without_allocating_output_weight():
-    from pfi.megatron_qwen import load_converted
+    from pfa.megatron_qwen import load_converted
     core=nn.Module();core.embedding=nn.Module()
     core.embedding.word_embeddings=nn.Embedding(16,8)
     core.output_layer=nn.Module();core.output_layer.register_parameter('weight',None)

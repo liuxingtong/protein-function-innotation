@@ -8,11 +8,11 @@
   losses.py    共用损失。causal_token_nll / span_bce 被主线与旧架构共用；
                compute_loss / annotation_ce / info_nce 只服务旧架构。
   legacy.py    历史归档。小模型基线 ProteinFunctionModel 及零件、GroundingLocator、
-               已失效的 MegatronDecoder。保留是为了测试地基与 pfi 冒烟路径。
+               已失效的 MegatronDecoder。保留是为了测试地基与 pfa 冒烟路径。
   megatron.py  Megatron Qwen 适配。MegatronQwenAdapter / load_converted /
                build_megatron_qwen，已通过 fp32 与 bf16 单步验收。
 
-本文件只做 re-export，不含实现。旧写法 from pfi.modeling import SharedProteinLLM
+本文件只做 re-export，不含实现。旧写法 from pfa.modeling import SharedProteinLLM
 仍然可用；想看清结构请直接读上面四个模块。
 """
 from __future__ import annotations

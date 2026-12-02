@@ -1,7 +1,7 @@
-"""兼容入口：旧架构归档的实现在 src/pfi/modeling/legacy.py。
+"""兼容入口：旧架构归档的实现在 src/pfa/modeling/legacy.py。
 
-原来的 from pfi.model import ... 仍然可用，导入的是同一个对象。
-修改算法或设置断点请打开 src/pfi/modeling/legacy.py。
+原来的 from pfa.model import ... 仍然可用，导入的是同一个对象。
+修改算法或设置断点请打开 src/pfa/modeling/legacy.py。
 """
 from .modeling import (
     TinyEncoder,

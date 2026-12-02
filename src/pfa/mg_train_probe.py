@@ -7,8 +7,8 @@
   - 参数更新前后的 delta 范数
 
 用法（pod 内）：
-    python -m pfi.mg_train_probe torch
-    torchrun --nproc_per_node=1 -m pfi.mg_train_probe megatron
+    python -m pfa.mg_train_probe torch
+    torchrun --nproc_per_node=1 -m pfa.mg_train_probe megatron
 """
 from __future__ import annotations
 

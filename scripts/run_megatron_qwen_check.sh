@@ -43,9 +43,9 @@ OUTLIER=${OUTLIER:-$DEFAULT_OUTLIER}
 RELL2=${RELL2:-$DEFAULT_RELL2}
 COMMON=(--model "$MODEL" --cases "$CASES" --features "$FEATURES" --out "$RUN" --dtype "$DTYPE" --atol "$ATOL" --rtol "$RTOL" --tf32 "$TF32" --criterion "$CRITERION" --outlier-fraction "$OUTLIER" --max-relative-l2 "$RELL2")
 echo "PRECISION dtype=$DTYPE tf32=$TF32 atol=$ATOL rtol=$RTOL criterion=$CRITERION rel_l2=$RELL2 outlier=$OUTLIER"
-python -u -m pfi.megatron_qwen_check --engine hf "${COMMON[@]}" 2>&1 | tee hf.log
-torchrun --standalone --nproc_per_node=1 -m pfi.megatron_qwen_check --engine megatron "${COMMON[@]}" --reference "$RUN/hf-tp1-rank0.pt" 2>&1 | tee tp1.log
-torchrun --standalone --nproc_per_node=2 -m pfi.megatron_qwen_check --engine megatron "${COMMON[@]}" --reference "$RUN/megatron-tp1-rank0.pt" 2>&1 | tee tp2.log
+python -u -m pfa.megatron_qwen_check --engine hf "${COMMON[@]}" 2>&1 | tee hf.log
+torchrun --standalone --nproc_per_node=1 -m pfa.megatron_qwen_check --engine megatron "${COMMON[@]}" --reference "$RUN/hf-tp1-rank0.pt" 2>&1 | tee tp1.log
+torchrun --standalone --nproc_per_node=2 -m pfa.megatron_qwen_check --engine megatron "${COMMON[@]}" --reference "$RUN/megatron-tp1-rank0.pt" 2>&1 | tee tp2.log
 python - "$RUN" <<'PY'
 from pathlib import Path
 import json,sys

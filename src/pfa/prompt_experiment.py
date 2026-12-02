@@ -1,13 +1,13 @@
 """冻结 ESM/Qwen，仅训练蛋白提示映射；三组对照不改变数据划分。"""
 from __future__ import annotations
-# 既支持 python -m pfi.prompt_experiment，也支持在完整源码目录直接运行本文件。
+# 既支持 python -m pfa.prompt_experiment，也支持在完整源码目录直接运行本文件。
 if __package__:
     from .modeling import PromptTranslator, shifted_labels, causal_token_nll
 else:
     import sys
     from pathlib import Path as _SourcePath
     sys.path.insert(0, str(_SourcePath(__file__).resolve().parents[1]))
-    from pfi.modeling import PromptTranslator, shifted_labels, causal_token_nll
+    from pfa.modeling import PromptTranslator, shifted_labels, causal_token_nll
 import argparse
 import json
 import random

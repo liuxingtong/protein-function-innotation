@@ -1,6 +1,6 @@
 """用已知答案验证评估口径，不需要 GPU。"""
 import pytest
-from pfi.evaluation import localization_metrics, aggregate_localization, paired_comparison, write_review_csv
+from pfa.evaluation import localization_metrics, aggregate_localization, paired_comparison, write_review_csv
 
 
 def test_localization_ignores_unknown_and_reports_misses():
@@ -47,7 +47,7 @@ def test_localization_checkpoint_exports_masked_metrics_and_review(tmp_path):
     from pathlib import Path
     from test_shared_data import fixture, tokenizer
     from test_shared_llm import backbone
-    from pfi.infra.trainer import Trainer
+    from pfa.infra.trainer import Trainer
     cfg=fixture(tmp_path)
     rows=json.loads(Path(cfg.data.cases_json).read_text())
     for row in rows:

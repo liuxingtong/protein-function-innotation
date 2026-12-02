@@ -4,10 +4,10 @@
 
 ## 文件与阅读顺序
 
-1. `src/pfi/qwen_conversion.py`：纯 CPU 权重转换与反向转换，没有 Megatron 导入。
-2. `src/pfi/megatron_qwen.py`：local GPT 构造、严格加载和 `MegatronQwenAdapter`。
-3. `src/pfi/megatron_qwen_check.py`：真实权重的 HF→TP1→TP2 GPU 验收入口。
-4. `src/pfi/qwen_convert_cli.py`：真实 safetensors 的 CPU 审计与可选分片导出。
+1. `src/pfa/qwen_conversion.py`：纯 CPU 权重转换与反向转换，没有 Megatron 导入。
+2. `src/pfa/megatron_qwen.py`：local GPT 构造、严格加载和 `MegatronQwenAdapter`。
+3. `src/pfa/megatron_qwen_check.py`：真实权重的 HF→TP1→TP2 GPU 验收入口。
+4. `src/pfa/qwen_convert_cli.py`：真实 safetensors 的 CPU 审计与可选分片导出。
 5. `scripts/run_megatron_qwen_check.sh`：在已有双卡 GPU pod 中启动三阶段验收。
 
 ## 权重怎样拆
@@ -60,7 +60,7 @@ CPU 数学测试不运行 Core 内核。参考源码是 main 快照，目标镜�
 重复 CPU 审计：
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m pfi.qwen_convert_cli \
+PYTHONPATH=src .venv/bin/python -m pfa.qwen_convert_cli \
   --model runs/models/Qwen2.5-0.5B \
   --out docs/experiments/2026-11-23-offline-megatron
 ```
@@ -93,7 +93,7 @@ bash scripts/run_megatron_qwen_check.sh bf16
 模型 SHA256、数据指纹、案例索引、精度、种子和提示数量必须与参考文件相同；否则拒绝比较。只有 HF、TP1 和 TP2 两个 rank 均通过，才会写出 `summary.json` 的 `passed: true`。
 
 **已连集群并完成 GPU 验收（2026-11-23）**：双 H200 上 HF → TP1 → TP2 全部通过，
-`GPU_CHECK_PASSED`（作业 `pfi-mgstat-1123-14866673`）。权重加载误差 0.0，
+`GPU_CHECK_PASSED`（作业 `pfa-mgstat-1123-14866673`）。权重加载误差 0.0，
 logits 相对 L2 3.2e-06、余弦 0.999999999995，检查点与优化器恢复均为 0.0。
 详细数据见 `docs/experiments/2026-11-23-megatron-gpu-acceptance/README.md`。
 

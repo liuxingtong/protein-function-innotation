@@ -7,10 +7,10 @@ import json
 import pytest
 import torch
 
-from pfi.config import Config
-from pfi.data import collate
-from pfi.losses import span_bce
-from pfi.model import LocalizeHead, ProteinFunctionModel, RegionPooler
+from pfa.config import Config
+from pfa.data import collate
+from pfa.losses import span_bce
+from pfa.model import LocalizeHead, ProteinFunctionModel, RegionPooler
 
 
 def write_shard(root, kind, rows, index=0):
@@ -30,7 +30,7 @@ def site(protein, sid, residues, text, negative):
 
 
 def test_adapter_merges_same_semantics_without_filling_gaps(tmp_path):
-    from pfi.protein1m import load_grounding_samples
+    from pfa.protein1m import load_grounding_samples
 
     write_shard(tmp_path, "proteins", [
         {"protein_id": "P1", "sequence": "ACDEFG", "sequence_length": 6},
@@ -61,7 +61,7 @@ def test_adapter_merges_same_semantics_without_filling_gaps(tmp_path):
 
 
 def test_adapter_rejects_invalid_coordinates_and_skips_long_sequences(tmp_path):
-    from pfi.protein1m import load_grounding_samples
+    from pfa.protein1m import load_grounding_samples
 
     write_shard(tmp_path, "proteins", [{"protein_id": "P1", "sequence": "ACDEFG", "sequence_length": 6}])
     write_shard(tmp_path, "sites", [site("P1", "P1_B1", [7], "锌结合", [])])
@@ -91,8 +91,8 @@ def test_pooler_respects_noncontiguous_region_mask():
 
 
 def test_unequal_feature_widths_forward_loss_backward():
-    from pfi.data import SyntheticDataset
-    from pfi.losses import compute_loss
+    from pfa.data import SyntheticDataset
+    from pfa.losses import compute_loss
 
     cfg = Config()
     cfg.model.tiny_encoder_dim = 32
@@ -113,7 +113,7 @@ def test_unequal_feature_widths_forward_loss_backward():
 
 
 def test_qformer_annotation_changes_when_only_region_changes():
-    from pfi.data import ProteinSample
+    from pfa.data import ProteinSample
 
     cfg = Config()
     cfg.model.tiny_encoder_layers = cfg.model.text_layers = cfg.model.decoder_layers = 1

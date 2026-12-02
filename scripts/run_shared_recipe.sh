@@ -42,7 +42,7 @@ config['train']['seed']=int(seed)
 config['train']['ckpt_dir']=output
 Path(output,'resolved.yaml').write_text(yaml.safe_dump(config,sort_keys=False,allow_unicode=True))
 PY
-    python -u -m pfi.cli train --config "$OUTPUT/resolved.yaml" 2>&1 | tee "$OUTPUT/train.log"
+    python -u -m pfa.cli train --config "$OUTPUT/resolved.yaml" 2>&1 | tee "$OUTPUT/train.log"
     python scripts/evaluate_shared_cases.py --config "$OUTPUT/resolved.yaml" \
         --checkpoint "$OUTPUT/last.pt" --out "$OUTPUT/qa-cases.json" "${EVAL_OPTIONS[@]}"
 done

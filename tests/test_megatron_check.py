@@ -1,10 +1,10 @@
 """验收脚本本身的 CPU 边界测试，不代表真实 Core 内核验收。"""
 from copy import deepcopy
 import torch
-from pfi.megatron_qwen_check import compare,step_and_restore
-from pfi.megatron_qwen import MegatronQwenAdapter
-from pfi.qwen_conversion import QwenSpec
-from pfi.shared_llm import SharedProteinLLM
+from pfa.megatron_qwen_check import compare,step_and_restore
+from pfa.megatron_qwen import MegatronQwenAdapter
+from pfa.qwen_conversion import QwenSpec
+from pfa.shared_llm import SharedProteinLLM
 from test_megatron_adapter import GPTBoundary
 
 

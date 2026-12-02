@@ -1,8 +1,8 @@
 """定位排序指标：BCE 之外还要回答"最可能的残基找对没有"。"""
 import torch
 
-from pfi.modeling import ranking_metrics, SharedObjective
-from pfi.config import LossConfig
+from pfa.modeling import ranking_metrics, SharedObjective
+from pfa.config import LossConfig
 
 
 def test_perfect_ranking_gives_ap_one_and_full_topk():
@@ -46,7 +46,7 @@ def test_objective_emits_ranking_metrics_through_finalize():
     cfg = LossConfig(contrastive_weight=0, localize_weight=1)
     obj = SharedObjective(cfg)
     totals = {}
-    from pfi.infra.trainer import accumulate
+    from pfa.infra.trainer import accumulate
     for logits, mask, known in (
         (torch.tensor([[2., -1.]]), torch.tensor([[1., 0]]), torch.tensor([[True, True]])),
         (torch.tensor([[3., -2.]]), torch.tensor([[1., 0]]), torch.tensor([[True, True]])),
@@ -96,9 +96,9 @@ def test_grouped_hit_matches_hand_computation():
 def test_groups_survive_accumulate_flattening():
     """accumulate 用 extend 摊平组 id；finalize 不能把 pid 字符串逐字符拆开。"""
     import torch as T
-    from pfi.infra.trainer import accumulate
-    from pfi.modeling import SharedObjective
-    from pfi.config import LossConfig
+    from pfa.infra.trainer import accumulate
+    from pfa.modeling import SharedObjective
+    from pfa.config import LossConfig
 
     obj = SharedObjective(LossConfig(contrastive_weight=0, localize_weight=1))
     totals = {}

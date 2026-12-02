@@ -2,7 +2,7 @@
 
 ⚠️ 本模块**不是**当前主线。保留原因有三条，删之前先看这里：
   1. tests/test_smoke.py、test_grounding.py、test_loss_defaults.py 直接测这些类。
-  2. Trainer 在 model=None 且 recipe=pfi 时默认构造 ProteinFunctionModel；
+  2. Trainer 在 model=None 且 recipe=pfa 时默认构造 ProteinFunctionModel；
      configs/tiny.yaml 与 configs/infra-tiny.yaml 走这条（无 GPU 冒烟路径）。
   3. experiments.py 用 GroundingLocator 跑蛋白-only 定位对照。
 
@@ -10,7 +10,7 @@ MegatronDecoder 已失效：monkey-patch embedding、多提示时不注入、返
 (logits, logits) 语义错误。build_decoder 已显式拒绝 decoder_kind='megatron'，
 真正的 Megatron 路径见 modeling/megatron.py；该类仅为导入兼容保留。
 
-计划：为 SharedProteinLLM 补 CPU 冒烟测试后，本模块连同 pfi 配方可整体下线。
+计划：为 SharedProteinLLM 补 CPU 冒烟测试后，本模块连同 pfa 配方可整体下线。
 """
 from __future__ import annotations
 

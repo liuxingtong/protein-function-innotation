@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import torch
 
-from pfi.config import Config
-from pfi.data import SyntheticDataset, collate
-from pfi.losses import compute_loss
-from pfi.model import ProteinFunctionModel
+from pfa.config import Config
+from pfa.data import SyntheticDataset, collate
+from pfa.losses import compute_loss
+from pfa.model import ProteinFunctionModel
 
 
 def test_forward_and_loss() -> None:
@@ -35,7 +35,7 @@ def test_forward_and_loss() -> None:
 
 def test_false_negative_mask() -> None:
     """同一句话出现在两条样本里时，不能互相当负例。"""
-    from pfi.losses import info_nce
+    from pfa.losses import info_nce
 
     z = torch.randn(3, 16, requires_grad=True)
     keys = ["结合锌", "结合锌", "结合钙"]
@@ -45,7 +45,7 @@ def test_false_negative_mask() -> None:
 
 def test_pooler_handles_empty_span() -> None:
     """空区间要退化成整条序列，不能返回 NaN。"""
-    from pfi.model import RegionPooler
+    from pfa.model import RegionPooler
 
     pooler = RegionPooler(8, "attention")
     h = torch.randn(2, 10, 8)

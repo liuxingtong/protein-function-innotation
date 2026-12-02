@@ -3,7 +3,7 @@
 > 配图与逐行注释版：`docs/megatron-nemo-map.svg`（一张总图）、
 > `docs/megatron-nemo-annotated.html` / `.pdf`（五个模块的逐行注释）。
 
-这里是**只读的参考源码**，不安装、不 import、不参与 `pfi` 的构建。
+这里是**只读的参考源码**，不安装、不 import、不参与 `pfa` 的构建。
 `reference/*` 已在 `.gitignore` 里排除，仓库里只留这份 README。
 
 拉取方式：`blobless + sparse`（`--depth 1 --filter=blob:none --sparse`），
@@ -104,9 +104,9 @@
 
 ## 5. 映射到我们自己的模型
 
-`pfi` 现在是自己手写的 DDP，迁到 Megatron 时每个模块的落点：
+`pfa` 现在是自己手写的 DDP，迁到 Megatron 时每个模块的落点：
 
-| pfi 模块 | 落到哪 | 具体做法 |
+| pfa 模块 | 落到哪 | 具体做法 |
 |---|---|---|
 | `ESM2Encoder` | 自定义 `MegatronModule` | 内部线性层换 `ColumnParallelLinear` / `RowParallelLinear`；`parallel_state` 从 `initialize_model_parallel` 拿 group |
 | `RegionPooler` | 普通 `nn.Module`，放 TP 之外 | 只沿序列维池化，hidden 维不动，不需要切分 |

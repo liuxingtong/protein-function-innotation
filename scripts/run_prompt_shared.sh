@@ -14,17 +14,17 @@ else
     cp -an /workdir/rjob/src/. "$TARGET/experiment-2026-11-20/"
 fi
 cd "$TARGET/experiment-2026-11-20"
-# 模型已集中到 pfi/modeling.py；提交时携带完整 src/pfi，不能只复制实验脚本。
+# 模型已集中到 pfa/modeling.py；提交时携带完整 src/pfa，不能只复制实验脚本。
 PACKAGE_SRC=/workdir/rjob/src/src
-if [ ! -d "$PACKAGE_SRC/pfi" ]; then
+if [ ! -d "$PACKAGE_SRC/pfa" ]; then
     PACKAGE_SRC="$SOURCE/src"
 fi
-if [ ! -d "$PACKAGE_SRC/pfi" ]; then
-    echo '缺少完整 src/pfi 源码，请随作业一起打包提交' >&2
+if [ ! -d "$PACKAGE_SRC/pfa" ]; then
+    echo '缺少完整 src/pfa 源码，请随作业一起打包提交' >&2
     exit 2
 fi
 mkdir -p "$TARGET/experiment-2026-11-20/runtime-src"
-cp -R "$PACKAGE_SRC/pfi" "$TARGET/experiment-2026-11-20/runtime-src/"
+cp -R "$PACKAGE_SRC/pfa" "$TARGET/experiment-2026-11-20/runtime-src/"
 export PYTHONPATH="$TARGET/experiment-2026-11-20/runtime-src${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export HF_HOME="$TARGET/hf-cache"
@@ -32,7 +32,7 @@ export TMPDIR="$TARGET/tmp"
 mkdir -p "$TMPDIR"
 sha256sum Qwen2.5-0.5B/model.safetensors
 printf 'EXPERIMENT_CWD=%s\n' "$PWD"
-python -u -m pfi.prompt_experiment --model Qwen2.5-0.5B --cases cases.json --features features.pt --out "$TARGET/results/generation-2026-11-20" 2>&1 | tee "$TARGET/results/generation-2026-11-20.log"
+python -u -m pfa.prompt_experiment --model Qwen2.5-0.5B --cases cases.json --features features.pt --out "$TARGET/results/generation-2026-11-20" 2>&1 | tee "$TARGET/results/generation-2026-11-20.log"
 python - "$TARGET/results/generation-2026-11-20/results.json" <<'PY'
 import base64,sys
 from pathlib import Path

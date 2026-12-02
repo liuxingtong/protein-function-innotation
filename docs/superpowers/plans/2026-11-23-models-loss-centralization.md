@@ -1,6 +1,6 @@
 # 模型与损失集中阅读实现计划
 
-用户要求集中所有模型与 loss 以调试学习。采用一个真实实现文件 src/pfi/modeling.py，原 model/losses/shared_llm/megatron_qwen 作为兼容导入；不复制两份实现。
+用户要求集中所有模型与 loss 以调试学习。采用一个真实实现文件 src/pfa/modeling.py，原 model/losses/shared_llm/megatron_qwen 作为兼容导入；不复制两份实现。
 
 - [x] 记录迁移前固定输入下模型输出和梯度；新增中央入口与旧导入身份一致性测试，先失败。
 - [x] 机械迁移完整实现、保留原注释，新增顶部阅读索引、章节和关键张量说明；PromptTranslator 也从实验脚本移入。
@@ -11,5 +11,5 @@
 
 验收：69 项 pytest 通过；固定小模型6项输出、67个参数梯度与迁移前 rtol=0/atol=0 完全一致。
 review_modeling_final 独立审查无实质缺陷；旧 CLI/完整源码目录直接运行入口与 shell 语法检查通过。
-部署约定：更新后的实验作业携带完整 src/pfi，不再仅复制单个实验 py；旧检查点 state_dict 键保持不变。
+部署约定：更新后的实验作业携带完整 src/pfa，不再仅复制单个实验 py；旧检查点 state_dict 键保持不变。
 只整理代码位置，未连接集群、未运行新模型效果实验，未改变 Megatron GPU 验收结论。

@@ -1,6 +1,6 @@
 # 统一训练底座：从这里读代码
 
-训练控制从研究模型中抽出后，现已增加共享预训练 LLM 配方。`train.recipe: pfi` 保留原小模型；`shared_llm` 接入冻结 ESM 缓存、Qwen tokenizer、共享定位和独立 LoRA 开关。阶段入口见 [共享 LLM 实施说明](shared-llm.md)。PyTorch 单进程/DDP 已接通，完整 Megatron 训练与 FSDP2 是后续接入阶段。
+训练控制从研究模型中抽出后，现已增加共享预训练 LLM 配方。`train.recipe: pfa` 保留原小模型；`shared_llm` 接入冻结 ESM 缓存、Qwen tokenizer、共享定位和独立 LoRA 开关。阶段入口见 [共享 LLM 实施说明](shared-llm.md)。PyTorch 单进程/DDP 已接通，完整 Megatron 训练与 FSDP2 是后续接入阶段。
 
 ```mermaid
 flowchart LR
@@ -18,11 +18,11 @@ flowchart LR
 
 | 层 | 当前文件 | 人话解释 |
 |---|---|---|
-| Data | `src/pfi/infra/data.py` | 哪些样本用来学习、哪些留着检验、每张卡读哪部分 |
-| Model | `src/pfi/modeling/shared.py` | 蛋白向量怎样变成提示，再影响文字和位置预测 |
-| Objective | `src/pfi/modeling/shared.py` | 默认生成、直接定位和局部对比三个目标；旧架构损失在 `modeling/losses.py` |
-| Trainer / Backend | `src/pfi/infra/trainer.py`、`backends.py`、`optim.py` | 重复训练、何时更新、如何同步不同 GPU |
-| Checkpoint | `src/pfi/infra/checkpoint.py` | 保存模型、优化器，以及已经读到哪一批 |
+| Data | `src/pfa/infra/data.py` | 哪些样本用来学习、哪些留着检验、每张卡读哪部分 |
+| Model | `src/pfa/modeling/shared.py` | 蛋白向量怎样变成提示，再影响文字和位置预测 |
+| Objective | `src/pfa/modeling/shared.py` | 默认生成、直接定位和局部对比三个目标；旧架构损失在 `modeling/losses.py` |
+| Trainer / Backend | `src/pfa/infra/trainer.py`、`backends.py`、`optim.py` | 重复训练、何时更新、如何同步不同 GPU |
+| Checkpoint | `src/pfa/infra/checkpoint.py` | 保存模型、优化器，以及已经读到哪一批 |
 
 `Trainer(cfg, model=None, objective=None, dataset=None, data_builder=None)` 是统一入口：默认使用现有蛋白模型与损失；传入其他 `nn.Module`、可调用的 objective 与返回 DataBundle 的 data_builder，可以共用训练控制。`shared_llm` 配方据此接入缓存特征及 Qwen tokenizer。当前尚不是任意科学数据的通用加载器。
 
@@ -53,13 +53,13 @@ flowchart LR
 
 ```bash
 cd /mnt/shared-storage-gpfs2/beam-gpfs02/gaozhangyang/liuxingtong/protein-function-innotation
-# 没有安装 pfi 命令时，用 PYTHONPATH 指向源码。
-PYTHONPATH=src python -m pfi.cli backends
-PYTHONPATH=src python -m pfi.cli train --config configs/infra-tiny.yaml
+# 没有安装 pfa 命令时，用 PYTHONPATH 指向源码。
+PYTHONPATH=src python -m pfa.cli backends
+PYTHONPATH=src python -m pfa.cli train --config configs/infra-tiny.yaml
 # 多卡：仍然使用同一个 train 入口。
-PYTHONPATH=src torchrun --standalone --nproc_per_node=2 -m pfi.cli train --config configs/infra-tiny.yaml
+PYTHONPATH=src torchrun --standalone --nproc_per_node=2 -m pfa.cli train --config configs/infra-tiny.yaml
 # 从中途检查点继续同一份四步计划，不能同时修改 steps 改变学习率计划。
-PYTHONPATH=src python -m pfi.cli train --config configs/infra-tiny.yaml \
+PYTHONPATH=src python -m pfa.cli train --config configs/infra-tiny.yaml \
   --resume results/infra-tiny/step_2.pt
 ```
 
@@ -75,13 +75,13 @@ PYTHONPATH=src python -m pfi.cli train --config configs/infra-tiny.yaml \
 | Megatron-Core | 独立 TP1/TP2 logits、梯度、更新、恢复对齐检查 | 显式蛋白提示适配器、真实模型权重、Megatron DDP/优化器/分布式检查点 |
 | FSDP2 | 配置名和能力状态，选择训练会明确报错 | 分片策略、DTensor 梯度裁剪与分片检查点 |
 
-原 `pfi.prompt_experiment` 保留作为结果对照；新入口用 `train.recipe: shared_llm` 接入 Qwen 自己的 tokenizer 和答案标签。`pfi` 配方继续使用 tiny 解码器。Bridge、NeMo 和 Transformer Engine 尚未成为此入口的必需依赖。
+原 `pfa.prompt_experiment` 保留作为结果对照；新入口用 `train.recipe: shared_llm` 接入 Qwen 自己的 tokenizer 和答案标签。`pfa` 配方继续使用 tiny 解码器。Bridge、NeMo 和 Transformer Engine 尚未成为此入口的必需依赖。
 
 Megatron 正确性检查可复用现有脚本或新 CLI，在同一环境依次运行：
 
 ```bash
-PYTHONPATH=src torchrun --standalone --nproc_per_node=1 -m pfi.cli megatron-parity --out results/infra-parity
-PYTHONPATH=src torchrun --standalone --nproc_per_node=2 -m pfi.cli megatron-parity --out results/infra-parity
+PYTHONPATH=src torchrun --standalone --nproc_per_node=1 -m pfa.cli megatron-parity --out results/infra-parity
+PYTHONPATH=src torchrun --standalone --nproc_per_node=2 -m pfa.cli megatron-parity --out results/infra-parity
 ```
 
 这两条检查使用小型随机 GPT，不加载 Qwen，也不是完整蛋白模型训练。
